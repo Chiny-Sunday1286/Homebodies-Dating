@@ -20,3 +20,14 @@ cookie sessions, password reset, per-user settings. SQLite, FastAPI.
 | POST | /password/reset | consume reset token |
 | GET/PUT | /settings | user preferences |
 | GET | /healthz | liveness |
+
+## Packaging (F-Droid)
+
+- Package id: `com.homebodies.app` (final, before first MR)
+- Every release is tagged (`vX.Y.Z`) and gets a unique ascending
+  `versionCode` — see `fdroid/com.homebodies.app.yml`.
+- Fastlane metadata lives in `fastlane/metadata/android/en-US/`;
+  icon + screenshots must be added there before an F-Droid merge
+  request (see `images/PLACE_IMAGES_HERE.txt`).
+- Release APKs must be built from a clean tree at the tagged commit
+  and signed with the release key (never rotate that key).

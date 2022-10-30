@@ -1,0 +1,4 @@
+Before an F-Droid merge request, place here:
+  icon.png            (512x512 app icon)
+  phone-screenshots/  (at least one real screenshot per phone size used)
+F-Droid rejects submissions without an icon and screenshots.

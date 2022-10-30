@@ -1,0 +1,22 @@
+# Template for gitlab.com/fdroid/fdroiddata -> metadata/com.homebodies.app.yml
+# Rename package id + fix output path once the Android client exists.
+Categories:
+  - Social
+License: Apache-2.0
+WebSite: https://github.com/Chiny-Sunday1286/Homebodies-Dating
+SourceCode: https://github.com/Chiny-Sunday1286/Homebodies-Dating
+IssueTracker: https://github.com/Chiny-Sunday1286/Homebodies-Dating/issues
+
+AutoName: Homebodies
+
+RepoType: git
+Repo: https://github.com/Chiny-Sunday1286/Homebodies-Dating.git
+
+Builds:
+  - versionName: '0.1.0'
+    versionCode: 1
+    commit: v0.1.0
+    # PLACEHOLDER until the Android client lands; F-Droid builds an APK, not this server:
+    # output: app/build/outputs/apk/release/app-release.apk
+    gradle:
+      - yes

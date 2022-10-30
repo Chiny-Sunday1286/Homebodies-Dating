@@ -1,0 +1,10 @@
+Homebodies is a small, self-hostable dating app for meeting people near
+you. This is the client companion to a Homebodies server.
+
+Features:
+- Email and password accounts, in your control
+- Profile, preferences, and settings in plain app-standard screens
+- Matching and messaging on a server you (or the community) runs
+
+A Homebodies server is required to sign in; the server is open source
+and can be self-hosted.

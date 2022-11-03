@@ -1,5 +1,3 @@
+.venv
+*.db
 __pycache__/
-*.pyc
-.venv/
-homebodies.db
-.env

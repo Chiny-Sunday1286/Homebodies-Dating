@@ -67,19 +67,24 @@ function viewAuth(err = "") {
           <label>I am</label><select name="gender"><option value="woman">a woman</option><option value="man">a man</option><option value="nonbinary">non-binary</option></select>
           <label>Age</label><input name="age" type="number" min="18" max="99" required value="25">
         </div>
-        <label>Email</label><input name="email" type="email" required>
-        <label>Password</label><input name="password" type="password" required minlength="8">
+        <label>Email</label><input name="email" type="email" required autocomplete="email">
+        <label>Password</label><input name="password" type="password" required minlength="8" autocomplete="current-password">
         <div class="err">${esc(err)}</div>
         <button class="btn" type="submit">Home is where the heart is</button>
       </form>
     </div>`;
   let mode = "login";
-  $("#mode").onclick = (e) => {
-    const b = e.target.closest(".chip"); if (!b) return;
-    mode = b.dataset.m;
-    document.querySelectorAll("#mode .chip").forEach((c) => c.classList.toggle("on", c === b));
-    $("#reg-only").hidden = mode === "login";
+  const setMode = (m) => {
+    mode = m;
+    document.querySelectorAll("#mode .chip").forEach((c) => c.classList.toggle("on", c.dataset.m === m));
+    const reg = $("#reg-only");
+    reg.hidden = m === "login";
+    // disabled fields skip HTML5 validation and FormData — hidden `required`
+    // inputs would otherwise block submit invisibly
+    reg.querySelectorAll("input,select").forEach((el) => (el.disabled = m === "login"));
   };
+  setMode("login");
+  $("#mode").onclick = (e) => { const b = e.target.closest(".chip"); if (b) setMode(b.dataset.m); };
   $("#f").onsubmit = async (e) => {
     e.preventDefault();
     const fd = Object.fromEntries(new FormData(e.target).entries());

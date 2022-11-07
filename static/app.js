@@ -72,7 +72,10 @@ function viewAuth(err = "") {
         <div class="err">${esc(err)}</div>
         <button class="btn" type="submit">Home is where the heart is</button>
       </form>
-    </div>`;
+    </div>
+    <p class="sub" style="text-align:center;font-size:12px">By joining you agree to our
+      <a href="/legal-terms.html">Terms</a> &amp;
+      <a href="/legal-privacy.html">Privacy policy</a>.</p>`;
   let mode = "login";
   const setMode = (m) => {
     mode = m;
@@ -277,6 +280,7 @@ async function viewAccount() {
       <div class="chips" id="theme">
         ${["system", "light", "dark"].map((v) => `<button type="button" class="chip ${(localStorage.getItem("hb_theme") || "system") === v ? "on" : ""}" data-v="${v}">${v}</button>`).join("")}
       </div></div>
+    <div class="card"><button class="btn ghost" id="del" style="color:#c44">Delete account</button></div>
     <div class="card"><button class="btn ghost" id="out">Sign out</button></div>`;
   wireSettings(() => toast("Preferences saved."));
   $("#savebio").onclick = async () => {
@@ -290,6 +294,13 @@ async function viewAccount() {
     document.querySelectorAll("#theme .chip").forEach((c) => c.classList.toggle("on", c === b));
   };
   $("#out").onclick = async () => { await api("/logout", { method: "POST" }); me = null; go("#/auth"); };
+  $("#del").onclick = async () => {
+    if (!confirm("Delete your account and everything in it? This cannot be undone.")) return;
+    await api("/account", { method: "DELETE" });
+    me = null;
+    go("#/auth");
+    toast("Your account and data are gone. Take care of yourself.");
+  };
   const f = $("#prefs");
   if (f) f.onsubmit = async (e) => {
     e.preventDefault();

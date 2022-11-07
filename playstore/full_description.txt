@@ -1,0 +1,18 @@
+Homebodies is a dating app for homebodies. No endless swipe treadmill, no noise —
+just nearby people who would rather cook something in, watch one more episode, and
+take a slow walk than shout over a loud bar.
+
+How it works
+• See nearby members as calm, readable cards — pass or heart.
+• When you both heart each other it is a match, and she has 24 hours to make
+  the first move. Pressure off, on both sides.
+• Chat about small, cozy things: movie nights, sourdough, the good blanket.
+
+Why Homebodies
+• Built for people who stay in — every screen is tuned for quiet evenings.
+• Women message first, so conversations start with consent, not copy-paste.
+• A cold, clean light mode and a deep dark mode. Purple, never neon.
+• Independent and open source. We do not sell your data, and you can delete
+  your account (and everything in it) from inside the app anytime.
+
+Come in. Stay in. Stay near.

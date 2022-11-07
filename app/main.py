@@ -164,6 +164,25 @@ def put_profile(body: ProfileIn, user=Depends(current_user)):
     return {"display_name": name, "bio": bio}
 
 
+@app.delete("/account")
+def delete_account(response: Response, user=Depends(current_user)):
+    """Remove the user and everything attached to them (Play policy: in-app
+    account deletion must erase the data behind the account)."""
+    uid = user["id"]
+    with db() as c:
+        convs = [r["id"] for r in c.execute(
+            "SELECT id FROM conversations WHERE user_a = ? OR user_b = ?", (uid, uid))]
+        c.execute("DELETE FROM messages WHERE sender_id = ?", (uid,))
+        for cid in convs:
+            c.execute("DELETE FROM messages WHERE conversation_id = ?", (cid,))
+        c.execute("DELETE FROM conversations WHERE user_a = ? OR user_b = ?", (uid, uid))
+        c.execute("DELETE FROM likes WHERE user_id = ? OR target_id = ?", (uid, uid))
+        c.execute("DELETE FROM reset_tokens WHERE user_id = ?", (uid,))
+        c.execute("DELETE FROM users WHERE id = ?", (uid,))
+    response.delete_cookie("hb_session")
+    return {"ok": True}
+
+
 app.mount("/", StaticFiles(directory=os.path.join(os.path.dirname(__file__), "..", "static"), html=True), name="static")
 
 

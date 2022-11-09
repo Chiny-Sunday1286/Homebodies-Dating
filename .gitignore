@@ -2,3 +2,12 @@
 *.db
 __pycache__/
 .env
+
+# Capacitor wrapper
+wrapper/node_modules/
+wrapper/keystore/
+wrapper/keystore.properties
+wrapper/android/build/
+wrapper/android/app/build/
+wrapper/android/.gradle/
+wrapper/android/local.properties

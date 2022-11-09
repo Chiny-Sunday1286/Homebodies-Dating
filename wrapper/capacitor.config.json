@@ -1,0 +1,11 @@
+{
+  "appId": "com.homebodies.app",
+  "appName": "Homebodies",
+  "webDir": "www",
+  "server": {
+    "url": "http://localhost:8123"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

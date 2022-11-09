@@ -23,6 +23,8 @@ cookie sessions, password reset, per-user settings. SQLite, FastAPI.
 
 ## Packaging (F-Droid)
 
+- The Android client is the Capacitor WebView wrapper in `wrapper/`
+  (`capacitor.config.json` points it at the deployed HTTPS backend).
 - Package id: `com.homebodies.app` (final, before first MR)
 - Every release is tagged (`vX.Y.Z`) and gets a unique ascending
   `versionCode` — see `fdroid/com.homebodies.app.yml`.

@@ -14,7 +14,9 @@ Play uploads an **Android app (AAB)**, not a website. The plan is a WebView wrap
 ## Technical
 - [x] Backend already offers **in-app account deletion** (DELETE /account, Account
       screen) — Google policy requires this for any app with sign-in.
-- [ ] App must be an **AAB**, signed via **Play App Signing**.
+- [ ] App must be an **AAB**, signed via **Play App Signing** — the upload
+      artifact now builds from `wrapper/` (Capacitor 8, `com.homebodies.app`,
+      `./gradlew bundleRelease`); upload key in `wrapper/keystore/` (not in git).
 - [ ] **targetSdk = 36 (Android 16)** — mandatory for new apps since 2026-08-31.
       A Capacitor build today meets this.
 - [ ] Backend behind **public HTTPS** with a real domain (TLS); session cookie

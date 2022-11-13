@@ -10,6 +10,7 @@ import os
 import secrets
 import time
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -26,15 +27,25 @@ def pw_length(value: str) -> str:
         raise ValueError("Password must be at least eight characters")
     return value
 
-app = FastAPI(title="Homebodies", version="0.2.0", redoc_url=None, docs_url=None)
+app = FastAPI(title="Homebodies", version="0.2.1", redoc_url=None, docs_url=None)
+# The Android app bundles this UI and calls the API cross-origin with a
+# Bearer token; Capacitor's WebView reports itself as https://localhost.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://localhost", "http://localhost"],
+    allow_methods=["*"],
+    allow_headers=["content-type", "authorization"],
+)
 app.include_router(social_router)
 
 
-def start_session(response: Response, uid: int) -> None:
+def start_session(response: Response, uid: int) -> str:
+    token = sign({"uid": uid, "exp": int(time.time()) + SESSION_TTL})
     response.set_cookie(
-        "hb_session", sign({"uid": uid, "exp": int(time.time()) + SESSION_TTL}),
+        "hb_session", token,
         httponly=True, samesite="lax", max_age=SESSION_TTL,
     )
+    return token
 
 
 class ResetIn(BaseModel):
@@ -79,9 +90,9 @@ def register(user: RegisterIn, response: Response):
             (user.email, user.username, user.display_name, user.gender, user.age,
              hash_password(user.password), _now()),
         )
-        uid = cur.lastrowid
-    start_session(response, uid)
-    return {"id": uid, "email": user.email, "username": user.username}
+        uid = int(cur.lastrowid)
+    session = start_session(response, uid)
+    return {"id": uid, "email": user.email, "username": user.username, "session": session}
 
 
 @app.post("/login")
@@ -90,8 +101,8 @@ def login(user: LoginIn, response: Response):
         row = c.execute("SELECT * FROM users WHERE email = ?", (user.email,)).fetchone()
     if not row or not verify_password(user.password, row["pw_hash"]):
         raise HTTPException(401, "Invalid email or password")
-    start_session(response, row["id"])
-    return {"id": row["id"], "username": row["username"]}
+    session = start_session(response, row["id"])
+    return {"id": row["id"], "username": row["username"], "session": session}
 
 
 @app.post("/logout")

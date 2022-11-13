@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Homebodies</string>
+    <string name="tagline">Stay in. Stay near.</string>
+
+    <!-- auth -->
+    <string name="login">Log in</string>
+    <string name="register">Join Homebodies</string>
+    <string name="forgot">Forgot password?</string>
+    <string name="forgot_title">Reset your password</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="username">Username</string>
+    <string name="display_name">Display name</string>
+    <string name="age">Age</string>
+    <string name="gender">I am</string>
+    <string name="gender_woman">Woman</string>
+    <string name="gender_man">Man</string>
+    <string name="gender_nonbinary">Nonbinary</string>
+    <string name="send_reset_link">Send me a reset link</string>
+
+    <!-- tabs -->
+    <string name="tab_deck">Deck</string>
+    <string name="tab_matches">Matches</string>
+    <string name="tab_account">Account</string>
+
+    <!-- deck -->
+    <string name="deck_title">Nearby homebodies</string>
+    <string name="deck_empty">No more cozy souls nearby — widen your range in Account.</string>
+    <string name="deck_loading">Finding homebodies…</string>
+    <string name="like">Like</string>
+    <string name="pass">Pass</string>
+    <string name="undo_pass">Undo pass</string>
+    <string name="matched_toast">It is a match. She has 24 hours to make the first move.</string>
+    <string name="view_match">View match</string>
+
+    <!-- matches -->
+    <string name="matches_empty">No matches yet. Like someone on the deck and mean it.</string>
+    <string name="match_waiting">Waiting for her first move · %1$d h left</string>
+    <string name="match_expired">First move expired</string>
+    <string name="match_say_hi">Say hi 👋</string>
+
+    <!-- chat -->
+    <string name="chat_hint">Say something cozy…</string>
+    <string name="chat_first_locked">In Homebodies, she makes the first move.</string>
+    <string name="chat_empty">Just matched. Break the ice.</string>
+
+    <!-- onboarding + account -->
+    <string name="onboarding_title">Make yourself at home</string>
+    <string name="onboarding_sub">A few cozy preferences before the deck opens.</string>
+    <string name="bring_you_in">What brings you in?</string>
+    <string name="intent_casual">Keeping it light</string>
+    <string name="intent_relationship">Something real</string>
+    <string name="intent_friendship">Cozy friends</string>
+    <string name="show_me">Show me</string>
+    <string name="who_everyone">Everyone</string>
+    <string name="who_women">Women</string>
+    <string name="who_men">Men</string>
+    <string name="age_range">Age range</string>
+    <string name="age_min_label">Minimum: %1$d</string>
+    <string name="age_max_label">Maximum: %1$d</string>
+    <string name="within">Within</string>
+    <string name="radius_label">%1$d km of home</string>
+    <string name="save">Save</string>
+    <string name="age_range_bad">Minimum age is above the maximum — swap those.</string>
+
+    <string name="profile_title">Your profile</string>
+    <string name="bio">Bio</string>
+    <string name="prefs_title">Your preferences</string>
+    <string name="theme_title">Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">System</string>
+    <string name="server_title">Server</string>
+    <string name="server_hint">API override for testing. Leave empty for the built-in address.</string>
+    <string name="sign_out">Sign out</string>
+    <string name="delete_account">Delete my account</string>
+    <string name="delete_confirm">Delete your account and everything in it? This cannot be undone.</string>
+    <string name="delete_done">Your account and data are gone. Take care of yourself.</string>
+    <string name="saved_toast">Saved.</string>
+
+    <string name="deck_count">%1$d homebodies near you</string>
+    <string name="pick_gender">Pick who you are.</string>
+    <string name="invalid_age">Age must be 18 or more.</string>
+    <string name="pick_intent">Pick what brings you in.</string>
+    <string name="forgot_sent">If that email exists, a reset link is on its way.</string>
+    <string name="legal_links">Privacy · Terms</string>
+    <string name="offline_error">Can\'t reach Homebodies — check your connection.</string>
+    <string name="signed_out_toast">Signed out. Come back soon.</string>
+</resources>

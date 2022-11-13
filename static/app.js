@@ -3,11 +3,26 @@ const view = $("#view"), tabs = $("#tabs");
 const ART = ["🛋️","☕","🎮","📚","🌧️","🍜","🧦","🎬","🕯️","🫖","🌙","🍿"];
 let me = null, pollTimer = null;
 
+// API base: empty = same-origin (web build); in the APK, config.js points
+// the bundled UI at the deployed backend and the session rides a Bearer
+// token instead of a cookie (cross-origin cookies are unreliable).
+const API_BASE = (window.HB_API || "").replace(/\/+$/, "");
+const TOKEN_KEY = "hb_token";
+
 async function api(path, opts = {}) {
-  const r = await fetch(path, { headers: { "Content-Type": "application/json" }, ...opts });
+  const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
+  if (API_BASE) {
+    const t = localStorage.getItem(TOKEN_KEY);
+    if (t) headers.Authorization = "Bearer " + t;
+  }
+  let r;
+  try { r = await fetch(API_BASE + path, { ...opts, headers }); }
+  catch { throw new Error("Can't reach Homebodies — check your connection."); }
   let data = null;
   try { data = await r.json(); } catch {}
+  if (r.status === 401) localStorage.removeItem(TOKEN_KEY);
   if (!r.ok) throw new Error((data && data.detail) || "Something went wrong");
+  if (API_BASE && data && data.session) localStorage.setItem(TOKEN_KEY, data.session);
   return data;
 }
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -293,10 +308,11 @@ async function viewAccount() {
     setTheme(b.dataset.v);
     document.querySelectorAll("#theme .chip").forEach((c) => c.classList.toggle("on", c === b));
   };
-  $("#out").onclick = async () => { await api("/logout", { method: "POST" }); me = null; go("#/auth"); };
+  $("#out").onclick = async () => { await api("/logout", { method: "POST" }); localStorage.removeItem(TOKEN_KEY); me = null; go("#/auth"); };
   $("#del").onclick = async () => {
     if (!confirm("Delete your account and everything in it? This cannot be undone.")) return;
     await api("/account", { method: "DELETE" });
+    localStorage.removeItem(TOKEN_KEY);
     me = null;
     go("#/auth");
     toast("Your account and data are gone. Take care of yourself.");

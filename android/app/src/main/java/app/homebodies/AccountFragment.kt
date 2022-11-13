@@ -1,0 +1,147 @@
+package app.homebodies
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import app.homebodies.databinding.FragmentAccountBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.launch
+import org.json.JSONObject
+
+class AccountFragment : Fragment() {
+    private var _b: FragmentAccountBinding? = null
+    private val b get() = _b!!
+
+    private lateinit var form: SettingsForm
+    private var bound = false
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?,
+    ): View {
+        _b = FragmentAccountBinding.inflate(inflater, container, false)
+        return b.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        form = SettingsForm(b.form)
+        bind(Session.ensureMe())
+        b.groupTheme.checkTag(Session.themeTag())
+
+        b.groupTheme.setOnCheckedStateChangeListener { _, ids ->
+            val id = ids.firstOrNull() ?: return@setOnCheckedStateChangeListener
+            when (id) {
+                b.themeSystem.id -> Session.setThemeTag("system")
+                b.themeLight.id -> Session.setThemeTag("light")
+                b.themeDark.id -> Session.setThemeTag("dark")
+            }
+            AppCompatDelegate.setDefaultNightMode(Session.nightMode())
+        }
+
+        b.btnSaveProfile.setOnClickListener { saveProfile() }
+        b.btnSavePrefs.setOnClickListener { savePrefs() }
+        b.btnSaveServer.setOnClickListener {
+            Api.setServer(b.inputServer.text?.toString())
+            Toast.makeText(requireContext(), R.string.saved_toast, Toast.LENGTH_SHORT).show()
+            b.currentServer.text = Api.base()
+        }
+        b.btnSignOut.setOnClickListener { signOut() }
+        b.btnDeleteAccount.setOnClickListener { confirmDelete() }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        refreshMe()
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _b = null
+        bound = false
+    }
+
+    private fun bind(me: JSONObject?) {
+        if (me == null || bound) return
+        bound = true
+        b.inputDisplayName.setText(me.optString("display_name"))
+        b.inputBio.setText(me.optString("bio"))
+        form.fill(me.optJSONObject("settings"))
+        b.currentServer.text = Api.base()
+        val override = Session.prefsStore().getString("server_override", null)
+        if (!override.isNullOrBlank()) b.inputServer.setText(override)
+    }
+
+    private fun refreshMe() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val me = Api.get("/me") as? JSONObject ?: return@launch
+                Session.setMe(me)
+                bind(me)
+            } catch (e: Exception) {
+                requireActivity().toastError(e)
+            }
+        }
+    }
+
+    private fun saveProfile() {
+        val body = JSONObject()
+            .put("display_name", b.inputDisplayName.text?.toString()?.trim().orEmpty())
+            .put("bio", b.inputBio.text?.toString()?.trim().orEmpty())
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                Api.put("/profile", body)
+                Toast.makeText(requireContext(), R.string.saved_toast, Toast.LENGTH_SHORT).show()
+            } catch (e: Exception) {
+                requireActivity().toastError(e)
+            }
+        }
+    }
+
+    private fun savePrefs() {
+        val settings = form.collect()
+        if (settings == null) {
+            Toast.makeText(requireContext(), R.string.age_range_bad, Toast.LENGTH_SHORT).show()
+            return
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                Api.put("/settings", JSONObject().put("settings", settings))
+                Toast.makeText(requireContext(), R.string.saved_toast, Toast.LENGTH_SHORT).show()
+            } catch (e: Exception) {
+                requireActivity().toastError(e)
+            }
+        }
+    }
+
+    private fun signOut() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            runCatching { Api.post("/logout") }
+            Session.logout()
+            requireActivity().goAuth()
+        }
+    }
+
+    private fun confirmDelete() {
+        MaterialAlertDialogBuilder(requireContext())
+            .setMessage(R.string.delete_confirm)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.delete_account) { _, _ ->
+                viewLifecycleOwner.lifecycleScope.launch {
+                    try {
+                        Api.delete("/account")
+                        Toast.makeText(requireContext(), R.string.delete_done, Toast.LENGTH_LONG).show()
+                    } catch (e: Exception) {
+                        requireActivity().toastError(e)
+                    } finally {
+                        Session.logout()
+                        requireActivity().goAuth()
+                    }
+                }
+            }
+            .show()
+    }
+}

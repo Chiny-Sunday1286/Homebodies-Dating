@@ -1,3 +1,39 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>Homebodies</title></head>
-<body><p>Loading Homebodies…</p></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homebodies — Stay in. Stay near.</title>
+<script>
+const t = localStorage.getItem("hb_theme") || "system";
+const dark = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+document.documentElement.dataset.theme = dark ? "dark" : "light";
+</script>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="wordmark" href="#/deck">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5.5 10v9h13v-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 16.6c-1.9-1.5-2.9-2.4-2.9-3.5a1.6 1.6 0 0 1 2.9-.9 1.6 1.6 0 0 1 2.9.9c0 1.1-1 2-2.9 3.5z" fill="currentColor"/>
+    </svg>
+    <span>Homebodies</span>
+  </a>
+  <button id="theme-btn" class="icon-btn" title="Theme">◐</button>
+</header>
+
+<main id="view" aria-live="polite"></main>
+
+<nav id="tabs" class="tabbar" hidden>
+  <a href="#/deck" data-tab="deck"><svg viewBox="0 0 24 24"><path d="M7 4h10a2 2 0 0 1 2 2v10M5 8v10a2 2 0 0 0 2 2h10M9 4v12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Deck</span></a>
+  <a href="#/matches" data-tab="matches"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Matches</span></a>
+  <a href="#/account" data-tab="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 19.5c1.5-3 4-4.5 7-4.5s5.5 1.5 7 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Account</span></a>
+</nav>
+
+<div id="toast" class="toast" hidden></div>
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

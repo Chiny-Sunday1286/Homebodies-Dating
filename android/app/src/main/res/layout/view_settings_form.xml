@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared settings form: used by onboarding and the account screen. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/bring_you_in" style="@style/SectionTitle" />
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/groupIntent"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        app:singleSelection="true">
+        <com.google.android.material.chip.Chip android:id="@+id/intentCasual"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="casual" android:text="@string/intent_casual"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.google.android.material.chip.Chip android:id="@+id/intentRelationship"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="relationship" android:text="@string/intent_relationship"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.google.android.material.chip.Chip android:id="@+id/intentFriendship"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="friendship" android:text="@string/intent_friendship"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/show_me" style="@style/SectionTitle" />
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/groupWho"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        app:singleSelection="true">
+        <com.google.android.material.chip.Chip android:id="@+id/whoEveryone"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="everyone" android:text="@string/who_everyone"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.google.android.material.chip.Chip android:id="@+id/whoWomen"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="women" android:text="@string/who_women"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.google.android.material.chip.Chip android:id="@+id/whoMen"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="men" android:text="@string/who_men"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/age_range" style="@style/SectionTitle" />
+    <TextView android:id="@+id/labelAmin"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/MutedText" />
+    <com.google.android.material.slider.Slider
+        android:id="@+id/sliderAmin"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:valueFrom="18" android:valueTo="99" android:stepSize="1" android:value="18" />
+    <TextView android:id="@+id/labelAmax"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/MutedText" />
+    <com.google.android.material.slider.Slider
+        android:id="@+id/sliderAmax"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:valueFrom="18" android:valueTo="99" android:stepSize="1" android:value="99" />
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/within" style="@style/SectionTitle" />
+    <TextView android:id="@+id/labelRad"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/MutedText" />
+    <com.google.android.material.slider.Slider
+        android:id="@+id/sliderRad"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:valueFrom="1" android:valueTo="100" android:stepSize="1" android:value="50" />
+</LinearLayout>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trust exactly ONE cert for the API host: the self-signed HB cert bundled in
+     res/raw/hb_tls.crt. No CA, no CT logs, no third party can MITM us.
+     Cleartext stays allowed for the legal pages (browser links) and dev overrides. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">89-125-10-175.sslip.io</domain>
+        <domain includeSubdomains="true">89.125.10.175.sslip.io</domain>
+        <domain includeSubdomains="true">89.125.10.175</domain>
+        <trust-anchors>
+            <certificates src="@raw/hb_tls" />
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>

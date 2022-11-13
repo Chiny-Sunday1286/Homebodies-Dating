@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/tabDeck" android:icon="@drawable/ic_deck"
+        android:title="@string/tab_deck" />
+    <item android:id="@+id/tabMatches" android:icon="@drawable/ic_chat"
+        android:title="@string/tab_matches" />
+    <item android:id="@+id/tabAccount" android:icon="@drawable/ic_person"
+        android:title="@string/tab_account" />
+</menu>

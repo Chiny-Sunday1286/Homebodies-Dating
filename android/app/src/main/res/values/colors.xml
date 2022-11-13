@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Palette mirrored from the web front end's light theme (styles.css). -->
+<resources>
+    <color name="bg">#edf1f7</color>
+    <color name="card">#f8fafc</color>
+    <color name="ink">#242833</color>
+    <color name="muted">#6a7180</color>
+    <color name="line">#d9cff3</color>
+    <color name="line_strong">#b9a8ea</color>
+    <color name="accent">#6d4aff</color>
+    <color name="accent_ink">#ffffff</color>
+    <color name="accent_soft">#efeaff</color>
+    <color name="danger">#ef4f66</color>
+    <color name="bubble_in">#f8fafc</color>
+</resources>

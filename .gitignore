@@ -11,3 +11,11 @@ wrapper/android/build/
 wrapper/android/app/build/
 wrapper/android/.gradle/
 wrapper/android/local.properties
+
+# native Android client build bits (keystore never in git)
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/keystore/
+android/keystore.properties

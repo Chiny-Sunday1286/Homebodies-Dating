@@ -1,0 +1,81 @@
+package app.homebodies
+
+import org.json.JSONObject
+
+data class Card(
+    val id: Int,
+    val username: String,
+    val name: String,
+    val age: Int,
+    val gender: String,
+    val bio: String,
+    val distanceKm: Int,
+) {
+    companion object {
+        fun from(o: JSONObject) = Card(
+            id = o.getInt("id"),
+            username = o.optString("username"),
+            name = o.optString("display_name"),
+            age = o.optInt("age"),
+            gender = o.optString("gender"),
+            bio = o.optString("bio"),
+            distanceKm = o.optInt("distance_km"),
+        )
+    }
+}
+
+private val COZY_EMOJI = listOf("🕯️", "☕️", "🫖", "🌿", "📚", "🧣", "🕰️", "🪴", "🧶", "🍂", "🌙", "🐈")
+
+fun cozyEmoji(seed: String): String =
+    COZY_EMOJI[(seed.hashCode() and 0x7fffffff) % COZY_EMOJI.size]
+
+fun genderLabel(o: JSONObject): String = when (o.optString("gender")) {
+    "woman" -> "woman"
+    "man" -> "man"
+    "nonbinary" -> "nonbinary"
+    else -> ""
+}
+
+data class MatchItem(
+    val convId: Int,
+    val card: Card,
+    val canMessage: Boolean,
+    val expired: Boolean,
+    val hoursLeft: Int?,
+    val lastBody: String?,
+    val lastMine: Boolean,
+) {
+    companion object {
+        fun from(o: JSONObject): MatchItem {
+            val last = o.optJSONObject("last_message")
+            return MatchItem(
+                convId = o.getInt("conversation_id"),
+                card = Card.from(o.getJSONObject("user")),
+                canMessage = o.optBoolean("can_message"),
+                expired = o.optBoolean("expired"),
+                hoursLeft = if (o.isNull("hours_left")) null else o.optInt("hours_left"),
+                lastBody = last?.optString("body")?.takeIf { it.isNotEmpty() },
+                lastMine = last?.optBoolean("mine") ?: false,
+            )
+        }
+    }
+}
+
+data class Msg(val id: Int, val mine: Boolean, val body: String, val at: Long) {
+    companion object {
+        fun from(o: JSONObject) = Msg(
+            id = o.getInt("id"),
+            mine = o.optBoolean("mine"),
+            body = o.optString("body"),
+            at = o.optLong("created_at"),
+        )
+    }
+}
+
+fun settingsJson(intent: String, who: String, ageMin: Int, ageMax: Int, radiusKm: Int) =
+    JSONObject()
+        .put("intent", intent)
+        .put("show_gender", who)
+        .put("age_min", ageMin)
+        .put("age_max", ageMax)
+        .put("radius_km", radiusKm)

@@ -107,7 +107,9 @@ def unsign(token: str) -> dict | None:
 
 
 def current_user(request: Request):
-    payload = unsign(request.cookies.get("hb_session", ""))
+    auth = request.headers.get("authorization", "")
+    token = auth[7:] if auth[:7].lower() == "bearer " else request.cookies.get("hb_session", "")
+    payload = unsign(token)
     if not payload:
         raise HTTPException(401, "Not signed in")
     with db() as c:

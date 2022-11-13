@@ -8,7 +8,7 @@
             <certificates src="system" />
         </trust-anchors>
     </base-config>
-    <domain-config cleartextTrafficPermitted="true">
+    <domain-config cleartextTrafficPermitted="false">
         <domain includeSubdomains="true">89-125-10-175.sslip.io</domain>
         <domain includeSubdomains="true">89.125.10.175.sslip.io</domain>
         <domain includeSubdomains="true">89.125.10.175</domain>

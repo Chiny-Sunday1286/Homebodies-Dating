@@ -61,26 +61,11 @@ object Api {
 
     private suspend fun request(method: String, path: String, body: JSONObject? = null): Any? =
         withContext(Dispatchers.IO) {
-            val origin = base()
-            // If the transport dies (broken IPv6/NAT64 route, firewall
-            // on 443), retry once over plain HTTP on the same host.
-            // API_BASE is an IPv4 literal, so DNS can never steer us
-            // onto a broken synthesized-AAAA path.
-            val origins = if (origin.startsWith("https://"))
-                listOf(origin, origin.replaceFirst("https://", "http://"))
-            else listOf(origin)
-            var lastFailure: ApiError? = null
-            for ((i, urlBase) in origins.withIndex()) {
-                try {
-                    return@withContext single(method, urlBase, path, body)
-                } catch (e: ApiError) {
-                    if (e.code != 0) throw e
-                    lastFailure = e
-                    if (i + 1 < origins.size)
-                        android.util.Log.w("HB", "transport dead on $urlBase — next try ${origins[i + 1]}")
-                }
-            }
-            throw lastFailure!!
+            // Transport rule: TLS or nothing. No cleartext retry — the
+            // bearer token must never cross a public Wi-Fi in plaintext.
+            // API_BASE is a hostname that resolves A-only, so DNS can
+            // never steer us onto a broken synthesized-AAAA path.
+            single(method, base(), path, body)
         }
 
     private fun single(method: String, origin: String, path: String, body: JSONObject?): Any? {

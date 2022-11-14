@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Homebodies" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.Homebodies.Base" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/accent</item>
         <item name="colorOnPrimary">@color/accent_ink</item>
         <item name="colorPrimaryContainer">@color/accent_soft</item>
@@ -8,11 +8,20 @@
         <item name="colorSurface">@color/card</item>
         <item name="colorOnSurface">@color/ink</item>
         <item name="android:colorBackground">@color/bg</item>
+        <item name="android:windowBackground">@drawable/bg_screen</item>
         <item name="colorOnBackground">@color/ink</item>
         <item name="colorError">@color/danger</item>
         <item name="colorOutline">@color/line</item>
         <item name="colorOutlineVariant">@color/line</item>
-        <item name="android:fitsSystemWindows">true</item>
+        <!-- Edge-to-edge: the gradient window background paints behind both
+             system bars; roots use android:fitsSystemWindows to pad content. -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <!-- Extend the window into the bottom gesture/cutout area; without this
+             some OEMs letterbox that strip in black. -->
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
     </style>
 
     <style name="Card">
@@ -31,4 +40,11 @@
     <style name="MutedText" parent="TextAppearance.Material3.BodySmall">
         <item name="android:textColor">@color/muted</item>
     </style>
+
+    <!-- Pastel canvas = dark system icons; night flips them back to light. -->
+    <style name="Theme.Homebodies" parent="Theme.Homebodies.Base">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
 </resources>

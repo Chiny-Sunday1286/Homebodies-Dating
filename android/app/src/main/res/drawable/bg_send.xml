@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Circular send button: purple to violet gradient. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <gradient android:type="linear" android:angle="315"
+        android:startColor="@color/violet_a" android:endColor="@color/violet_b" />
+</shape>

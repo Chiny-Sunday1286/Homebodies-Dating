@@ -12,4 +12,16 @@
     <color name="accent_soft">#262042</color>
     <color name="danger">#ff6b81</color>
     <color name="bubble_in">#1b1e28</color>
+
+    <!-- Night keeps the same language, just deep: indigo wash to blue wash -->
+    <color name="grad_a">#1C1531</color>
+    <color name="grad_b">#14161D</color>
+    <color name="grad_c">#0F1A2A</color>
+    <color name="glow_a">#268D7BFF</color>
+    <color name="glow_b">#008D7BFF</color>
+    <color name="glass">#C7272C3E</color>
+    <color name="glass_edge">#33FFFFFF</color>
+    <color name="violet_a">#8D7BFF</color>
+    <color name="violet_b">#B18CFF</color>
+    <color name="bubble_mine_ink">#FFFFFF</color>
 </resources>

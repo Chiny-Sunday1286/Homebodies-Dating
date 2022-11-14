@@ -108,6 +108,7 @@ class DeckFragment : Fragment() {
         lp.setMargins(inset, inset / 2, inset, 0)
         item.root.layoutParams = lp
         item.root.alpha = if (offset == 0) 1f else 0.55f
+        if (offset == 0) item.root.setBackgroundResource(R.drawable.bg_card_solid)
         item.root.translationZ = dp * (10 - offset * 3)
         b.deckFrame.addView(item.root)
     }

@@ -17,6 +17,7 @@ class OnboardingActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         Session.init(this)
         b = ActivityOnboardingBinding.inflate(layoutInflater)
+        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(b.root)
         form = SettingsForm(b.form)
         form.fill(Session.ensureMe()?.optJSONObject("settings"))

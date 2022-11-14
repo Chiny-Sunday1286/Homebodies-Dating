@@ -28,6 +28,7 @@ class AuthActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         Session.init(this)
         b = ActivityAuthBinding.inflate(layoutInflater)
+        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(b.root)
 
         b.legalLinks.text = legalLinks()

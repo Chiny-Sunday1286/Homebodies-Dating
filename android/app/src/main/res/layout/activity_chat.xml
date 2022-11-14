@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fitsSystemWindows="true" 
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:background="@color/bg">
+    android:orientation="vertical">
 
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="horizontal" android:gravity="center_vertical"
@@ -41,16 +42,18 @@
         android:padding="10dp">
         <EditText android:id="@+id/chatInput"
             android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:background="@drawable/bg_card"
+            android:layout_weight="1" android:background="@drawable/bg_input_pill"
             android:hint="@string/chat_hint" android:textColorHint="@color/muted"
-            android:textColor="@color/ink" android:padding="12dp"
+            android:textColor="@color/ink" android:paddingHorizontal="18dp"
+            android:paddingVertical="13dp"
             android:inputType="textMultiLine|textCapSentences" android:maxLines="5"
             android:importantForAutofill="no" />
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnSend" style="@style/Widget.Material3.Button.IconButton.Filled"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            app:icon="@drawable/ic_send" app:iconTint="@color/accent_ink"
+        <ImageButton android:id="@+id/btnSend"
+            android:layout_width="46dp" android:layout_height="46dp"
+            android:layout_gravity="bottom" android:layout_marginStart="8dp"
+            android:background="@drawable/bg_send" android:src="@drawable/ic_send"
+            android:scaleType="fitCenter" android:padding="12dp"
+            app:tint="@color/bubble_mine_ink"
             android:contentDescription="@string/chat_hint" />
     </LinearLayout>
 
@@ -60,3 +63,4 @@
         android:text="@string/chat_first_locked" style="@style/MutedText"
         android:visibility="gone" />
 </LinearLayout>
+

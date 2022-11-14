@@ -21,6 +21,7 @@ class MainActivity : AppCompatActivity() {
             return
         }
         b = ActivityMainBinding.inflate(layoutInflater)
+        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(b.root)
 
         if (savedInstanceState == null) show(DeckFragment())

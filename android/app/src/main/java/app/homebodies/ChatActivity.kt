@@ -55,6 +55,7 @@ class ChatActivity : AppCompatActivity() {
             return
         }
         b = ActivityChatBinding.inflate(layoutInflater)
+        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(b.root)
 
         convId = intent.getIntExtra(EXTRA_CONV, 0)
@@ -169,6 +170,9 @@ class ChatActivity : AppCompatActivity() {
             holder.item.bubble.text = m.body
             holder.item.bubble.setBackgroundResource(
                 if (m.mine) R.drawable.bg_bubble_mine else R.drawable.bg_bubble_theirs
+            )
+            holder.item.bubble.setTextColor(
+                getColor(if (m.mine) R.color.bubble_mine_ink else R.color.ink)
             )
             holder.item.bubbleRow.gravity =
                 if (m.mine) android.view.Gravity.END else android.view.Gravity.START

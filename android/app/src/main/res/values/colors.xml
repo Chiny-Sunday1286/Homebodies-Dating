@@ -12,4 +12,17 @@
     <color name="accent_soft">#efeaff</color>
     <color name="danger">#ef4f66</color>
     <color name="bubble_in">#f8fafc</color>
+
+    <!-- Dribbble-style pastel/glass language -->
+    <color name="grad_a">#F6EFF9</color>
+    <color name="grad_b">#F0F0F7</color>
+    <color name="grad_c">#E9F1F8</color>
+    <color name="glow_a">#33F0CFF0</color>
+    <color name="glow_b">#00F0CFF0</color>
+    <color name="glass">#D9FFFFFF</color>
+    <!-- Hairline edges tinted lavender, so cards read against the pale wash. -->
+    <color name="glass_edge">#80D9CFF3</color>
+    <color name="violet_a">#7C3AED</color>
+    <color name="violet_b">#A855F7</color>
+    <color name="bubble_mine_ink">#FFFFFF</color>
 </resources>

@@ -11,6 +11,11 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Session.init(this)
+
+        // Offline test build: a token means nothing without a server —
+        // run the whole GUI on bundled data instead of dialing a placeholder.
+        if (BuildConfig.API_BASE.contains(".invalid") && !Session.isDemo()) Session.setDemo(true)
+
         if (!Session.hasToken() && !Session.isDemo()) {
             goAuth()
             return

@@ -24,6 +24,19 @@
             android:layout_marginBottom="22dp"
             android:text="@string/tagline" style="@style/MutedText" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGoogle"
+            style="@style/Widget.Material3.Button.OutlinedButton.Icon"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/google_sign_in"
+            app:icon="@drawable/ic_google" app:iconTint="@null"
+            app:iconSize="18dp" />
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal" android:layout_marginTop="10dp"
+            android:text="@string/or_divider" style="@style/MutedText" />
+
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/authTabs"
             android:layout_width="wrap_content" android:layout_height="wrap_content"

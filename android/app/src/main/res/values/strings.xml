@@ -86,7 +86,12 @@
     <string name="forgot_sent">If that email exists, a reset link is on its way.</string>
     <string name="legal_links">Privacy · Terms</string>
     <string name="offline_error">Can\'t reach Homebodies — check your connection.</string>
-    <string name="browse_offline">Explore offline</string>
+    <string name="browse_offline">Guest login</string>
+    <string name="guest_title">Guest login — any info works</string>
+    <string name="guest_enter">Enter</string>
+    <string name="google_sign_in">Continue with Google</string>
+    <string name="google_guest_toast">Google sign-in arrives with the server — wandering as a guest for now.</string>
+    <string name="or_divider">or</string>
     <string name="offline_mode">Offline preview — sample people, tap around freely</string>
     <string name="signed_out_toast">Signed out. Come back soon.</string>
 </resources>

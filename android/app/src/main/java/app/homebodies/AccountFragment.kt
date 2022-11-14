@@ -42,6 +42,11 @@ class AccountFragment : Fragment() {
             AppCompatDelegate.setDefaultNightMode(Session.nightMode())
         }
 
+        // Offline test build: no server configured, so no server card.
+        if (BuildConfig.API_BASE.contains(".invalid")) {
+            b.serverSection.visibility = View.GONE
+        }
+
         b.btnSaveProfile.setOnClickListener { saveProfile() }
         b.btnSavePrefs.setOnClickListener { savePrefs() }
         b.btnSaveServer.setOnClickListener {

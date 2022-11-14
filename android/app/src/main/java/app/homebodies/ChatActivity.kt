@@ -50,7 +50,7 @@ class ChatActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Session.init(this)
-        if (!Session.hasToken()) {
+        if (!Session.hasToken() && !Session.isDemo()) {
             goAuth()
             return
         }
@@ -80,6 +80,7 @@ class ChatActivity : AppCompatActivity() {
     }
 
     private fun load(quiet: Boolean) {
+        if (Session.isDemo()) { paintDemo(); return }
         lifecycleScope.launch {
             try {
                 val res = Api.get("/matches/$convId/messages") as? JSONObject ?: return@launch
@@ -111,10 +112,36 @@ class ChatActivity : AppCompatActivity() {
         }
     }
 
+    /** Offline test build: the thread renders from bundled samples, on-device. */
+    private var demoPainted = false
+    private fun paintDemo() {
+        val nora = convId == 9101
+        if (!demoPainted) {
+            demoPainted = true
+            b.peerName.text = if (nora) "Nora, 27" else "Wren, 26"
+            b.peerStatus.text = if (nora) "woman · 3 km away" else "nonbinary · 12 km away"
+            msgs.clear()
+            msgs.addAll(Demo.messages(convId))
+            adapter.notifyDataSetChanged()
+            b.chatEmpty.visibility = if (msgs.isEmpty()) View.VISIBLE else View.GONE
+            if (msgs.isNotEmpty()) b.messages.scrollToPosition(msgs.size - 1)
+            firstPaint = false
+        }
+        b.chatInput.visibility = if (nora) View.VISIBLE else View.GONE
+        b.btnSend.visibility = if (nora) View.VISIBLE else View.GONE
+        b.chatLocked.visibility = if (nora) View.GONE else View.VISIBLE
+    }
+
     private fun send() {
         val text = b.chatInput.text?.toString()?.trim().orEmpty()
         if (text.isEmpty()) return
         b.chatInput.setText("")
+        if (Session.isDemo()) {
+            msgs.add(Msg(9_000 + msgs.size, true, text, System.currentTimeMillis() / 1000))
+            adapter.notifyDataSetChanged()
+            b.messages.scrollToPosition(msgs.size - 1)
+            return
+        }
         val body = JSONObject().put("body", text)
         lifecycleScope.launch {
             try {

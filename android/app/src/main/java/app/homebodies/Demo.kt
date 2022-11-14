@@ -50,4 +50,17 @@ object Demo {
         val arr = JSONArray(MATCHES_JSON)
         return (0 until arr.length()).map { MatchItem.from(arr.getJSONObject(it)) }
     }
+
+    /** A tiny sample thread so chat is alive in the offline build. */
+    fun messages(convId: Int): List<Msg> {
+        val now = System.currentTimeMillis() / 1000
+        return when (convId) {
+            9101 -> listOf(
+                Msg(1, false, "Okay the pun thing is a challenge. Bring your worst.", now - 18_000),
+                Msg(2, true, "I once lost a date to a bad coffee joke. She left with the espresso machine.", now - 14_400),
+                Msg(3, false, "The machine always had better odds. Tea this weekend?", now - 7_200),
+            )
+            else -> emptyList()
+        }
+    }
 }

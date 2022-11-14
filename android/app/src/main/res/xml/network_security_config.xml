@@ -1,20 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Trust exactly ONE cert for the API host: the self-signed HB cert bundled in
-     res/raw/hb_tls.crt. No CA, no CT logs, no third party can MITM us.
-     Cleartext stays allowed for the legal pages (browser links) and dev overrides. -->
+<!-- Pinned self-signed trust for every HTTPS connection, cleartext banned
+     app-wide: no CA, no CT logs, nobody can MITM us, and the repo never
+     carries the server's address because no hostname is listed here. -->
 <network-security-config>
-    <base-config cleartextTrafficPermitted="true">
-        <trust-anchors>
-            <certificates src="system" />
-        </trust-anchors>
-    </base-config>
-    <domain-config cleartextTrafficPermitted="false">
-        <domain includeSubdomains="true">89-125-10-175.sslip.io</domain>
-        <domain includeSubdomains="true">89.125.10.175.sslip.io</domain>
-        <domain includeSubdomains="true">89.125.10.175</domain>
+    <base-config cleartextTrafficPermitted="false">
         <trust-anchors>
             <certificates src="@raw/hb_tls" />
-            <certificates src="system" />
         </trust-anchors>
-    </domain-config>
+    </base-config>
 </network-security-config>

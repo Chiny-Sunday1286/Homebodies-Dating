@@ -11,7 +11,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Session.init(this)
-        if (!Session.hasToken()) {
+        if (!Session.hasToken() && !Session.isDemo()) {
             goAuth()
             return
         }

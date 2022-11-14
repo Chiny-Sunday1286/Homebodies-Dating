@@ -11,6 +11,14 @@ if (ksFile.exists()) {
     ksFile.withInputStream { ksProps.load(it) }
 }
 
+// The server this build talks to lives in gitignored local.properties
+// (key: hb.api_base) so the repo never carries an address or hostname.
+def hbProps = new Properties()
+def hbLocal = rootProject.file('local.properties')
+if (hbLocal.exists()) {
+    hbLocal.withInputStream { hbProps.load(it) }
+}
+
 android {
     namespace 'app.homebodies'
     compileSdk 36
@@ -23,7 +31,7 @@ android {
         versionName "0.3.0"
         // The API this build talks to; the account screen can override it
         // on-device for testing.
-        buildConfigField "String", "API_BASE", '"https://89.125.10.175.sslip.io"'
+        buildConfigField "String", "API_BASE", "\"${hbProps.getProperty('hb.api_base', 'https://homebodies.invalid')}\""
     }
 
     signingConfigs {

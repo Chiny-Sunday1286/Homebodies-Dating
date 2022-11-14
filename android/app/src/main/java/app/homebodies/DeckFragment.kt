@@ -19,6 +19,7 @@ class DeckFragment : Fragment() {
 
     private val cards = ArrayDeque<Card>()
     private var lastPassed: Card? = null
+    private var showingDemo = false
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?,
@@ -45,6 +46,7 @@ class DeckFragment : Fragment() {
             try {
                 val res = Api.get("/deck") as? JSONObject
                 val arr = res?.optJSONArray("cards")
+                showingDemo = false
                 cards.clear()
                 lastPassed = null
                 if (arr != null) {
@@ -52,8 +54,17 @@ class DeckFragment : Fragment() {
                 }
                 render()
             } catch (e: Exception) {
-                b.deckEmpty.setText(R.string.offline_error)
-                requireActivity().toastError(e)
+                // No network? The deck still renders — offline preview
+                // on bundled samples keeps the whole GUI reachable.
+                if (Session.isDemo() || (e is ApiError && e.code == 0)) {
+                    showingDemo = true
+                    cards.clear()
+                    cards.addAll(Demo.cards())
+                    render()
+                } else {
+                    b.deckEmpty.setText(R.string.offline_error)
+                    requireActivity().toastError(e)
+                }
             }
         }
     }
@@ -67,7 +78,8 @@ class DeckFragment : Fragment() {
             b.deckStatus.text = ""
         } else {
             b.deckEmpty.visibility = View.GONE
-            b.deckStatus.text = getString(R.string.deck_count, cards.size)
+            b.deckStatus.text = if (showingDemo) getString(R.string.offline_mode)
+                                else getString(R.string.deck_count, cards.size)
             // Depth stack: neighbours behind, top card last (front-most).
             for (offset in 2 downTo 1) {
                 val peek = cards.getOrNull(cards.size - 1 - offset) ?: continue
@@ -115,6 +127,11 @@ class DeckFragment : Fragment() {
         val card = cards.removeFirstOrNull() ?: return
         setButtonsEnabled(cards.isNotEmpty() || value == 0)
         b.deckFrame.removeViewAt(b.deckFrame.childCount - 1)
+        if (Session.isDemo()) { // offline sandbox: passes stay on the phone
+            if (value == 0) lastPassed = card
+            render()
+            return
+        }
         val body = JSONObject().put("target_id", card.id).put("value", value)
         viewLifecycleOwner.lifecycleScope.launch {
             try {
@@ -145,6 +162,7 @@ class DeckFragment : Fragment() {
     private fun undo() {
         val card = lastPassed ?: return
         lastPassed = null
+        if (Session.isDemo()) { cards.addFirst(card); render(); return }
         val body = JSONObject().put("target_id", card.id).put("value", 1)
         viewLifecycleOwner.lifecycleScope.launch {
             try {

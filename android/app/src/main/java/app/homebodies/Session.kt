@@ -47,10 +47,14 @@ object Session {
     fun needsOnboarding(): Boolean =
         ensureMe()?.optJSONObject("settings")?.isNull("intent") != false
 
+    fun isDemo(): Boolean = prefs.getBoolean("demo", false)
+
+    fun setDemo(on: Boolean) = prefs.edit().putBoolean("demo", on).apply()
+
     fun logout() {
         token = null
         me = null
-        prefs.edit().remove("token").remove("me_json").apply()
+        prefs.edit().remove("token").remove("me_json").remove("demo").apply()
     }
 
     fun themeTag(): String = prefs.getString("theme", "system") ?: "system"

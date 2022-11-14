@@ -29,7 +29,7 @@ class AccountFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         form = SettingsForm(b.form)
-        bind(Session.ensureMe())
+        bind(Session.ensureMe() ?: Demo.me())
         b.groupTheme.checkTag(Session.themeTag())
 
         b.groupTheme.setOnCheckedStateChangeListener { _, ids ->
@@ -82,12 +82,17 @@ class AccountFragment : Fragment() {
                 Session.setMe(me)
                 bind(me)
             } catch (e: Exception) {
-                requireActivity().toastError(e)
+                if (!bound) bind(Demo.me())
+                if (!Session.isDemo()) requireActivity().toastError(e)
             }
         }
     }
 
     private fun saveProfile() {
+        if (Session.isDemo()) {
+            Toast.makeText(requireContext(), R.string.saved_toast, Toast.LENGTH_SHORT).show()
+            return
+        }
         val body = JSONObject()
             .put("display_name", b.inputDisplayName.text?.toString()?.trim().orEmpty())
             .put("bio", b.inputBio.text?.toString()?.trim().orEmpty())
@@ -102,6 +107,10 @@ class AccountFragment : Fragment() {
     }
 
     private fun savePrefs() {
+        if (Session.isDemo()) {
+            Toast.makeText(requireContext(), R.string.saved_toast, Toast.LENGTH_SHORT).show()
+            return
+        }
         val settings = form.collect()
         if (settings == null) {
             Toast.makeText(requireContext(), R.string.age_range_bad, Toast.LENGTH_SHORT).show()

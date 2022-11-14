@@ -37,10 +37,24 @@ class AuthActivity : AppCompatActivity() {
         b.btnLogin.setOnClickListener { android.util.Log.d("HB", "tap login"); login() }
         b.btnRegister.setOnClickListener { android.util.Log.d("HB", "tap register"); register() }
         b.btnForgot.setOnClickListener { forgot() }
+        b.linkOffline.setOnClickListener { browseOffline() }
+    }
+
+    /** No account, no network: wander the whole app on bundled samples. */
+    private fun browseOffline() {
+        Session.setDemo(true)
+        Session.setMe(Demo.me())
+        startActivity(Intent(this, MainActivity::class.java))
+        finish()
     }
 
     override fun onResume() {
         super.onResume()
+        if (Session.isDemo() && !Session.hasToken()) {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+            return
+        }
         // A token we haven't proven yet? Try to walk straight in.
         if (Session.hasToken() && Session.me == null) probe()
     }

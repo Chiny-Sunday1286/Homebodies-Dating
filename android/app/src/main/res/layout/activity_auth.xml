@@ -69,6 +69,11 @@
                 android:layout_gravity="center_horizontal" android:layout_marginTop="12dp"
                 android:padding="6dp" android:text="@string/forgot"
                 android:textColor="@color/accent" />
+            <TextView android:id="@+id/linkOffline"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal" android:layout_marginTop="2dp"
+                android:padding="6dp" android:text="@string/browse_offline"
+                android:textColor="@color/accent" />
         </LinearLayout>
 
         <!-- register pane -->

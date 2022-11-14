@@ -56,7 +56,14 @@ class MatchesFragment : Fragment() {
                 adapter.notifyDataSetChanged()
                 b.matchesEmpty.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
             } catch (e: Exception) {
-                requireActivity().toastError(e)
+                if (Session.isDemo() || (e is ApiError && e.code == 0)) {
+                    items.clear()
+                    items.addAll(Demo.matches())
+                    adapter.notifyDataSetChanged()
+                    b.matchesEmpty.visibility = View.GONE
+                } else {
+                    requireActivity().toastError(e)
+                }
             } finally {
                 b.refresh.isRefreshing = false
             }

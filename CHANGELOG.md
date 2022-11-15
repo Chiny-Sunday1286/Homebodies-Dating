@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.4.0 — 2022-11-15
+- The deck answers to your thumb: drag cards around with tilt and LIKE/PASS
+  stamps, fling to decide, or tap a card for the full profile — prompts,
+  interests, and Pass/Like in a bottom sheet.
+- "It's a match!" celebration when a like lands on someone who already
+  liked you, with "liked you" tags on the deck so you know who to fling.
+- Break-the-ice chips, a typing indicator, and warm first messages in chat;
+  matches you spark appear in the list right away.
+- Unread pip on the Matches tab that settles once you look; the deck keeps
+  its place across tabs even fully offline.
+- First-run welcome pages with a Get Started button before the login screen.
+
+## v0.3.0 — 2022-11-14
+- The WebView shell is retired: a native Kotlin (Views) client under
+  `android/` with pinned self-signed TLS and a warm-up request, so launch
+  to deck takes under a second.
+- Full offline mode: a demo world of sample homebodies ships inside the
+  APK and the whole GUI runs with no network at all.
+- First start shows the login screen, with Google sign-in and guest login.
+- Pastel glass design language: gradient canvas with a soft top glow,
+  glass cards, bubbles, and navigation, gradient accents, dark mode.
+
 ## v0.2.1 — 2022-11-11
 - The Android app is now self-contained: the whole UI ships inside the APK
   and opens with no network at all; only data calls reach the server

@@ -36,6 +36,24 @@ class MainActivity : AppCompatActivity() {
             if (target != null && target !== current) show(target)
             true
         }
+        refreshBadge()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::b.isInitialized) refreshBadge()
+    }
+
+    /** Unread new-match pips on the Matches tab (offline sandbox count). */
+    fun refreshBadge() {
+        if (!::b.isInitialized) return
+        if (DemoState.newMatches > 0) {
+            val badge = b.nav.getOrCreateBadge(R.id.tabMatches)
+            badge.number = DemoState.newMatches
+            badge.isVisible = true
+        } else {
+            b.nav.removeBadge(R.id.tabMatches)
+        }
     }
 
     private fun show(fragment: Fragment) {

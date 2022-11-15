@@ -94,4 +94,36 @@
     <string name="or_divider">or</string>
     <string name="offline_mode">Offline preview — sample people, tap around freely</string>
     <string name="signed_out_toast">Signed out. Come back soon.</string>
+
+    <!-- welcome intro -->
+    <string name="welcome_get">Get Started</string>
+    <string name="next">Next</string>
+    <string name="welcome_skip">Skip</string>
+    <string name="welcome_1_title">Stay in. Stay near.</string>
+    <string name="welcome_1_sub">Dating for people who would rather be cozy than busy.</string>
+    <string name="welcome_2_title">She makes the first move.</string>
+    <string name="welcome_2_sub">Match first, then she opens. No small-talk graveyard.</string>
+    <string name="welcome_3_title">Fewer people, warmer evenings.</string>
+    <string name="welcome_3_sub">A small deck, swiped like you mean it.</string>
+
+    <!-- deck: drag gestures + full profile -->
+    <string name="card_drag_hint">Drag the card · tap it for the full profile</string>
+    <string name="stamp_like">LIKE</string>
+    <string name="stamp_pass">PASS</string>
+    <string name="sheet_interests">Into</string>
+    <string name="liked_you">liked you 💜</string>
+
+    <!-- match celebration -->
+    <string name="match_title">It\'s a match!</string>
+    <string name="match_sub">%1$s liked you too. She has 24 hours to make the first move.</string>
+    <string name="match_view">View match</string>
+    <string name="match_keep">Keep browsing</string>
+
+    <!-- chat: icebreakers -->
+    <string name="ice_title">Break the ice</string>
+    <string name="ice_1">Ask about her favourite tea</string>
+    <string name="ice_2">Suggest a cozy first spot</string>
+    <string name="ice_3">Share your worst pun</string>
+    <string name="ice_4">Recommend one good book</string>
+    <string name="typing">typing…</string>
 </resources>

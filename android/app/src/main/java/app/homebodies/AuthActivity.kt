@@ -27,6 +27,13 @@ class AuthActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Session.init(this)
+        // First run in? The pastel intro comes first, login right after it.
+        if (!Session.seenWelcome()) {
+            Session.setSeenWelcome()
+            startActivity(Intent(this, WelcomeActivity::class.java))
+            finish()
+            return
+        }
         b = ActivityAuthBinding.inflate(layoutInflater)
         androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(b.root)

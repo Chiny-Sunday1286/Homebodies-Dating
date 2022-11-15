@@ -18,16 +18,28 @@ object Demo {
     private const val CARDS_JSON = """
         [{"id":9001,"username":"nora_guest","display_name":"Nora","age":27,"gender":"woman",
           "bio":"Bookshops, long walks, terrible puns. Swipe right if you have a favourite tea.",
-          "distance_km":3},
+          "distance_km":3,"liked_you":false,
+          "interests":["bookshops","tea snobbery","pun crime","long walks"],
+          "prompt_q":"Ideal Sunday, ranked first.",
+          "prompt_a":"Bookshop at opening, second-hand novel, pot of oolong, zero emails."},
          {"id":9002,"username":"iris_guest","display_name":"Iris","age":31,"gender":"woman",
           "bio":"Ceramicist. Two cats who run the house. Tea over coffee, always.",
-          "distance_km":7},
+          "distance_km":7,"liked_you":true,
+          "interests":["pottery","two cats","slow mornings","farmers markets"],
+          "prompt_q":"Most prized object at home.",
+          "prompt_a":"A lopsided mug I made at nineteen. It leaks a little. So do I."},
          {"id":9003,"username":"wren_guest","display_name":"Wren","age":26,"gender":"nonbinary",
           "bio":"Vinyl digging, thrift flips, and a strong opinion about cereal.",
-          "distance_km":12},
+          "distance_km":12,"liked_you":false,
+          "interests":["vinyl","thrift flips","cereal truth","bootleg playlists"],
+          "prompt_q":"Cereal opinion. Go.",
+          "prompt_a":"Pour the milk first. I will not be taking questions at this time."},
          {"id":9004,"username":"maya_guest","display_name":"Maya","age":29,"gender":"woman",
           "bio":"Weekend hikes, weekday novels. Looking for someone to ruin playlists with.",
-          "distance_km":21}]"""
+          "distance_km":21,"liked_you":true,
+          "interests":["sunrise hikes","library cards","playlist wars","bad humming"],
+          "prompt_q":"Who ruins your playlists, and how?",
+          "prompt_a":"Me, at 6am, on a ridge, humming a song that never existed."}]"""
 
     private const val MATCHES_JSON = """
         [{"conversation_id":9101,"can_message":true,"expired":false,"hours_left":null,
@@ -62,5 +74,57 @@ object Demo {
             )
             else -> emptyList()
         }
+    }
+}
+
+/**
+ * Things the offline sandbox creates as you use it: matches you sparked,
+ * messages you sent, her replies. Lives for the process, never the network.
+ */
+object DemoState {
+    private val extra = mutableListOf<MatchItem>()
+    private val threads = mutableMapOf<Int, MutableList<Msg>>()
+
+    /** A demo conversation id for a card: deterministic and clear of the seeds. */
+    fun convFor(cardId: Int) = cardId + 102
+
+    fun cardFor(convId: Int): Card? = extra.firstOrNull { it.convId == convId }?.card
+
+    /** A fresh match sparks when you like someone who already liked you. */
+    fun spark(card: Card): Int {
+        val conv = convFor(card.id)
+        if (extra.none { it.convId == conv }) {
+            extra.add(MatchItem(conv, card, canMessage = true, expired = false,
+                                hoursLeft = null, lastBody = null, lastMine = false))
+            newMatches++
+        }
+        return conv
+    }
+
+    /** New matches the user hasn't opened yet — drives the nav badge. */
+    var newMatches = 0
+
+    /** The offline deck survives tab switches: you don't re-swipe the world. */
+    var deck: MutableList<Card>? = null
+
+    fun matchItems(): List<MatchItem> = extra
+
+    fun thread(convId: Int): MutableList<Msg> = threads.getOrPut(convId) { mutableListOf() }
+
+    private val noraReplies = listOf(
+        "Bold. Suspicious. I like it.",
+        "That is objectively a great answer and also a great pun.",
+        "Tea this weekend is still on, by the way. Non-negotiable.",
+        "My cat just knocked something over in agreement.",
+    )
+    private val freshReplies = listOf(
+        "Hi — you were right to like me first. What is your cosy ritual?",
+        "Okay I have read this three times. Cute. Also: what are we drinking?",
+        "You have good prompt energy. Tell me your Sunday plan.",
+    )
+
+    fun replyFor(convId: Int, index: Int): String {
+        val pool = if (convId == 9101) noraReplies else freshReplies
+        return pool[index % pool.size]
     }
 }

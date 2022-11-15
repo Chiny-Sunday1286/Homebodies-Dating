@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Celebration when a demo like lands on someone who liked you back. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:gravity="center_horizontal"
+    android:padding="28dp">
+    <FrameLayout android:layout_width="92dp" android:layout_height="92dp"
+        android:background="@drawable/bg_hero_tile">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:textSize="44sp" android:text="💞" />
+    </FrameLayout>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="18dp" android:text="@string/match_title"
+        android:textSize="24sp" android:textStyle="bold" android:textColor="@color/ink" />
+    <TextView android:id="@+id/matchName" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="8dp"
+        android:gravity="center" style="@style/MutedText" />
+</LinearLayout>

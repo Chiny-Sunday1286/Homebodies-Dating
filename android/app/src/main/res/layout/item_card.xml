@@ -1,25 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Deck card: content column + LIKE/PASS stamp that fades in while dragging.
+     The bio is a plain TextView on purpose: a nested ScrollView would eat the drag. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" style="@style/Card" android:layout_margin="0dp"
-    android:padding="22dp">
+    android:layout_margin="0dp">
 
-    <TextView android:id="@+id/cardEmoji"
-        android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal" android:textSize="56sp"
-        android:text="🕯️" />
-    <TextView android:id="@+id/cardNameAge"
-        android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal" android:layout_marginTop="10dp"
-        android:textSize="22sp" android:textStyle="bold" android:textColor="@color/ink" />
-    <TextView android:id="@+id/cardMeta"
-        android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal" style="@style/MutedText"
-        android:layout_marginTop="2dp" />
-    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
-        android:layout_weight="1" android:layout_marginTop="14dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" style="@style/Card"
+        android:padding="22dp">
+
+        <TextView android:id="@+id/cardEmoji"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal" android:textSize="56sp"
+            android:text="🕯️" />
+        <TextView android:id="@+id/cardNameAge"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal" android:layout_marginTop="10dp"
+            android:textSize="22sp" android:textStyle="bold" android:textColor="@color/ink" />
+        <TextView android:id="@+id/cardMeta"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal" style="@style/MutedText"
+            android:layout_marginTop="2dp" />
         <TextView android:id="@+id/cardBio"
             android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textColor="@color/ink" />
-    </ScrollView>
-</LinearLayout>
+            android:layout_marginTop="14dp" android:textColor="@color/ink" />
+        <TextView android:id="@+id/cardPromptQ"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:textStyle="bold"
+            android:textColor="@color/accent" android:visibility="gone" />
+        <TextView android:id="@+id/cardPromptA"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="2dp" android:textColor="@color/ink"
+            android:visibility="gone" />
+        <View android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" />
+        <TextView android:id="@+id/cardHint"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center" style="@style/MutedText" android:textSize="12sp"
+            android:text="@string/card_drag_hint" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/cardStamp"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|start" android:layout_margin="20dp"
+        android:rotation="-14" android:visibility="gone"
+        android:paddingHorizontal="14dp" android:paddingVertical="5dp"
+        android:textSize="20sp" android:textStyle="bold" android:letterSpacing="0.15" />
+</FrameLayout>

@@ -10,6 +10,10 @@ data class Card(
     val gender: String,
     val bio: String,
     val distanceKm: Int,
+    val interests: List<String>,
+    val promptQ: String,
+    val promptA: String,
+    val likedYou: Boolean,
 ) {
     companion object {
         fun from(o: JSONObject) = Card(
@@ -20,6 +24,13 @@ data class Card(
             gender = o.optString("gender"),
             bio = o.optString("bio"),
             distanceKm = o.optInt("distance_km"),
+            interests = o.optJSONArray("interests").let { arr ->
+                if (arr == null) emptyList()
+                else (0 until arr.length()).map { arr.getString(it) }
+            },
+            promptQ = o.optString("prompt_q"),
+            promptA = o.optString("prompt_a"),
+            likedYou = o.optBoolean("liked_you"),
         )
     }
 }

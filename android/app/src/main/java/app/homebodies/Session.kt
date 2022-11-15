@@ -61,6 +61,11 @@ object Session {
 
     fun setThemeTag(tag: String) = prefs.edit().putString("theme", tag).apply()
 
+    /** The pastel intro plays exactly once, before the first login screen. */
+    fun seenWelcome(): Boolean = prefs.getBoolean("seen_welcome", false)
+
+    fun setSeenWelcome() = prefs.edit().putBoolean("seen_welcome", true).apply()
+
     fun nightMode(): Int = when (themeTag()) {
         "light" -> AppCompatDelegate.MODE_NIGHT_NO
         "dark" -> AppCompatDelegate.MODE_NIGHT_YES

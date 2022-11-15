@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Full profile shown when the top deck card is tapped. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+
+        <TextView android:id="@+id/sheetEmoji" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_gravity="center_horizontal"
+            android:textSize="64sp" android:text="🕯️" />
+        <TextView android:id="@+id/sheetName" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp" android:textSize="22sp" android:textStyle="bold"
+            android:textColor="@color/ink" />
+        <TextView android:id="@+id/sheetMeta" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_gravity="center_horizontal"
+            android:layout_marginTop="2dp" style="@style/MutedText" />
+
+        <TextView android:id="@+id/sheetBio" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="16dp"
+            android:textColor="@color/ink" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="18dp" android:text="@string/sheet_interests"
+            android:textSize="13sp" android:textStyle="bold" android:textColor="@color/accent"
+            android:letterSpacing="0.08" />
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/sheetInterests" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="6dp" />
+
+        <TextView android:id="@+id/sheetPromptQ" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="18dp"
+            android:textStyle="bold" android:textColor="@color/accent" />
+        <TextView android:id="@+id/sheetPromptA" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:textColor="@color/ink" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="22dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSheetPass" style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/pass" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSheetLike" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginStart="10dp" android:text="@string/like" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

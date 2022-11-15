@@ -1,17 +1,24 @@
 package app.homebodies
 
+import android.annotation.SuppressLint
+import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import app.homebodies.databinding.DialogMatchBinding
 import app.homebodies.databinding.FragmentDeckBinding
 import app.homebodies.databinding.ItemCardBinding
-import com.google.android.material.snackbar.Snackbar
+import app.homebodies.databinding.SheetProfileBinding
+import com.google.android.material.chip.Chip
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 import kotlin.math.abs
+import kotlin.math.min
 
 class DeckFragment : Fragment() {
     private var _b: FragmentDeckBinding? = null
@@ -20,6 +27,7 @@ class DeckFragment : Fragment() {
     private val cards = ArrayDeque<Card>()
     private var lastPassed: Card? = null
     private var showingDemo = false
+    private var animating = false
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?,
@@ -58,8 +66,10 @@ class DeckFragment : Fragment() {
                 // on bundled samples keeps the whole GUI reachable.
                 if (Session.isDemo() || (e is ApiError && e.code == 0)) {
                     showingDemo = true
+                    // Keep the deck the user has been swiping; only seed it once.
+                    if (DemoState.deck == null) DemoState.deck = Demo.cards().toMutableList()
                     cards.clear()
-                    cards.addAll(Demo.cards())
+                    cards.addAll(DemoState.deck!!)
                     render()
                 } else {
                     b.deckEmpty.setText(R.string.offline_error)
@@ -98,9 +108,20 @@ class DeckFragment : Fragment() {
             append(genderLabel(card.asJson()))
             if (isNotEmpty()) append(" · ")
             append("${card.distanceKm} km away")
+            if (card.likedYou) {
+                if (isNotEmpty()) append(" · ")
+                append(getString(R.string.liked_you))
+            }
         }
         item.cardMeta.text = meta
         item.cardBio.text = card.bio
+        if (offset == 0 && card.promptQ.isNotEmpty()) {
+            item.cardPromptQ.visibility = View.VISIBLE
+            item.cardPromptA.visibility = View.VISIBLE
+            item.cardPromptQ.text = card.promptQ
+            item.cardPromptA.text = card.promptA
+        }
+        item.cardHint.visibility = if (offset == 0) View.VISIBLE else View.GONE
         val lp = android.widget.FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT,
         )
@@ -110,7 +131,127 @@ class DeckFragment : Fragment() {
         item.root.alpha = if (offset == 0) 1f else 0.55f
         if (offset == 0) item.root.setBackgroundResource(R.drawable.bg_card_solid)
         item.root.translationZ = dp * (10 - offset * 3)
+        if (offset == 0) attachSwipe(item, card)
         b.deckFrame.addView(item.root)
+    }
+
+    /** Drag the top card: stamps fade in, past 30% of the width it flies away. */
+    @SuppressLint("ClickTouchListener")
+    private fun attachSwipe(item: ItemCardBinding, card: Card) {
+        val root = item.root
+        var downX = 0f
+        var moved = false
+        root.setOnTouchListener { v, e ->
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    downX = e.rawX
+                    moved = false
+                    true
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    if (animating) return@setOnTouchListener true
+                    val dx = e.rawX - downX
+                    if (abs(dx) > 10 * dp) moved = true
+                    v.translationX = dx
+                    v.rotation = dx / 60f
+                    paintStamp(item, dx)
+                    true
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    if (animating) return@setOnTouchListener true
+                    val dx = v.translationX
+                    val w = b.deckFrame.width.toFloat()
+                    when {
+                        e.actionMasked == MotionEvent.ACTION_CANCEL -> snapBack(v, item)
+                        abs(dx) > w * 0.30f -> {
+                            animating = true
+                            flyOut(v, dx > 0) { animating = false; swipe(if (dx > 0) 1 else 0) }
+                        }
+                        !moved && e.actionMasked == MotionEvent.ACTION_UP -> {
+                            snapBack(v, item)
+                            openProfile(card)
+                        }
+                        else -> snapBack(v, item)
+                    }
+                    true
+                }
+                else -> false
+            }
+        }
+    }
+
+    private fun paintStamp(item: ItemCardBinding, dx: Float) {
+        val threshold = b.deckFrame.width * 0.30f
+        if (abs(dx) < 12 * dp) {
+            item.cardStamp.visibility = View.GONE
+            return
+        }
+        val like = dx > 0
+        item.cardStamp.visibility = View.VISIBLE
+        item.cardStamp.alpha = min(1f, abs(dx) / threshold)
+        item.cardStamp.setText(if (like) R.string.stamp_like else R.string.stamp_pass)
+        item.cardStamp.setBackgroundResource(
+            if (like) R.drawable.bg_stamp_like else R.drawable.bg_stamp_pass
+        )
+        item.cardStamp.setTextColor(
+            Color.parseColor(if (like) "#16A34A" else "#E11D48")
+        )
+    }
+
+    private fun snapBack(v: View, item: ItemCardBinding) {
+        item.cardStamp.visibility = View.GONE
+        v.animate().translationX(0f).rotation(0f).alpha(1f).setDuration(180).start()
+    }
+
+    private fun flyOut(v: View, like: Boolean, then: () -> Unit) {
+        v.animate()
+            .translationX(if (like) b.deckFrame.width * 1.4f else -b.deckFrame.width * 1.4f)
+            .rotation(if (like) 14f else -14f)
+            .alpha(0f)
+            .setDuration(220)
+            .withEndAction(then)
+            .start()
+    }
+
+    /** Pass/Like buttons do the same fling the drag does. */
+    private fun flyTop(like: Boolean) {
+        val top = b.deckFrame.takeIf { it.childCount > 1 }?.let { it.getChildAt(it.childCount - 1) }
+            ?: return
+        if (animating) return
+        animating = true
+        setButtonsEnabled(false)
+        flyOut(top, like) { animating = false; swipe(if (like) 1 else 0) }
+    }
+
+    /** Tap the card: her whole profile — interests, prompt, decision buttons. */
+    private fun openProfile(card: Card) {
+        val s = SheetProfileBinding.inflate(layoutInflater)
+        s.sheetEmoji.text = cozyEmoji(card.username + card.name)
+        s.sheetName.text = "${card.name}, ${card.age}"
+        s.sheetMeta.text = buildString {
+            append(genderLabel(card.asJson()))
+            if (isNotEmpty()) append(" · ")
+            append("${card.distanceKm} km away")
+        }
+        s.sheetBio.text = card.bio
+        if (card.promptQ.isEmpty()) {
+            s.sheetPromptQ.visibility = View.GONE
+            s.sheetPromptA.visibility = View.GONE
+        } else {
+            s.sheetPromptQ.text = card.promptQ
+            s.sheetPromptA.text = card.promptA
+        }
+        card.interests.forEach { tag ->
+            s.sheetInterests.addView(Chip(requireContext()).apply {
+                text = tag
+                isClickable = false
+                isCheckable = false
+            })
+        }
+        val dlg = MaterialAlertDialogBuilder(requireContext()).setView(s.root).create()
+        s.btnSheetPass.setOnClickListener { dlg.dismiss(); flyTop(false) }
+        s.btnSheetLike.setOnClickListener { dlg.dismiss(); flyTop(true) }
+        dlg.show()
     }
 
     private fun Card.asJson() = JSONObject()
@@ -126,11 +267,15 @@ class DeckFragment : Fragment() {
 
     private fun swipe(value: Int) {
         val card = cards.removeFirstOrNull() ?: return
-        setButtonsEnabled(cards.isNotEmpty() || value == 0)
         b.deckFrame.removeViewAt(b.deckFrame.childCount - 1)
-        if (Session.isDemo()) { // offline sandbox: passes stay on the phone
+        if (Session.isDemo()) { // offline sandbox: decisions stay on the phone
             if (value == 0) lastPassed = card
+            DemoState.deck?.remove(card)
+            if (value == 1 && card.likedYou) {
+                matchMade(card, DemoState.spark(card))
+            }
             render()
+            (requireActivity() as? MainActivity)?.refreshBadge()
             return
         }
         val body = JSONObject().put("target_id", card.id).put("value", value)
@@ -142,12 +287,7 @@ class DeckFragment : Fragment() {
                     b.btnUndo.isEnabled = true
                 }
                 if (res?.optBoolean("matched") == true) {
-                    val convId = res.optInt("conversation_id")
-                    Snackbar.make(b.root, R.string.matched_toast, Snackbar.LENGTH_LONG)
-                        .setAction(R.string.view_match) {
-                            startActivity(ChatActivity.intent(requireContext(), convId, card.name))
-                        }
-                        .show()
+                    matchMade(card, res.optInt("conversation_id"))
                 }
                 render()
             } catch (e: Exception) {
@@ -160,10 +300,29 @@ class DeckFragment : Fragment() {
         }
     }
 
+    /** Someone liked you back: celebrate, then offer the conversation. */
+    private fun matchMade(card: Card, convId: Int) {
+        if (!isAdded) return
+        val d = DialogMatchBinding.inflate(layoutInflater)
+        d.matchName.text = getString(R.string.match_sub, card.name)
+        MaterialAlertDialogBuilder(requireContext())
+            .setView(d.root)
+            .setPositiveButton(R.string.match_view) { _, _ ->
+                startActivity(ChatActivity.intent(requireContext(), convId, card.name))
+            }
+            .setNegativeButton(R.string.match_keep, null)
+            .show()
+    }
+
     private fun undo() {
         val card = lastPassed ?: return
         lastPassed = null
-        if (Session.isDemo()) { cards.addFirst(card); render(); return }
+        if (Session.isDemo()) {
+            cards.addFirst(card)
+            DemoState.deck?.add(0, card)
+            render()
+            return
+        }
         val body = JSONObject().put("target_id", card.id).put("value", 1)
         viewLifecycleOwner.lifecycleScope.launch {
             try {
@@ -178,8 +337,8 @@ class DeckFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        b.btnLike.setOnClickListener { swipe(1) }
-        b.btnPass.setOnClickListener { swipe(0) }
+        b.btnLike.setOnClickListener { flyTop(true) }
+        b.btnPass.setOnClickListener { flyTop(false) }
         b.btnUndo.setOnClickListener { undo() }
     }
 }

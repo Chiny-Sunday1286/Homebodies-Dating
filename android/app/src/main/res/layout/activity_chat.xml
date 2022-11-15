@@ -30,11 +30,27 @@
             android:id="@+id/messages"
             android:layout_width="match_parent" android:layout_height="match_parent"
             android:paddingHorizontal="16dp" android:clipToPadding="false" />
-        <TextView android:id="@+id/chatEmpty"
+        <LinearLayout android:id="@+id/chatEmpty"
             android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_gravity="center" android:gravity="center" android:padding="24dp"
-            android:text="@string/chat_empty" style="@style/MutedText"
-            android:visibility="gone" />
+            android:layout_gravity="center" android:orientation="vertical"
+            android:gravity="center_horizontal" android:padding="24dp"
+            android:visibility="gone">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:gravity="center" android:textSize="20sp" android:textStyle="bold"
+                android:textColor="@color/ink" android:text="@string/ice_title" />
+            <LinearLayout android:id="@+id/iceChips"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="18dp" android:orientation="vertical">
+                <TextView android:id="@+id/iceChip1" style="@style/IceChip"
+                    android:drawableStart="@drawable/bg_dot_pink" android:text="@string/ice_1" />
+                <TextView android:id="@+id/iceChip2" style="@style/IceChip"
+                    android:drawableStart="@drawable/bg_dot_blue" android:text="@string/ice_2" />
+                <TextView android:id="@+id/iceChip3" style="@style/IceChip"
+                    android:drawableStart="@drawable/bg_dot_violet" android:text="@string/ice_3" />
+                <TextView android:id="@+id/iceChip4" style="@style/IceChip"
+                    android:drawableStart="@drawable/bg_dot_rose" android:text="@string/ice_4" />
+            </LinearLayout>
+        </LinearLayout>
     </FrameLayout>
 
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"

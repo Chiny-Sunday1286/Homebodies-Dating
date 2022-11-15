@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mock's suggestion-chip icon: little gradient dot (magenta). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <size android:width="12dp" android:height="12dp" />
+    <gradient android:startColor="#F472B6" android:endColor="#EC4899" android:angle="315" />
+</shape>

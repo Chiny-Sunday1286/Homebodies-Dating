@@ -35,6 +35,11 @@ class MatchesFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        // Opening Matches spends the "new match" badge.
+        if (DemoState.newMatches > 0) {
+            DemoState.newMatches = 0
+            (requireActivity() as? MainActivity)?.refreshBadge()
+        }
         load()
     }
 
@@ -59,6 +64,7 @@ class MatchesFragment : Fragment() {
                 if (Session.isDemo() || (e is ApiError && e.code == 0)) {
                     items.clear()
                     items.addAll(Demo.matches())
+                    items.addAll(0, DemoState.matchItems()) // matches you sparked on the deck
                     adapter.notifyDataSetChanged()
                     b.matchesEmpty.visibility = View.GONE
                 } else {

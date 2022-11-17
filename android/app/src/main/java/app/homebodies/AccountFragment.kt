@@ -56,6 +56,26 @@ class AccountFragment : Fragment() {
         }
         b.btnSignOut.setOnClickListener { signOut() }
         b.btnDeleteAccount.setOnClickListener { confirmDelete() }
+        b.btnSafetyCenter.setOnClickListener { startActivity(SafetyActivity.intent(requireContext())) }
+
+        // Discovery pause + notification categories persist locally.
+        b.switchPause.isChecked = Session.paused()
+        b.switchPause.setOnCheckedChangeListener { _, on ->
+            Session.setPaused(on)
+            Toast.makeText(
+                requireContext(),
+                if (on) R.string.paused_status else R.string.saved_toast,
+                Toast.LENGTH_SHORT,
+            ).show()
+        }
+        b.switchNotifMatches.isChecked = Session.notifMatches()
+        b.switchNotifMatches.setOnCheckedChangeListener { _, on -> Session.setNotifMatches(on) }
+        b.switchNotifMessages.isChecked = Session.notifMessages()
+        b.switchNotifMessages.setOnCheckedChangeListener { _, on -> Session.setNotifMessages(on) }
+        b.switchNotifSafety.isChecked = Session.notifSafety()
+        b.switchNotifSafety.setOnCheckedChangeListener { _, on -> Session.setNotifSafety(on) }
+        b.switchNotifAccount.isChecked = Session.notifAccount()
+        b.switchNotifAccount.setOnCheckedChangeListener { _, on -> Session.setNotifAccount(on) }
     }
 
     override fun onResume() {

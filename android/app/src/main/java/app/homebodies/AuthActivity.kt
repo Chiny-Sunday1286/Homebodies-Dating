@@ -34,6 +34,12 @@ class AuthActivity : AppCompatActivity() {
             finish()
             return
         }
+        // A demo (offline) session survives restarts: no reason to ask again.
+        if (Session.isDemo()) {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+            return
+        }
         b = ActivityAuthBinding.inflate(layoutInflater)
         androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(b.root)

@@ -74,6 +74,48 @@
             </com.google.android.material.chip.ChipGroup>
         </LinearLayout>
 
+        <!-- discovery pause (spec 5.3) -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" style="@style/Card">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/discovery_title" style="@style/SectionTitle"
+                android:layout_marginTop="0dp" />
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switchPause"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:text="@string/pause_switch" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/pause_note" style="@style/MutedText"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!-- notifications (spec 5.7) -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" style="@style/Card">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/notif_title" style="@style/SectionTitle"
+                android:layout_marginTop="0dp" />
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switchNotifMatches"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:text="@string/notif_matches" />
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switchNotifMessages"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/notif_messages" />
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switchNotifSafety"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/notif_safety" />
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switchNotifAccount"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/notif_account" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/notif_note" style="@style/MutedText"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
         <!-- server override (dev/testing) -->
         <LinearLayout android:id="@+id/serverSection"
             android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -104,6 +146,10 @@
         <!-- danger zone -->
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="vertical" style="@style/Card" android:layout_marginBottom="28dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSafetyCenter" style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp" android:text="@string/open_safety" />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSignOut" style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent" android:layout_height="wrap_content"

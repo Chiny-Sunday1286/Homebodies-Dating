@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.5.0 — 2022-11-17
+- Safety, both ways: report a profile or a conversation with a reason that
+  actually reaches someone, block so they vanish from the deck, the matches
+  list and messaging, and unmatch or delete a thread from the chat overflow
+  menu. Everything is a local action in the offline build — nothing leaves
+  the phone.
+- A safety center with the short version of meeting safely: before you meet,
+  what to keep private, how to report and block, appeals, and the honest
+  note that verification reduces risk but never guarantees safety.
+- Discovery pause: hide your profile without deleting anything, resume from
+  Account whenever you like.
+- Notifications you choose: one quiet channel, discreet previews, separate
+  switches for new matches, messages, safety updates and account news, plus
+  the Android 13+ permission asked exactly once.
+- Icebreakers are drafts now, never auto-sends: "Suggest an opener" stays
+  out of the way until you ask, and a suggestion fills the box for you to
+  edit before sending.
+- No countdown on a new match — she makes the first move, and you say hi
+  whenever you are ready.
+- Guest sessions survive a restart, and the offline build walks straight
+  back into your deck instead of asking you to log in again.
+
 ## v0.4.0 — 2022-11-15
 - The deck answers to your thumb: drag cards around with tilt and LIKE/PASS
   stamps, fling to decide, or tap a card for the full profile — prompts,

@@ -71,4 +71,21 @@ object Session {
         "dark" -> AppCompatDelegate.MODE_NIGHT_YES
         else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
     }
+
+    // --- notification categories (spec 5.7) --------------------------------
+    fun notifMatches(): Boolean = prefs.getBoolean("notif_matches", true)
+    fun setNotifMatches(on: Boolean) = prefs.edit().putBoolean("notif_matches", on).apply()
+
+    fun notifMessages(): Boolean = prefs.getBoolean("notif_messages", true)
+    fun setNotifMessages(on: Boolean) = prefs.edit().putBoolean("notif_messages", on).apply()
+
+    fun notifSafety(): Boolean = prefs.getBoolean("notif_safety", true)
+    fun setNotifSafety(on: Boolean) = prefs.edit().putBoolean("notif_safety", on).apply()
+
+    fun notifAccount(): Boolean = prefs.getBoolean("notif_account", true)
+    fun setNotifAccount(on: Boolean) = prefs.edit().putBoolean("notif_account", on).apply()
+
+    // --- discovery pause (spec 5.3) ----------------------------------------
+    fun paused(): Boolean = prefs.getBoolean("discovery_paused", false)
+    fun setPaused(on: Boolean) = prefs.edit().putBoolean("discovery_paused", on).apply()
 }

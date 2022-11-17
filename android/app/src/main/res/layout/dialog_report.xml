@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Report flow: categories from the spec, confirmation on send. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+
+        <TextView android:id="@+id/reportTitle"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="20sp" android:textStyle="bold" android:textColor="@color/ink" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:text="@string/report_intro"
+            style="@style/MutedText" />
+
+        <RadioGroup android:id="@+id/reportCategories"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp">
+            <RadioButton android:id="@+id/catImpersonation"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingVertical="8dp" android:text="@string/report_cat_impersonation" />
+            <RadioButton android:id="@+id/catHarassment"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingVertical="8dp" android:text="@string/report_cat_harassment" />
+            <RadioButton android:id="@+id/catUnderage"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingVertical="8dp" android:text="@string/report_cat_underage" />
+            <RadioButton android:id="@+id/catScam"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingVertical="8dp" android:text="@string/report_cat_scam" />
+            <RadioButton android:id="@+id/catContent"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingVertical="8dp" android:text="@string/report_cat_content" />
+        </RadioGroup>
+    </LinearLayout>
+</ScrollView>

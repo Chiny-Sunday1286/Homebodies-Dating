@@ -109,6 +109,44 @@ object DemoState {
 
     fun matchItems(): List<MatchItem> = extra
 
+    // --- safety spool (spec 5.6, offline build) ----------------------------
+    private val blockedIds = mutableSetOf<Int>()
+    private val unmatchedConvs = mutableSetOf<Int>()
+    private val clearedConvs = mutableSetOf<Int>()
+    val reports = mutableListOf<String>()
+
+    fun isBlocked(userId: Int) = blockedIds.contains(userId)
+
+    /** Block hides both ways: out of the deck, matches, and threads. */
+    fun block(userId: Int) {
+        blockedIds.add(userId)
+        deck?.removeAll { it.id == userId }
+        extra.removeAll { it.card.id == userId }
+    }
+
+    fun report(userId: Int, category: String) {
+        reports.add("$category|$userId")
+    }
+
+    fun unmatch(convId: Int) {
+        unmatchedConvs.add(convId)
+        extra.removeAll { it.convId == convId }
+        threads.remove(convId)
+    }
+
+    fun isUnmatched(convId: Int) = unmatchedConvs.contains(convId)
+
+    fun clearThread(convId: Int) {
+        threads.remove(convId)
+        clearedConvs.add(convId)
+    }
+
+    fun isCleared(convId: Int) = clearedConvs.contains(convId)
+
+    /** Matches the member should still see: not blocked, not unmatched. */
+    fun visibleMatches(): List<MatchItem> =
+        extra.filter { !blockedIds.contains(it.card.id) && !unmatchedConvs.contains(it.convId) }
+
     fun thread(convId: Int): MutableList<Msg> = threads.getOrPut(convId) { mutableListOf() }
 
     private val noraReplies = listOf(

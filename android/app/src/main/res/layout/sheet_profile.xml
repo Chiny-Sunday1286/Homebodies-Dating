@@ -47,5 +47,20 @@
                 android:layout_height="wrap_content" android:layout_weight="1"
                 android:layout_marginStart="10dp" android:text="@string/like" />
         </LinearLayout>
+
+        <!-- safety actions, right on the profile (spec 5.6) -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="6dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSheetReport" style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/sheet_report"
+                android:textColor="@color/muted" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSheetBlock" style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/sheet_block"
+                android:textColor="@color/danger" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

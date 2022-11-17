@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import app.homebodies.databinding.DialogMatchBinding
@@ -69,7 +70,7 @@ class DeckFragment : Fragment() {
                     // Keep the deck the user has been swiping; only seed it once.
                     if (DemoState.deck == null) DemoState.deck = Demo.cards().toMutableList()
                     cards.clear()
-                    cards.addAll(DemoState.deck!!)
+                    cards.addAll(DemoState.deck!!.filterNot { DemoState.isBlocked(it.id) })
                     render()
                 } else {
                     b.deckEmpty.setText(R.string.offline_error)
@@ -82,6 +83,14 @@ class DeckFragment : Fragment() {
     private fun render() {
         b.deckFrame.removeAllViews()
         b.deckFrame.addView(b.deckEmpty)
+        // Spec 5.3: pausing discovery hides the deck without deleting anything.
+        if (Session.paused()) {
+            b.deckEmpty.visibility = View.VISIBLE
+            b.deckEmpty.setText(R.string.paused_deck)
+            b.deckStatus.text = getString(R.string.paused_status)
+            setButtonsEnabled(false)
+            return
+        }
         if (cards.isEmpty()) {
             b.deckEmpty.visibility = View.VISIBLE
             b.deckEmpty.setText(R.string.deck_empty)
@@ -251,6 +260,24 @@ class DeckFragment : Fragment() {
         val dlg = MaterialAlertDialogBuilder(requireContext()).setView(s.root).create()
         s.btnSheetPass.setOnClickListener { dlg.dismiss(); flyTop(false) }
         s.btnSheetLike.setOnClickListener { dlg.dismiss(); flyTop(true) }
+        s.btnSheetReport.setOnClickListener {
+            dlg.dismiss()
+            ReportUi.show(requireActivity() as androidx.fragment.app.FragmentActivity, card.name, card.id)
+        }
+        s.btnSheetBlock.setOnClickListener {
+            dlg.dismiss()
+            MaterialAlertDialogBuilder(requireContext())
+                .setMessage(getString(R.string.block_confirm, card.name))
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.sheet_block) { _, _ ->
+                    DemoState.block(card.id)
+                    cards.removeAll { it.id == card.id }
+                    cards.removeFirstOrNull()
+                    render()
+                    Toast.makeText(requireContext(), R.string.block_done, Toast.LENGTH_LONG).show()
+                }
+                .show()
+        }
         dlg.show()
     }
 
@@ -303,12 +330,13 @@ class DeckFragment : Fragment() {
     /** Someone liked you back: celebrate, then offer the conversation. */
     private fun matchMade(card: Card, convId: Int) {
         if (!isAdded) return
+        Notifier.match(requireContext(), card.name)
         val d = DialogMatchBinding.inflate(layoutInflater)
         d.matchName.text = getString(R.string.match_sub, card.name)
         MaterialAlertDialogBuilder(requireContext())
             .setView(d.root)
             .setPositiveButton(R.string.match_view) { _, _ ->
-                startActivity(ChatActivity.intent(requireContext(), convId, card.name))
+                startActivity(ChatActivity.intent(requireContext(), convId, card.name, card.id))
             }
             .setNegativeButton(R.string.match_keep, null)
             .show()

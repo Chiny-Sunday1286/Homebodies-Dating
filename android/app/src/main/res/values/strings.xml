@@ -31,12 +31,12 @@
     <string name="like">Like</string>
     <string name="pass">Pass</string>
     <string name="undo_pass">Undo pass</string>
-    <string name="matched_toast">It is a match. She has 24 hours to make the first move.</string>
+    <string name="matched_toast">It\'s a match — she makes the first move.</string>
     <string name="view_match">View match</string>
 
     <!-- matches -->
     <string name="matches_empty">No matches yet. Like someone on the deck and mean it.</string>
-    <string name="match_waiting">Waiting for her first move · %1$d h left</string>
+    <string name="match_waiting">Waiting for her first move</string>
     <string name="match_expired">First move expired</string>
     <string name="match_say_hi">Say hi 👋</string>
 
@@ -115,15 +115,77 @@
 
     <!-- match celebration -->
     <string name="match_title">It\'s a match!</string>
-    <string name="match_sub">%1$s liked you too. She has 24 hours to make the first move.</string>
+    <string name="match_sub">%1$s liked you too. She makes the first move — say hi when she does.</string>
     <string name="match_view">View match</string>
     <string name="match_keep">Keep browsing</string>
 
     <!-- chat: icebreakers -->
     <string name="ice_title">Break the ice</string>
+    <string name="ice_suggest">Suggest an opener</string>
+    <string name="ice_draft_hint">Tap a suggestion to draft it — edit before you send.</string>
     <string name="ice_1">Ask about her favourite tea</string>
     <string name="ice_2">Suggest a cozy first spot</string>
     <string name="ice_3">Share your worst pun</string>
     <string name="ice_4">Recommend one good book</string>
     <string name="typing">typing…</string>
+
+    <!-- safety: block, report, unmatch, conversation controls -->
+    <string name="cd_back">Back</string>
+    <string name="cd_send">Send message</string>
+    <string name="cd_menu">More options</string>
+    <string name="menu_unmatch">Unmatch</string>
+    <string name="menu_block">Block</string>
+    <string name="menu_report">Report</string>
+    <string name="menu_delete_thread">Delete conversation</string>
+    <string name="menu_safety">Safety center</string>
+    <string name="sheet_report">Report</string>
+    <string name="sheet_block">Block</string>
+    <string name="unmatch_confirm">Unmatch %1$s? The match and conversation disappear for both of you.</string>
+    <string name="unmatch_done">Unmatched.</string>
+    <string name="block_confirm">Block %1$s? They will not appear in your deck, your matches, or be able to message you.</string>
+    <string name="block_done">Blocked. You will not see each other again.</string>
+    <string name="report_title">Report %1$s</string>
+    <string name="report_intro">Tell us what happened. Reports are reviewed and you stay anonymous to the person you report.</string>
+    <string name="report_cat_impersonation">Impersonation</string>
+    <string name="report_cat_harassment">Harassment</string>
+    <string name="report_cat_underage">Suspected underage account</string>
+    <string name="report_cat_scam">Scam or asked for money</string>
+    <string name="report_cat_content">Unwanted content</string>
+    <string name="report_send">Send report</string>
+    <string name="report_pick">Pick the closest category.</string>
+    <string name="report_sent">Report received. We will review it — thank you.</string>
+    <string name="thread_deleted">Conversation deleted.</string>
+
+    <!-- safety center -->
+    <string name="safety_title">Safety center</string>
+    <string name="safety_intro">A few things that make meeting people kinder and safer.</string>
+    <string name="safety_before_title">Before you meet</string>
+    <string name="safety_before">Meet in a public place the first few times. Tell someone where you will be and who you are meeting. Arrange your own transport home. Trust a bad feeling — leaving early is always allowed.</string>
+    <string name="safety_share_title">Keep private</string>
+    <string name="safety_share">Never send money, gift cards, or crypto to a match. Never share passwords or one-time codes. Share your area, not your precise home address. Banks, platforms, and support staff never ask for your password.</string>
+    <string name="safety_report_title">Reporting and blocking</string>
+    <string name="safety_report">Block or report from any profile or from inside a conversation. Blocking hides you from each other and stops messages. Reports are confirmed when received, and you can always leave a conversation immediately.</string>
+    <string name="safety_appeal_title">Appeals</string>
+    <string name="safety_appeal">If your account is restricted, you can appeal from the account screen. A person reviews appeals; automated decisions never stand unreviewed.</string>
+    <string name="safety_help_title">If something goes wrong</string>
+    <string name="safety_help">In an emergency call your local emergency number. For urgent safety concerns about someone you met here, report the profile and contact local support services — links are listed in the store listing for your market.</string>
+    <string name="safety_note">Verification and moderation reduce risk. They cannot guarantee safety — please keep your own judgement first.</string>
+
+    <!-- discovery pause + notifications -->
+    <string name="discovery_title">Discovery</string>
+    <string name="pause_switch">Pause discovery — hide my profile</string>
+    <string name="pause_note">Your profile and likes are hidden while paused. Matches and chats stay.</string>
+    <string name="paused_deck">Discovery is paused — your profile is hidden. Resume in Account.</string>
+    <string name="paused_status">Paused</string>
+    <string name="notif_title">Notifications</string>
+    <string name="notif_matches">New matches</string>
+    <string name="notif_messages">Messages</string>
+    <string name="notif_safety">Safety updates</string>
+    <string name="notif_account">Account changes</string>
+    <string name="notif_note">Previews stay discreet. Turn off anything that is not essential to you.</string>
+    <string name="open_safety">Safety center</string>
+    <string name="channel_name">Matches and messages</string>
+    <string name="notif_match_title">It\'s a match</string>
+    <string name="notif_match_body">%1$s liked you back. She makes the first move.</string>
+    <string name="sent_status">sent</string>
 </resources>

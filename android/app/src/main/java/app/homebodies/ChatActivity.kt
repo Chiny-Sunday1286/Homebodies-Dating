@@ -8,22 +8,32 @@ import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.PopupMenu
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import app.homebodies.databinding.ActivityChatBinding
 import app.homebodies.databinding.ItemMessageBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+/**
+ * Match-only chat with the safety controls the spec requires: unmatch, block,
+ * report, delete conversation, and a way out to the safety center from every
+ * thread. Suggestions are drafts, never auto-sent.
+ */
 class ChatActivity : AppCompatActivity() {
     private lateinit var b: ActivityChatBinding
 
     private var convId = 0
+    private var peerId = 0
+    private var peerLabel = ""
     private val msgs = mutableListOf<Msg>()
     private lateinit var adapter: Adapter
     private var canMessage = true
@@ -43,13 +53,15 @@ class ChatActivity : AppCompatActivity() {
     companion object {
         private const val EXTRA_CONV = "conv_id"
         private const val EXTRA_NAME = "peer_name"
+        private const val EXTRA_PEER = "peer_id"
 
         private const val TYPING_ID = -2
 
-        fun intent(context: Context, convId: Int, name: String) =
+        fun intent(context: Context, convId: Int, name: String, peerId: Int = 0) =
             Intent(context, ChatActivity::class.java)
                 .putExtra(EXTRA_CONV, convId)
                 .putExtra(EXTRA_NAME, name)
+                .putExtra(EXTRA_PEER, peerId)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -64,19 +76,28 @@ class ChatActivity : AppCompatActivity() {
         setContentView(b.root)
 
         convId = intent.getIntExtra(EXTRA_CONV, 0)
-        b.peerName.text = intent.getStringExtra(EXTRA_NAME).orEmpty()
+        peerId = intent.getIntExtra(EXTRA_PEER, 0)
+        peerLabel = intent.getStringExtra(EXTRA_NAME).orEmpty()
+        b.peerName.text = peerLabel
         b.btnBack.setOnClickListener { finish() }
+        b.btnMenu.setOnClickListener { openMenu() }
 
         adapter = Adapter()
         b.messages.layoutManager = LinearLayoutManager(this).apply { stackFromEnd = true }
         b.messages.adapter = adapter
 
         b.btnSend.setOnClickListener { send() }
-        // The mock's suggestion chips: tap one, it becomes your message.
+        // Spec 5.5: suggestions only on request, and they are drafts.
+        b.btnSuggest.setOnClickListener {
+            b.btnSuggest.visibility = View.GONE
+            b.iceChips.visibility = View.VISIBLE
+            b.iceHint.visibility = View.VISIBLE
+        }
         listOf(b.iceChip1, b.iceChip2, b.iceChip3, b.iceChip4).forEach { chip ->
             chip.setOnClickListener {
                 b.chatInput.setText(chip.text)
-                send()
+                b.chatInput.setSelection(b.chatInput.text?.length ?: 0)
+                b.chatInput.requestFocus()
             }
         }
     }
@@ -96,6 +117,77 @@ class ChatActivity : AppCompatActivity() {
     /** Wren hasn't made her move; every other demo thread is open. */
     private fun demoOpen() = convId != 9102
 
+    /** Conversation controls (spec 5.5/5.6): visible from inside any thread. */
+    private fun openMenu() {
+        val popup = PopupMenu(this, b.btnMenu)
+        popup.menu.add(0, 1, 0, R.string.menu_report)
+        popup.menu.add(0, 2, 1, R.string.menu_block)
+        popup.menu.add(0, 3, 2, R.string.menu_unmatch)
+        popup.menu.add(0, 4, 3, R.string.menu_delete_thread)
+        popup.menu.add(0, 5, 4, R.string.menu_safety)
+        popup.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                1 -> { ReportUi.show(this, peerLabel.ifBlank { "this member" }, resolvePeerId()); true }
+                2 -> { confirmBlock(); true }
+                3 -> { confirmUnmatch(); true }
+                4 -> { deleteThread(); true }
+                else -> { startActivity(SafetyActivity.intent(this)); true }
+            }
+        }
+        popup.show()
+    }
+
+    private fun resolvePeerId(): Int {
+        if (peerId != 0) return peerId
+        peerId = when (convId) {
+            9101 -> 9001
+            9102 -> 9003
+            else -> DemoState.cardFor(convId)?.id ?: 0
+        }
+        return peerId
+    }
+
+    private fun confirmBlock() {
+        val id = resolvePeerId()
+        MaterialAlertDialogBuilder(this)
+            .setMessage(getString(R.string.block_confirm, peerLabel.ifBlank { "this member" }))
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.menu_block) { _, _ ->
+                if (Session.isDemo()) DemoState.block(id)
+                lifecycleScope.launch { runCatching { Api.post("/users/$id/block", JSONObject()) } }
+                Toast.makeText(this, R.string.block_done, Toast.LENGTH_LONG).show()
+                finish()
+            }
+            .show()
+    }
+
+    private fun confirmUnmatch() {
+        MaterialAlertDialogBuilder(this)
+            .setMessage(getString(R.string.unmatch_confirm, peerLabel.ifBlank { "this member" }))
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.menu_unmatch) { _, _ ->
+                if (Session.isDemo()) DemoState.unmatch(convId)
+                lifecycleScope.launch { runCatching { Api.post("/matches/$convId/unmatch", JSONObject()) } }
+                Toast.makeText(this, R.string.unmatch_done, Toast.LENGTH_SHORT).show()
+                finish()
+            }
+            .show()
+    }
+
+    private fun deleteThread() {
+        if (Session.isDemo()) {
+            DemoState.clearThread(convId)
+            load(quiet = false)
+        } else {
+            lifecycleScope.launch {
+                runCatching { Api.delete("/matches/$convId/messages") }
+            }
+            msgs.clear()
+            adapter.notifyDataSetChanged()
+        }
+        Toast.makeText(this, R.string.thread_deleted, Toast.LENGTH_SHORT).show()
+    }
+
     private fun load(quiet: Boolean) {
         if (Session.isDemo()) { paintDemo(); return }
         lifecycleScope.launch {
@@ -104,7 +196,9 @@ class ChatActivity : AppCompatActivity() {
                 canMessage = res.optBoolean("can_message")
                 val peer = res.optJSONObject("peer")
                 if (peer != null) {
-                    b.peerName.text = "${peer.optString("display_name")}, ${peer.optInt("age")}"
+                    peerId = peer.optInt("id", peerId)
+                    peerLabel = "${peer.optString("display_name")}, ${peer.optInt("age")}"
+                    b.peerName.text = peerLabel
                     b.peerStatus.text = "${genderLabel(peer)} · ${peer.optInt("distance_km")} km away"
                 }
                 val arr = res.optJSONArray("messages")
@@ -126,7 +220,7 @@ class ChatActivity : AppCompatActivity() {
 
     private fun paintThread(open: Boolean) {
         adapter.notifyDataSetChanged()
-        // Empty + open: "Break the ice" with the gradient-dot chips.
+        // Empty + open: "Break the ice" — the chip set stays collapsed until asked.
         b.chatEmpty.visibility = if (msgs.isEmpty() && open) View.VISIBLE else View.GONE
         b.chatInput.visibility = if (open) View.VISIBLE else View.GONE
         b.btnSend.visibility = if (open) View.VISIBLE else View.GONE
@@ -152,6 +246,8 @@ class ChatActivity : AppCompatActivity() {
                 fresh != null -> "${genderLabel(JSONObject().put("gender", fresh.gender))} · ${fresh.distanceKm} km away"
                 else -> ""
             }
+            peerLabel = b.peerName.text.toString()
+            resolvePeerId()
             firstPaint = false
         }
         msgs.clear()
@@ -214,6 +310,10 @@ class ChatActivity : AppCompatActivity() {
     /** The offline thread lives in DemoState; mirror it into the visible list. */
     private fun refreshDemoMsgs() {
         msgs.clear()
+        if (DemoState.isCleared(convId)) {
+            adapter.notifyDataSetChanged()
+            return
+        }
         msgs.addAll(Demo.messages(convId))
         msgs.addAll(DemoState.thread(convId))
     }
@@ -244,8 +344,9 @@ class ChatActivity : AppCompatActivity() {
             )
             holder.item.bubbleRow.gravity =
                 if (m.mine) android.view.Gravity.END else android.view.Gravity.START
-            holder.item.bubbleTime.text = timeFormat.format(Date(m.at * 1000))
-            if (m.id == TYPING_ID) holder.item.bubbleTime.text = ""
+            val stamp = timeFormat.format(Date(m.at * 1000))
+            holder.item.bubbleTime.text = if (m.id == TYPING_ID) ""
+                else if (m.mine) "$stamp · ${getString(R.string.sent_status)}" else stamp
         }
     }
 }

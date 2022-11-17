@@ -63,10 +63,12 @@ class MatchesFragment : Fragment() {
             } catch (e: Exception) {
                 if (Session.isDemo() || (e is ApiError && e.code == 0)) {
                     items.clear()
-                    items.addAll(Demo.matches())
-                    items.addAll(0, DemoState.matchItems()) // matches you sparked on the deck
+                    items.addAll(0, DemoState.visibleMatches()) // matches you sparked on the deck
+                    items.addAll(Demo.matches().filter {
+                        !DemoState.isBlocked(it.card.id) && !DemoState.isUnmatched(it.convId)
+                    })
                     adapter.notifyDataSetChanged()
-                    b.matchesEmpty.visibility = View.GONE
+                    b.matchesEmpty.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
                 } else {
                     requireActivity().toastError(e)
                 }
@@ -90,15 +92,15 @@ class MatchesFragment : Fragment() {
             holder.item.matchName.text = "${m.card.name}, ${m.card.age}"
             holder.item.matchStatus.text = when {
                 m.expired -> getString(R.string.match_expired)
-                m.hoursLeft != null -> getString(R.string.match_waiting, m.hoursLeft)
+                !m.canMessage -> getString(R.string.match_waiting)
                 m.lastBody == null -> getString(R.string.match_say_hi)
                 else -> ""
             }
-            holder.item.matchPreview.text = m.lastBody?.let {
+            holder.item.matchPreview.text = if (DemoState.isCleared(m.convId)) "" else m.lastBody?.let {
                 if (m.lastMine) "You: $it" else it
             } ?: ""
             holder.item.root.setOnClickListener {
-                startActivity(ChatActivity.intent(requireContext(), m.convId, m.card.name))
+                startActivity(ChatActivity.intent(requireContext(), m.convId, m.card.name, m.card.id))
             }
         }
     }

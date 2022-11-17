@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <ImageButton android:id="@+id/btnSafetyBack"
+                android:layout_width="40dp" android:layout_height="40dp"
+                android:src="@drawable/ic_back" android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_back" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginStart="8dp"
+                android:text="@string/safety_title" android:textSize="20sp"
+                android:textStyle="bold" android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:text="@string/safety_intro"
+            style="@style/MutedText" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" style="@style/Card">
+            <TextView style="@style/SectionTitle" android:layout_marginTop="0dp"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/safety_before_title" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/safety_before" android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" style="@style/Card">
+            <TextView style="@style/SectionTitle" android:layout_marginTop="0dp"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/safety_share_title" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/safety_share" android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" style="@style/Card">
+            <TextView style="@style/SectionTitle" android:layout_marginTop="0dp"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/safety_report_title" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/safety_report" android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" style="@style/Card">
+            <TextView style="@style/SectionTitle" android:layout_marginTop="0dp"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/safety_appeal_title" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/safety_appeal" android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" style="@style/Card">
+            <TextView style="@style/SectionTitle" android:layout_marginTop="0dp"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/safety_help_title" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/safety_help" android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:layout_marginBottom="24dp"
+            android:text="@string/safety_note" style="@style/MutedText" />
+    </LinearLayout>
+</ScrollView>

@@ -7,11 +7,11 @@
 
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="horizontal" android:gravity="center_vertical"
-        android:padding="12dp">
+        android:paddingStart="12dp" android:paddingEnd="4dp" android:paddingTop="12dp">
         <ImageButton android:id="@+id/btnBack"
             android:layout_width="40dp" android:layout_height="40dp"
             android:src="@drawable/ic_back" android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/tab_matches" />
+            android:contentDescription="@string/cd_back" />
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
             android:layout_weight="1" android:layout_marginStart="8dp"
             android:orientation="vertical">
@@ -22,6 +22,10 @@
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 style="@style/MutedText" />
         </LinearLayout>
+        <ImageButton android:id="@+id/btnMenu"
+            android:layout_width="40dp" android:layout_height="40dp"
+            android:src="@drawable/ic_more" android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_menu" />
     </LinearLayout>
 
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp"
@@ -38,9 +42,20 @@
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:gravity="center" android:textSize="20sp" android:textStyle="bold"
                 android:textColor="@color/ink" android:text="@string/ice_title" />
+            <!-- Suggestions appear only when the member asks for them (spec 5.5). -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSuggest" style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:text="@string/ice_suggest" />
+            <TextView android:id="@+id/iceHint"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:gravity="center" android:layout_marginTop="10dp"
+                android:visibility="gone" android:text="@string/ice_draft_hint"
+                style="@style/MutedText" />
             <LinearLayout android:id="@+id/iceChips"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="18dp" android:orientation="vertical">
+                android:layout_marginTop="14dp" android:orientation="vertical"
+                android:visibility="gone">
                 <TextView android:id="@+id/iceChip1" style="@style/IceChip"
                     android:drawableStart="@drawable/bg_dot_pink" android:text="@string/ice_1" />
                 <TextView android:id="@+id/iceChip2" style="@style/IceChip"
@@ -70,7 +85,7 @@
             android:background="@drawable/bg_send" android:src="@drawable/ic_send"
             android:scaleType="fitCenter" android:padding="12dp"
             app:tint="@color/bubble_mine_ink"
-            android:contentDescription="@string/chat_hint" />
+            android:contentDescription="@string/cd_send" />
     </LinearLayout>
 
     <TextView android:id="@+id/chatLocked"
@@ -79,4 +94,3 @@
         android:text="@string/chat_first_locked" style="@style/MutedText"
         android:visibility="gone" />
 </LinearLayout>
-

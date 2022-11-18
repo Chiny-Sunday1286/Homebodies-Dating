@@ -188,4 +188,18 @@
     <string name="notif_match_title">It\'s a match</string>
     <string name="notif_match_body">%1$s liked you back. She makes the first move.</string>
     <string name="sent_status">sent</string>
+
+    <!-- sample photos: everyone in this preview is a full profile -->
+    <string name="photos_label">Photos</string>
+    <string name="photo_index">Photo %1$d of %2$d</string>
+    <string name="photo_cd">%1$s, photo %2$d of %3$d. Sample photo.</string>
+    <string name="photo_more">%1$d more</string>
+    <string name="photo_note">Sample photo in this preview build — members add their own.</string>
+    <string name="photo_prev">Previous</string>
+    <string name="photo_next">Next</string>
+    <string name="photo_report">Report this photo</string>
+    <string name="photo_close">Close</string>
+    <string name="languages_label">Speaks %1$s</string>
+    <string name="my_photos_title">My photos</string>
+    <string name="my_photos_note">Standing in until you add your own (offline preview).</string>
 </resources>

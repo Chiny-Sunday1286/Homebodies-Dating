@@ -41,6 +41,25 @@
         <item name="android:textColor">@color/muted</item>
     </style>
 
+    <!-- Sample photos: soft rounded frames, big and thumbnail-sized. -->
+    <style name="Shape.Photo" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <style name="Shape.Thumb" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">10dp</item>
+    </style>
+
+    <!-- Counter chip that rides on a photo. -->
+    <style name="PhotoCount" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:background">@drawable/bg_photo_count</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:paddingHorizontal">10dp</item>
+        <item name="android:paddingVertical">4dp</item>
+    </style>
+
     <!-- Mock's suggestion chip: glass pill + gradient dot, tap to send. -->
     <style name="IceChip" parent="TextAppearance.Material3.BodyMedium">
         <item name="android:layout_width">wrap_content</item>

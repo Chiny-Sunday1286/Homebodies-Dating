@@ -88,7 +88,18 @@ class MatchesFragment : Fragment() {
 
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val m = items[position]
-            holder.item.matchEmoji.text = cozyEmoji(m.card.username + m.card.name)
+            val refs = m.card.photos
+            if (refs.isEmpty()) {
+                holder.item.matchPhoto.visibility = View.GONE
+                holder.item.matchEmoji.visibility = View.VISIBLE
+                holder.item.matchEmoji.text = cozyEmoji(m.card.username + m.card.name)
+            } else {
+                holder.item.matchEmoji.visibility = View.GONE
+                holder.item.matchPhoto.visibility = View.VISIBLE
+                holder.item.matchPhoto.setImageResource(Photos.resOf(refs[0]))
+                holder.item.matchPhoto.contentDescription =
+                    Photos.label(requireContext(), m.card.name, 0, refs.size)
+            }
             holder.item.matchName.text = "${m.card.name}, ${m.card.age}"
             holder.item.matchStatus.text = when {
                 m.expired -> getString(R.string.match_expired)

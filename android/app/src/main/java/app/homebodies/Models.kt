@@ -14,6 +14,9 @@ data class Card(
     val promptQ: String,
     val promptA: String,
     val likedYou: Boolean,
+    val photos: List<String>,
+    val languages: List<String>,
+    val city: String,
 ) {
     companion object {
         fun from(o: JSONObject) = Card(
@@ -31,7 +34,17 @@ data class Card(
             promptQ = o.optString("prompt_q"),
             promptA = o.optString("prompt_a"),
             likedYou = o.optBoolean("liked_you"),
+            photos = Photos.refsOf(o),
+            languages = Photos.speakOf(o),
+            city = o.optString("city"),
         )
+    }
+
+    /** Approximate area only — never a precise location (spec 4.4). */
+    fun areaLabel(): String = when {
+        city.isNotEmpty() && distanceKm > 0 -> "$distanceKm km away · near $city"
+        city.isNotEmpty() -> "near $city"
+        else -> "$distanceKm km away"
     }
 }
 

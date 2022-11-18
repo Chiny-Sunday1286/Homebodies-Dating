@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Full-size sample photo: plain previous/next, count, and report the photo. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="18dp">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/viewerPhoto"
+        android:layout_width="match_parent" android:layout_height="400dp"
+        android:scaleType="centerCrop" android:clickable="true" android:focusable="true"
+        app:shapeAppearanceOverlay="@style/Shape.Photo" />
+
+    <TextView android:id="@+id/viewerCount"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:gravity="center"
+        android:textSize="14sp" android:textStyle="bold" android:textColor="@color/ink" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" android:gravity="center" style="@style/MutedText"
+        android:text="@string/photo_note" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginTop="14dp">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPrev" style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="@string/photo_prev" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNext" style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginStart="10dp"
+            android:text="@string/photo_next" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnReportPhoto" style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="@string/photo_report"
+            android:textColor="@color/danger" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnClose" style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/photo_close" />
+    </LinearLayout>
+</LinearLayout>

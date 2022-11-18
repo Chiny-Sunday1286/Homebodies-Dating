@@ -27,8 +27,8 @@ android {
         applicationId "com.homebodies.app"
         minSdk 24
         targetSdk 36
-        versionCode 5
-        versionName "0.5.0"
+        versionCode 6
+        versionName "0.6.0"
         // The API this build talks to; the account screen can override it
         // on-device for testing.
         buildConfigField "String", "API_BASE", "\"${hbProps.getProperty('hb.api_base', 'https://homebodies.invalid')}\""

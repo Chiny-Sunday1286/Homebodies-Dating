@@ -188,6 +188,22 @@ class ChatActivity : AppCompatActivity() {
         Toast.makeText(this, R.string.thread_deleted, Toast.LENGTH_SHORT).show()
     }
 
+    /** Her photo in the header; tap it to browse all of them (spec 5.2). */
+    private fun bindPeerPhoto(refs: List<String>) {
+        if (refs.isEmpty()) {
+            b.peerPhoto.visibility = View.GONE
+            b.peerPhoto.setOnClickListener(null)
+            return
+        }
+        b.peerPhoto.visibility = View.VISIBLE
+        b.peerPhoto.setImageResource(Photos.resOf(refs[0]))
+        val who = peerLabel.substringBefore(',').ifBlank { "Her" }
+        b.peerPhoto.contentDescription = Photos.label(this, who, 0, refs.size)
+        b.peerPhoto.setOnClickListener {
+            Photos.browse(this, who, refs, 0, peerLabel.ifBlank { "this member" } to resolvePeerId())
+        }
+    }
+
     private fun load(quiet: Boolean) {
         if (Session.isDemo()) { paintDemo(); return }
         lifecycleScope.launch {
@@ -200,6 +216,7 @@ class ChatActivity : AppCompatActivity() {
                     peerLabel = "${peer.optString("display_name")}, ${peer.optInt("age")}"
                     b.peerName.text = peerLabel
                     b.peerStatus.text = "${genderLabel(peer)} · ${peer.optInt("distance_km")} km away"
+                    bindPeerPhoto(Photos.refsOf(peer))
                 }
                 val arr = res.optJSONArray("messages")
                 val grew = arr != null && arr.length() != msgs.size
@@ -248,6 +265,9 @@ class ChatActivity : AppCompatActivity() {
             }
             peerLabel = b.peerName.text.toString()
             resolvePeerId()
+            // Header photo comes from the bundled profile, same as the deck.
+            val seed = Demo.matches().firstOrNull { it.convId == convId }?.card
+            bindPeerPhoto((fresh ?: seed)?.photos ?: emptyList())
             firstPaint = false
         }
         msgs.clear()

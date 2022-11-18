@@ -111,18 +111,22 @@ class DeckFragment : Fragment() {
 
     private fun addCardView(card: Card, offset: Int) {
         val item = ItemCardBinding.inflate(layoutInflater, b.deckFrame, false)
-        item.cardEmoji.text = cozyEmoji(card.username + card.name)
+        bindCardPhoto(item, card)
         item.cardNameAge.text = "${card.name}, ${card.age}"
         val meta = buildString {
             append(genderLabel(card.asJson()))
             if (isNotEmpty()) append(" · ")
-            append("${card.distanceKm} km away")
+            append(card.areaLabel())
             if (card.likedYou) {
                 if (isNotEmpty()) append(" · ")
                 append(getString(R.string.liked_you))
             }
         }
         item.cardMeta.text = meta
+        item.cardLangs.text = if (card.languages.isEmpty()) ""
+            else getString(R.string.languages_label, card.languages.joinToString(", "))
+        item.cardLangs.visibility =
+            if (card.languages.isEmpty()) View.GONE else View.VISIBLE
         item.cardBio.text = card.bio
         if (offset == 0 && card.promptQ.isNotEmpty()) {
             item.cardPromptQ.visibility = View.VISIBLE
@@ -142,6 +146,24 @@ class DeckFragment : Fragment() {
         item.root.translationZ = dp * (10 - offset * 3)
         if (offset == 0) attachSwipe(item, card)
         b.deckFrame.addView(item.root)
+    }
+
+    /** Her lead photo, or the emoji tile if she has none yet. */
+    private fun bindCardPhoto(item: ItemCardBinding, card: Card) {
+        val refs = card.photos
+        if (refs.isEmpty()) {
+            item.cardPhoto.visibility = View.GONE
+            item.cardPhotoCount.visibility = View.GONE
+            item.cardEmoji.visibility = View.VISIBLE
+            item.cardEmoji.text = cozyEmoji(card.username + card.name)
+            return
+        }
+        item.cardEmoji.visibility = View.GONE
+        item.cardPhoto.visibility = View.VISIBLE
+        item.cardPhoto.setImageResource(Photos.resOf(refs[0]))
+        item.cardPhoto.contentDescription = Photos.label(requireContext(), card.name, 0, refs.size)
+        item.cardPhotoCount.visibility = if (refs.size > 1) View.VISIBLE else View.GONE
+        item.cardPhotoCount.text = getString(R.string.photo_more, refs.size - 1)
     }
 
     /** Drag the top card: stamps fade in, past 30% of the width it flies away. */
@@ -232,15 +254,60 @@ class DeckFragment : Fragment() {
         flyOut(top, like) { animating = false; swipe(if (like) 1 else 0) }
     }
 
+    /** Sheet photos: the lead frame plus a strip of the rest, tappable. */
+    private fun bindSheetPhotos(s: SheetProfileBinding, card: Card) {
+        val refs = card.photos
+        if (refs.isEmpty()) {
+            s.sheetPhoto.visibility = View.GONE
+            s.sheetPhotoCount.visibility = View.GONE
+            s.sheetThumbs.visibility = View.GONE
+            s.sheetPhotoNote.visibility = View.GONE
+            s.sheetEmoji.visibility = View.VISIBLE
+            s.sheetEmoji.text = cozyEmoji(card.username + card.name)
+            return
+        }
+        s.sheetEmoji.visibility = View.GONE
+        var shown = 0
+        fun paint(i: Int) {
+            shown = i
+            s.sheetPhoto.setImageResource(Photos.resOf(refs[i]))
+            s.sheetPhoto.contentDescription = Photos.label(requireContext(), card.name, i, refs.size)
+            s.sheetPhotoCount.text = getString(R.string.photo_index, i + 1, refs.size)
+        }
+        paint(0)
+        s.sheetPhoto.setOnClickListener {
+            Photos.browse(requireActivity(), card.name, refs, shown, card.name to card.id)
+        }
+        s.sheetThumbs.removeAllViews()
+        if (refs.size > 1) {
+            refs.forEachIndexed { i, ref ->
+                s.sheetThumbs.addView(
+                    Photos.thumb(requireContext(), ref,
+                        Photos.label(requireContext(), card.name, i, refs.size), 56).apply {
+                        setOnClickListener { paint(i) }
+                    })
+            }
+        } else {
+            s.sheetThumbs.visibility = View.GONE
+        }
+    }
+
     /** Tap the card: her whole profile — interests, prompt, decision buttons. */
     private fun openProfile(card: Card) {
         val s = SheetProfileBinding.inflate(layoutInflater)
-        s.sheetEmoji.text = cozyEmoji(card.username + card.name)
+        bindSheetPhotos(s, card)
         s.sheetName.text = "${card.name}, ${card.age}"
         s.sheetMeta.text = buildString {
             append(genderLabel(card.asJson()))
             if (isNotEmpty()) append(" · ")
-            append("${card.distanceKm} km away")
+            append(card.areaLabel())
+        }
+        if (card.languages.isEmpty()) {
+            s.sheetLanguages.visibility = View.GONE
+        } else {
+            s.sheetLanguages.visibility = View.VISIBLE
+            s.sheetLanguages.text =
+                getString(R.string.languages_label, card.languages.joinToString(", "))
         }
         s.sheetBio.text = card.bio
         if (card.promptQ.isEmpty()) {

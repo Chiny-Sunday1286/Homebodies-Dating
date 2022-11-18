@@ -94,10 +94,29 @@ class AccountFragment : Fragment() {
         bound = true
         b.inputDisplayName.setText(me.optString("display_name"))
         b.inputBio.setText(me.optString("bio"))
+        bindMyPhotos(me)
         form.fill(me.optJSONObject("settings"))
         b.currentServer.text = Api.base()
         val override = Session.prefsStore().getString("server_override", null)
         if (!override.isNullOrBlank()) b.inputServer.setText(override)
+    }
+
+    /** Sample photos standing in for the ones you would add yourself. */
+    private fun bindMyPhotos(me: JSONObject) {
+        val refs = Photos.refsOf(me)
+        b.myPhotos.removeAllViews()
+        if (refs.isEmpty()) {
+            b.myPhotos.visibility = View.GONE
+            b.myPhotosNote.visibility = View.GONE
+            return
+        }
+        b.myPhotos.visibility = View.VISIBLE
+        b.myPhotosNote.visibility = View.VISIBLE
+        val who = me.optString("display_name")
+        refs.take(4).forEachIndexed { i, ref ->
+            b.myPhotos.addView(Photos.thumb(
+                requireContext(), ref, Photos.label(requireContext(), who, i, refs.size), 72))
+        }
     }
 
     private fun refreshMe() {

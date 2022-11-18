@@ -6,11 +6,14 @@ import org.json.JSONObject
 /**
  * Bundled sample data: the entire GUI stays browsable with zero network,
  * which is also the contract test that no feature silently needs the web.
+ * Every person here is a full profile — photos, languages, approximate area —
+ * with sample photos drawn from the small bundled pool (see [Photos]).
  */
 object Demo {
     fun me() = JSONObject(
         """{"id":1,"username":"guest","display_name":"Rae","gender":"woman","age":28,
-           "bio":"Kicking the tires offline — connect when you're back online.",
+           "bio":"Kicking the tires offline — connect when you are back online.",
+           "photos":["1","6"],"languages":["English"],"city":"Mill District",
            "settings":{"intent":"relationship","show_gender":"women",
                        "age_min":25,"age_max":38,"radius_km":50}}"""
     )
@@ -21,36 +24,46 @@ object Demo {
           "distance_km":3,"liked_you":false,
           "interests":["bookshops","tea snobbery","pun crime","long walks"],
           "prompt_q":"Ideal Sunday, ranked first.",
-          "prompt_a":"Bookshop at opening, second-hand novel, pot of oolong, zero emails."},
+          "prompt_a":"Bookshop at opening, second-hand novel, pot of oolong, zero emails.",
+          "photos":["2","5","9","1"],"languages":["English","French"],
+          "city":"Mill District"},
          {"id":9002,"username":"iris_guest","display_name":"Iris","age":31,"gender":"woman",
           "bio":"Ceramicist. Two cats who run the house. Tea over coffee, always.",
           "distance_km":7,"liked_you":true,
           "interests":["pottery","two cats","slow mornings","farmers markets"],
           "prompt_q":"Most prized object at home.",
-          "prompt_a":"A lopsided mug I made at nineteen. It leaks a little. So do I."},
+          "prompt_a":"A lopsided mug I made at nineteen. It leaks a little. So do I.",
+          "photos":["3","7","4"],"languages":["English","Portuguese"],
+          "city":"Riverfield"},
          {"id":9003,"username":"wren_guest","display_name":"Wren","age":26,"gender":"nonbinary",
           "bio":"Vinyl digging, thrift flips, and a strong opinion about cereal.",
           "distance_km":12,"liked_you":false,
           "interests":["vinyl","thrift flips","cereal truth","bootleg playlists"],
           "prompt_q":"Cereal opinion. Go.",
-          "prompt_a":"Pour the milk first. I will not be taking questions at this time."},
+          "prompt_a":"Pour the milk first. I will not be taking questions at this time.",
+          "photos":["5","8","10"],"languages":["English","ASL"],
+          "city":"Old Market"},
          {"id":9004,"username":"maya_guest","display_name":"Maya","age":29,"gender":"woman",
           "bio":"Weekend hikes, weekday novels. Looking for someone to ruin playlists with.",
           "distance_km":21,"liked_you":true,
           "interests":["sunrise hikes","library cards","playlist wars","bad humming"],
           "prompt_q":"Who ruins your playlists, and how?",
-          "prompt_a":"Me, at 6am, on a ridge, humming a song that never existed."}]"""
+          "prompt_a":"Me, at 6am, on a ridge, humming a song that never existed.",
+          "photos":["6","4","2","10"],"languages":["English","Spanish","German"],
+          "city":"North Ridge"}]"""
 
     private const val MATCHES_JSON = """
         [{"conversation_id":9101,"can_message":true,"expired":false,"hours_left":null,
           "user":{"id":9001,"username":"nora_guest","display_name":"Nora","age":27,
                   "gender":"woman","bio":"Bookshops, long walks, terrible puns.",
-                  "distance_km":3},
+                  "distance_km":3,"photos":["2","5","9","1"],
+                  "languages":["English","French"],"city":"Mill District"},
           "last_message":{"id":1,"body":"Okay the pun thing is a challenge. Bring your worst.","mine":false,"created_at":0}},
          {"conversation_id":9102,"can_message":false,"expired":false,"hours_left":19,
           "user":{"id":9003,"username":"wren_guest","display_name":"Wren","age":26,
                   "gender":"nonbinary","bio":"Vinyl digging and thrift flips.",
-                  "distance_km":12},
+                  "distance_km":12,"photos":["5","8","10"],
+                  "languages":["English","ASL"],"city":"Old Market"},
           "last_message":null}]"""
 
     fun cards(): List<Card> {

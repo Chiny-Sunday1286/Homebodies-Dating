@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.6.0 — 2022-11-18
+- Everyone in the demo is a full profile now: each generated member has
+  sample photos, and so does the account you sign in as. Ten hand-built
+  frames ship inside the app, so the deck, the matches list, chat and your
+  own profile all look like a real installation instead of an empty shell —
+  with no network involved, and no real person's face anywhere.
+- Tap any photo for a proper viewer: full screen, prev/next through the set,
+  and a "Report this photo" action that rides the same safety path as
+  reporting a profile.
+- Every photo carries a spoken label ("Nora, photo 1 of 4") so a screen
+  reader gets the same picture as your eyes, and the emoji tile is now only
+  a fallback for a profile that has no photo.
+- Profiles grew two real fields: languages spoken, and an approximate area
+  ("3 km away · near Mill District") — still no precise location, ever.
+- Your own profile shows its photos at the top of Account, standing in for
+  the ones you would add yourself.
+
 ## v0.5.0 — 2022-11-17
 - Safety, both ways: report a profile or a conversation with a reason that
   actually reaches someone, block so they vanish from the deck, the matches

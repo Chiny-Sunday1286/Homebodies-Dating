@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One Discover row: photo, name + age, the reason she is here, Like. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/discoverRow" android:orientation="horizontal"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:gravity="center_vertical" style="@style/Card"
+    android:clickable="true" android:focusable="true" android:padding="12dp">
+
+    <FrameLayout
+        android:layout_width="64dp" android:layout_height="64dp">
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/discoverPhoto"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/Shape.Thumb" />
+        <!-- No photo yet: a soft emoji tile stands in. -->
+        <TextView android:id="@+id/discoverEmoji" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:gravity="center"
+            android:textSize="32sp" android:visibility="gone" />
+    </FrameLayout>
+
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:orientation="vertical"
+        android:layout_marginStart="12dp" android:layout_marginEnd="8dp">
+        <TextView android:id="@+id/discoverName" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:textSize="16sp"
+            android:textStyle="bold" android:textColor="@color/ink" />
+        <TextView android:id="@+id/discoverReason" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="2dp"
+            style="@style/MutedText" android:maxLines="2" android:ellipsize="end" />
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnDiscoverLike"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:minWidth="0dp" android:insetTop="0dp" android:insetBottom="0dp"
+        android:text="@string/discover_like" />
+</LinearLayout>

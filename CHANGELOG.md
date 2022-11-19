@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.7.0 — 2022-11-19
+- A Discover tab that opens the app: a short daily list built from the quiz
+  answers instead of an endless deck. Sections are honest about why someone
+  is there — same intentions, shared interests, near you, or because they
+  liked you first — and the order is fixed for the day, so the list is the
+  same if you come back to it.
+- Liking from Discover rides the same path as the deck: her-first rule,
+  match celebration and the match list all behave exactly as before.
+- Pause discovery and the tab says so instead of showing stale rows.
+- Discover is the first thing you see; the deck, matches and account sit
+  beside it.
+
 ## v0.6.0 — 2022-11-18
 - Everyone in the demo is a full profile now: each generated member has
   sample photos, and so does the account you sign in as. Ten hand-built

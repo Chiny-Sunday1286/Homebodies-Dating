@@ -8,6 +8,8 @@ data class Card(
     val name: String,
     val age: Int,
     val gender: String,
+    /** Quiz intention this person is here for ('relationship'|'casual'|'friendship'). */
+    val intent: String,
     val bio: String,
     val distanceKm: Int,
     val interests: List<String>,
@@ -25,6 +27,7 @@ data class Card(
             name = o.optString("display_name"),
             age = o.optInt("age"),
             gender = o.optString("gender"),
+            intent = o.optString("intent"),
             bio = o.optString("bio"),
             distanceKm = o.optInt("distance_km"),
             interests = o.optJSONArray("interests").let { arr ->
@@ -96,10 +99,14 @@ data class Msg(val id: Int, val mine: Boolean, val body: String, val at: Long) {
     }
 }
 
-fun settingsJson(intent: String, who: String, ageMin: Int, ageMax: Int, radiusKm: Int) =
+fun settingsJson(
+    intent: String, who: String, ageMin: Int, ageMax: Int, radiusKm: Int,
+    interests: List<String> = emptyList(),
+) =
     JSONObject()
         .put("intent", intent)
         .put("show_gender", who)
         .put("age_min", ageMin)
         .put("age_max", ageMax)
         .put("radius_km", radiusKm)
+        .put("interests", org.json.JSONArray(interests))

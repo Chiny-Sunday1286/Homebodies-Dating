@@ -202,4 +202,55 @@
     <string name="languages_label">Speaks %1$s</string>
     <string name="my_photos_title">My photos</string>
     <string name="my_photos_note">Standing in until you add your own (offline preview).</string>
+
+    <!-- discover (v0.7.0): a daily list built from the onboarding quiz -->
+    <string name="tab_discover">Discover</string>
+    <string name="discover_title">For you today</string>
+    <string name="discover_sub">A short list, refreshed daily — built from what you told us.</string>
+    <string name="discover_section_intent">Same intentions</string>
+    <string name="discover_section_interests">Shared interests</string>
+    <string name="discover_section_near">Near you</string>
+    <string name="discover_section_liked">They liked you</string>
+    <string name="discover_reason_intent">You both want the same thing.</string>
+    <string name="discover_reason_interest">You both like %1$s.</string>
+    <string name="discover_reason_near">About %1$d km away, inside your range.</string>
+    <string name="discover_reason_liked">They liked you first.</string>
+    <string name="discover_like">Like</string>
+    <string name="discover_name_age">%1$s, %2$d</string>
+    <string name="discover_like_cd">Like %1$s</string>
+    <string name="discover_open_cd">Open %1$s\'s profile</string>
+    <string name="discover_empty_quiz">Answer a couple of questions to see people who want what you want.</string>
+    <string name="discover_empty_none">No new people today. Fresh faces tomorrow.</string>
+    <string name="discover_count">%1$d people, sorted for today</string>
+
+    <!-- quiz: interests multi-select -->
+    <string name="quiz_interests_title">Things you love</string>
+    <string name="quiz_interests_sub">Pick as many as you like.</string>
+    <string name="quiz_int_bookshops">Bookshops</string>
+    <string name="quiz_int_tea">Tea</string>
+    <string name="quiz_int_pottery">Pottery</string>
+    <string name="quiz_int_vinyl">Vinyl</string>
+    <string name="quiz_int_hikes">Hikes</string>
+    <string name="quiz_int_cats">Cats</string>
+    <string name="quiz_int_markets">Markets</string>
+    <string name="quiz_int_art">Art</string>
+    <string name="quiz_int_cooking">Cooking</string>
+    <string name="quiz_int_music">Music</string>
+
+    <!-- first-run quiz: one question per step -->
+    <string name="quiz_progress">Question %1$d of %2$d</string>
+    <string name="quiz_intent_title">What brings you here?</string>
+    <string name="quiz_intent_sub">Choose whatever feels true right now.</string>
+    <string name="quiz_who_title">Who would you like to meet?</string>
+    <string name="quiz_who_sub">You can change this any time.</string>
+    <string name="quiz_age_title">What ages feel right?</string>
+    <string name="quiz_age_sub">Slide to set your range.</string>
+    <string name="quiz_radius_title">How far should we look?</string>
+    <string name="quiz_radius_sub">Distances stay approximate — we never share where you are.</string>
+    <string name="quiz_back">Back</string>
+    <string name="quiz_skip">Skip</string>
+    <string name="quiz_continue">Continue</string>
+    <string name="quiz_done_btn">Done</string>
+    <string name="location_on">Location on — we only ever show an approximate area.</string>
+    <string name="location_off_approx">Location off — using a default area. You can turn it on any time.</string>
 </resources>

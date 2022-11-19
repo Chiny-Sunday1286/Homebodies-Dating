@@ -29,10 +29,11 @@ class MainActivity : AppCompatActivity() {
         androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(b.root)
 
-        if (savedInstanceState == null) show(DeckFragment())
+        if (savedInstanceState == null) show(DiscoverFragment())
         b.nav.setOnItemSelectedListener { item ->
             val current = supportFragmentManager.findFragmentById(R.id.container)
             val target: Fragment? = when (item.itemId) {
+                R.id.tabDiscover -> current as? DiscoverFragment ?: DiscoverFragment()
                 R.id.tabDeck -> current as? DeckFragment ?: DeckFragment()
                 R.id.tabMatches -> current as? MatchesFragment ?: MatchesFragment()
                 R.id.tabAccount -> current as? AccountFragment ?: AccountFragment()

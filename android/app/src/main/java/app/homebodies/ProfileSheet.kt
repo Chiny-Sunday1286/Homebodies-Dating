@@ -1,0 +1,126 @@
+package app.homebodies
+
+import android.view.View
+import android.widget.Toast
+import androidx.fragment.app.Fragment
+import app.homebodies.databinding.SheetProfileBinding
+import com.google.android.material.chip.Chip
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import org.json.JSONObject
+
+/**
+ * The full-profile bottom sheet, shared by the deck and Discover so a tap
+ * behaves identically in both: photos, interests, the same Like/Pass, and the
+ * same Report/Block safety actions (spec 5.2, 5.6).
+ */
+object ProfileSheet {
+
+    fun show(
+        fragment: Fragment,
+        card: Card,
+        onLike: () -> Unit,
+        onPass: (() -> Unit)?,
+        onBlocked: () -> Unit,
+    ) {
+        if (!fragment.isAdded) return
+        val ctx = fragment.requireContext()
+        val s = SheetProfileBinding.inflate(fragment.layoutInflater)
+
+        bindPhotos(fragment, s, card)
+        s.sheetName.text = "${card.name}, ${card.age}"
+        s.sheetMeta.text = buildString {
+            append(genderLabel(JSONObject().put("gender", card.gender)))
+            if (isNotEmpty()) append(" · ")
+            append(card.areaLabel())
+        }
+        if (card.languages.isEmpty()) {
+            s.sheetLanguages.visibility = View.GONE
+        } else {
+            s.sheetLanguages.visibility = View.VISIBLE
+            s.sheetLanguages.text =
+                fragment.getString(R.string.languages_label, card.languages.joinToString(", "))
+        }
+        s.sheetBio.text = card.bio
+        if (card.promptQ.isEmpty()) {
+            s.sheetPromptQ.visibility = View.GONE
+            s.sheetPromptA.visibility = View.GONE
+        } else {
+            s.sheetPromptQ.visibility = View.VISIBLE
+            s.sheetPromptA.visibility = View.VISIBLE
+            s.sheetPromptQ.text = card.promptQ
+            s.sheetPromptA.text = card.promptA
+        }
+        s.sheetInterests.removeAllViews()
+        card.interests.forEach { tag ->
+            s.sheetInterests.addView(Chip(ctx).apply {
+                text = tag
+                isClickable = false
+                isCheckable = false
+            })
+        }
+
+        val dlg = MaterialAlertDialogBuilder(ctx).setView(s.root).create()
+        if (onPass == null) {
+            s.btnSheetPass.visibility = View.GONE
+        } else {
+            s.btnSheetPass.visibility = View.VISIBLE
+            s.btnSheetPass.setOnClickListener { dlg.dismiss(); onPass() }
+        }
+        s.btnSheetLike.setOnClickListener { dlg.dismiss(); onLike() }
+        s.btnSheetReport.setOnClickListener {
+            dlg.dismiss()
+            ReportUi.show(fragment.requireActivity(), card.name, card.id)
+        }
+        s.btnSheetBlock.setOnClickListener {
+            dlg.dismiss()
+            MaterialAlertDialogBuilder(ctx)
+                .setMessage(fragment.getString(R.string.block_confirm, card.name))
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.sheet_block) { _, _ ->
+                    DemoState.block(card.id)
+                    onBlocked()
+                    Toast.makeText(ctx, R.string.block_done, Toast.LENGTH_LONG).show()
+                }
+                .show()
+        }
+        dlg.show()
+    }
+
+    /** Lead frame plus a tappable strip of the rest; emoji tile when empty. */
+    private fun bindPhotos(fragment: Fragment, s: SheetProfileBinding, card: Card) {
+        val refs = card.photos
+        val ctx = fragment.requireContext()
+        if (refs.isEmpty()) {
+            s.sheetPhoto.visibility = View.GONE
+            s.sheetPhotoCount.visibility = View.GONE
+            s.sheetThumbs.visibility = View.GONE
+            s.sheetPhotoNote.visibility = View.GONE
+            s.sheetEmoji.visibility = View.VISIBLE
+            s.sheetEmoji.text = cozyEmoji(card.username + card.name)
+            return
+        }
+        s.sheetEmoji.visibility = View.GONE
+        var shown = 0
+        fun paint(i: Int) {
+            shown = i
+            s.sheetPhoto.setImageResource(Photos.resOf(refs[i]))
+            s.sheetPhoto.contentDescription = Photos.label(ctx, card.name, i, refs.size)
+            s.sheetPhotoCount.text = fragment.getString(R.string.photo_index, i + 1, refs.size)
+        }
+        paint(0)
+        s.sheetPhoto.setOnClickListener {
+            Photos.browse(fragment.requireActivity(), card.name, refs, shown, card.name to card.id)
+        }
+        s.sheetThumbs.removeAllViews()
+        if (refs.size > 1) {
+            refs.forEachIndexed { i, ref ->
+                s.sheetThumbs.addView(
+                    Photos.thumb(ctx, ref, Photos.label(ctx, card.name, i, refs.size), 56).apply {
+                        setOnClickListener { paint(i) }
+                    })
+            }
+        } else {
+            s.sheetThumbs.visibility = View.GONE
+        }
+    }
+}

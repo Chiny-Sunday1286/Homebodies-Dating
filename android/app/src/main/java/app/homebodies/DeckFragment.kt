@@ -114,7 +114,7 @@ class DeckFragment : Fragment() {
         bindCardPhoto(item, card)
         item.cardNameAge.text = "${card.name}, ${card.age}"
         val meta = buildString {
-            append(genderLabel(card.asJson()))
+            append(genderLabel(JSONObject().put("gender", card.gender)))
             if (isNotEmpty()) append(" · ")
             append(card.areaLabel())
             if (card.likedYou) {
@@ -254,102 +254,18 @@ class DeckFragment : Fragment() {
         flyOut(top, like) { animating = false; swipe(if (like) 1 else 0) }
     }
 
-    /** Sheet photos: the lead frame plus a strip of the rest, tappable. */
-    private fun bindSheetPhotos(s: SheetProfileBinding, card: Card) {
-        val refs = card.photos
-        if (refs.isEmpty()) {
-            s.sheetPhoto.visibility = View.GONE
-            s.sheetPhotoCount.visibility = View.GONE
-            s.sheetThumbs.visibility = View.GONE
-            s.sheetPhotoNote.visibility = View.GONE
-            s.sheetEmoji.visibility = View.VISIBLE
-            s.sheetEmoji.text = cozyEmoji(card.username + card.name)
-            return
-        }
-        s.sheetEmoji.visibility = View.GONE
-        var shown = 0
-        fun paint(i: Int) {
-            shown = i
-            s.sheetPhoto.setImageResource(Photos.resOf(refs[i]))
-            s.sheetPhoto.contentDescription = Photos.label(requireContext(), card.name, i, refs.size)
-            s.sheetPhotoCount.text = getString(R.string.photo_index, i + 1, refs.size)
-        }
-        paint(0)
-        s.sheetPhoto.setOnClickListener {
-            Photos.browse(requireActivity(), card.name, refs, shown, card.name to card.id)
-        }
-        s.sheetThumbs.removeAllViews()
-        if (refs.size > 1) {
-            refs.forEachIndexed { i, ref ->
-                s.sheetThumbs.addView(
-                    Photos.thumb(requireContext(), ref,
-                        Photos.label(requireContext(), card.name, i, refs.size), 56).apply {
-                        setOnClickListener { paint(i) }
-                    })
-            }
-        } else {
-            s.sheetThumbs.visibility = View.GONE
-        }
-    }
-
     /** Tap the card: her whole profile — interests, prompt, decision buttons. */
     private fun openProfile(card: Card) {
-        val s = SheetProfileBinding.inflate(layoutInflater)
-        bindSheetPhotos(s, card)
-        s.sheetName.text = "${card.name}, ${card.age}"
-        s.sheetMeta.text = buildString {
-            append(genderLabel(card.asJson()))
-            if (isNotEmpty()) append(" · ")
-            append(card.areaLabel())
-        }
-        if (card.languages.isEmpty()) {
-            s.sheetLanguages.visibility = View.GONE
-        } else {
-            s.sheetLanguages.visibility = View.VISIBLE
-            s.sheetLanguages.text =
-                getString(R.string.languages_label, card.languages.joinToString(", "))
-        }
-        s.sheetBio.text = card.bio
-        if (card.promptQ.isEmpty()) {
-            s.sheetPromptQ.visibility = View.GONE
-            s.sheetPromptA.visibility = View.GONE
-        } else {
-            s.sheetPromptQ.text = card.promptQ
-            s.sheetPromptA.text = card.promptA
-        }
-        card.interests.forEach { tag ->
-            s.sheetInterests.addView(Chip(requireContext()).apply {
-                text = tag
-                isClickable = false
-                isCheckable = false
-            })
-        }
-        val dlg = MaterialAlertDialogBuilder(requireContext()).setView(s.root).create()
-        s.btnSheetPass.setOnClickListener { dlg.dismiss(); flyTop(false) }
-        s.btnSheetLike.setOnClickListener { dlg.dismiss(); flyTop(true) }
-        s.btnSheetReport.setOnClickListener {
-            dlg.dismiss()
-            ReportUi.show(requireActivity() as androidx.fragment.app.FragmentActivity, card.name, card.id)
-        }
-        s.btnSheetBlock.setOnClickListener {
-            dlg.dismiss()
-            MaterialAlertDialogBuilder(requireContext())
-                .setMessage(getString(R.string.block_confirm, card.name))
-                .setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton(R.string.sheet_block) { _, _ ->
-                    DemoState.block(card.id)
-                    cards.removeAll { it.id == card.id }
-                    cards.removeFirstOrNull()
-                    render()
-                    Toast.makeText(requireContext(), R.string.block_done, Toast.LENGTH_LONG).show()
-                }
-                .show()
-        }
-        dlg.show()
+        ProfileSheet.show(
+            this, card,
+            onLike = { flyTop(true) },
+            onPass = { flyTop(false) },
+            onBlocked = {
+                cards.removeAll { it.id == card.id }
+                render()
+            },
+        )
     }
-
-    private fun Card.asJson() = JSONObject()
-        .put("gender", gender)
 
     private val dp get() = resources.displayMetrics.density
 
@@ -363,13 +279,16 @@ class DeckFragment : Fragment() {
         val card = cards.removeFirstOrNull() ?: return
         b.deckFrame.removeViewAt(b.deckFrame.childCount - 1)
         if (Session.isDemo()) { // offline sandbox: decisions stay on the phone
-            if (value == 0) lastPassed = card
-            DemoState.deck?.remove(card)
-            if (value == 1 && card.likedYou) {
-                matchMade(card, DemoState.spark(card))
+            if (value == 1) {
+                // Same Like path Discover uses: removes from the shared demo
+                // deck, sparks a match, celebrates, refreshes the badge.
+                Decisions.like(this, card) { render() }
+            } else {
+                lastPassed = card
+                DemoState.deck?.remove(card)
+                render()
+                (requireActivity() as? MainActivity)?.refreshBadge()
             }
-            render()
-            (requireActivity() as? MainActivity)?.refreshBadge()
             return
         }
         val body = JSONObject().put("target_id", card.id).put("value", value)
@@ -381,7 +300,7 @@ class DeckFragment : Fragment() {
                     b.btnUndo.isEnabled = true
                 }
                 if (res?.optBoolean("matched") == true) {
-                    matchMade(card, res.optInt("conversation_id"))
+                    Decisions.celebrate(this@DeckFragment, card, res.optInt("conversation_id"))
                 }
                 render()
             } catch (e: Exception) {
@@ -392,21 +311,6 @@ class DeckFragment : Fragment() {
                 b.btnUndo.isEnabled = lastPassed != null
             }
         }
-    }
-
-    /** Someone liked you back: celebrate, then offer the conversation. */
-    private fun matchMade(card: Card, convId: Int) {
-        if (!isAdded) return
-        Notifier.match(requireContext(), card.name)
-        val d = DialogMatchBinding.inflate(layoutInflater)
-        d.matchName.text = getString(R.string.match_sub, card.name)
-        MaterialAlertDialogBuilder(requireContext())
-            .setView(d.root)
-            .setPositiveButton(R.string.match_view) { _, _ ->
-                startActivity(ChatActivity.intent(requireContext(), convId, card.name, card.id))
-            }
-            .setNegativeButton(R.string.match_keep, null)
-            .show()
     }
 
     private fun undo() {

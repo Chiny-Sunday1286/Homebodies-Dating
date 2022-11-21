@@ -44,6 +44,13 @@ object Session {
     }
 
     /** Fresh signups have no saved settings blob until onboarding runs. */
+    /** First-run quiz flag: set once the quiz is saved or skipped. */
+    fun quizDone(): Boolean = prefs.getBoolean("quiz_done", false)
+
+    fun setQuizDone() {
+        prefs.edit().putBoolean("quiz_done", true).apply()
+    }
+
     fun needsOnboarding(): Boolean =
         ensureMe()?.optJSONObject("settings")?.isNull("intent") != false
 

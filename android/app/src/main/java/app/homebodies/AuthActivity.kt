@@ -36,8 +36,7 @@ class AuthActivity : AppCompatActivity() {
         }
         // A demo (offline) session survives restarts: no reason to ask again.
         if (Session.isDemo()) {
-            startActivity(Intent(this, MainActivity::class.java))
-            finish()
+            enter()
             return
         }
         b = ActivityAuthBinding.inflate(layoutInflater)
@@ -90,8 +89,7 @@ class AuthActivity : AppCompatActivity() {
                 age.text?.toString()?.trim()?.toIntOrNull()?.let { me.put("age", it) }
                 Session.setDemo(true)
                 Session.setMe(me)
-                startActivity(Intent(this, MainActivity::class.java))
-                finish()
+                enter()
             }
             .create()
         // Keep Cancel/Enter visible while the soft keyboard is up.
@@ -109,8 +107,7 @@ class AuthActivity : AppCompatActivity() {
     private fun browseOffline() {
         Session.setDemo(true)
         Session.setMe(Demo.me())
-        startActivity(Intent(this, MainActivity::class.java))
-        finish()
+        enter()
     }
 
     override fun onResume() {
@@ -129,12 +126,16 @@ class AuthActivity : AppCompatActivity() {
         }
     }
 
-    private fun goNext() {
-        val target = if (Session.needsOnboarding()) OnboardingActivity::class.java
-                     else MainActivity::class.java
+    /** Every way into the app: first run gets the quiz, later runs the deck. */
+    private fun enter() {
+        android.util.Log.d("HB", "enter quizDone=" + Session.quizDone())
+        val target = if (Session.quizDone()) MainActivity::class.java
+                     else OnboardingActivity::class.java
         startActivity(Intent(this, target))
         finish()
     }
+
+    private fun goNext() = enter()
 
     private fun afterAuth(json: JSONObject) = lifecycleScope.launch {
         val token = json.optString("session").takeIf { it.isNotEmpty() } ?: return@launch

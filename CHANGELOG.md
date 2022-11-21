@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.8.0 — 2022-11-21
+- First time you make an account you now answer a short quiz: what you are
+  here for, who to show you, the ages you like, how far to look, and the
+  things you love. Five questions, one screen each, Skip always available —
+  and it never comes back once you have seen it.
+- Answers are the same settings the Account screen edits, so nothing is
+  duplicated: change your mind later and the deck follows.
+- Distance needs your permission, so the quiz asks for location once. We take
+  the approximate area only, never a pin: "3 km away" is the most precise
+  thing anyone sees, about you or anyone else.
+- The interests you pick are what the "Shared interests" rows on Discover
+  match against, so the answers have a visible effect straight away.
+
 ## v0.7.0 — 2022-11-19
 - A Discover tab that opens the app: a short daily list built from the quiz
   answers instead of an endless deck. Sections are honest about why someone

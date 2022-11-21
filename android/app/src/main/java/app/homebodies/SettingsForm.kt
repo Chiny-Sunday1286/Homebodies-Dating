@@ -24,6 +24,23 @@ fun ChipGroup.checkTag(tag: String?) {
     }
 }
 
+/** Multi-select chips (quiz interests): every checked tag, in view order. */
+fun ChipGroup.checkedTags(): List<String> {
+    val out = mutableListOf<String>()
+    for (i in 0 until childCount) {
+        val child = getChildAt(i)
+        if (child is Chip && child.isChecked) (child.tag as? String)?.let(out::add)
+    }
+    return out
+}
+
+fun ChipGroup.checkTags(tags: Collection<String>) {
+    for (i in 0 until childCount) {
+        val child = getChildAt(i)
+        if (child is Chip) child.isChecked = tags.contains(child.tag as? String)
+    }
+}
+
 /** Binds the shared view_settings_form layout (onboarding + account reuse it). */
 class SettingsForm(private val b: ViewSettingsFormBinding) {
     private val ctx: Context = b.root.context
@@ -40,10 +57,23 @@ class SettingsForm(private val b: ViewSettingsFormBinding) {
         }
     }
 
+    /** Quiz mode: show exactly one section (the question being asked). */
+    fun showSections(vararg ids: Int) {
+        val open = ids.toSet()
+        for (id in intArrayOf(R.id.secIntent, R.id.secWho, R.id.secInterests,
+                              R.id.secAges, R.id.secRadius))
+            b.root.findViewById<View>(id).visibility =
+                if (id in open) View.VISIBLE else View.GONE
+    }
+
     fun fill(settings: JSONObject?) {
         val s = settings ?: JSONObject()
         b.groupIntent.checkTag(s.optString("intent").takeIf { it.isNotEmpty() })
         b.groupWho.checkTag(s.optString("show_gender").ifEmpty { "everyone" })
+        val tags = s.optJSONArray("interests")?.let { arr ->
+            (0 until arr.length()).mapNotNull { arr.optString(it).takeIf(String::isNotEmpty) }
+        } ?: emptyList()
+        b.groupInterests.checkTags(tags)
         b.sliderAmin.value = s.optInt("age_min", 18).coerceIn(18, 99).toFloat()
         b.sliderAmax.value = s.optInt("age_max", 99).coerceIn(18, 99).toFloat()
         b.sliderRad.value = s.optInt("radius_km", 50).coerceIn(1, 100).toFloat()
@@ -63,6 +93,7 @@ class SettingsForm(private val b: ViewSettingsFormBinding) {
             ageMin = ageMin,
             ageMax = ageMax,
             radiusKm = b.sliderRad.value.toInt(),
+            interests = b.groupInterests.checkedTags(),
         )
     }
 }

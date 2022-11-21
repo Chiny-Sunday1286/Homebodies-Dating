@@ -5,7 +5,11 @@
     android:layout_width="match_parent" android:layout_height="wrap_content"
     android:orientation="vertical">
 
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+    <LinearLayout android:id="@+id/secIntent"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+    <TextView android:id="@+id/labelIntentHeading"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:text="@string/bring_you_in" style="@style/SectionTitle" />
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/groupIntent"
@@ -24,7 +28,11 @@
             android:tag="friendship" android:text="@string/intent_friendship"
             android:layout_width="wrap_content" android:layout_height="wrap_content" />
     </com.google.android.material.chip.ChipGroup>
+    </LinearLayout>
 
+    <LinearLayout android:id="@+id/secWho"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:text="@string/show_me" style="@style/SectionTitle" />
     <com.google.android.material.chip.ChipGroup
@@ -44,7 +52,68 @@
             android:tag="men" android:text="@string/who_men"
             android:layout_width="wrap_content" android:layout_height="wrap_content" />
     </com.google.android.material.chip.ChipGroup>
+    </LinearLayout>
 
+    <!-- Quiz: multi-select interests — Discover's "Shared interests" section
+         matches these against each profile's own interests. -->
+    <LinearLayout android:id="@+id/secInterests"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/quiz_interests_title" style="@style/SectionTitle" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/quiz_interests_sub" style="@style/MutedText"
+        android:layout_marginBottom="4dp" />
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/groupInterests"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        app:singleSelection="false">
+        <com.google.android.material.chip.Chip android:id="@+id/intBookshops"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="bookshops" android:text="@string/quiz_int_bookshops"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.google.android.material.chip.Chip android:id="@+id/intTea"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="tea" android:text="@string/quiz_int_tea"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.google.android.material.chip.Chip android:id="@+id/intPottery"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="pottery" android:text="@string/quiz_int_pottery"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.google.android.material.chip.Chip android:id="@+id/intVinyl"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="vinyl" android:text="@string/quiz_int_vinyl"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.google.android.material.chip.Chip android:id="@+id/intHikes"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="hikes" android:text="@string/quiz_int_hikes"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.google.android.material.chip.Chip android:id="@+id/intCats"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="cats" android:text="@string/quiz_int_cats"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.google.android.material.chip.Chip android:id="@+id/intMarkets"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="markets" android:text="@string/quiz_int_markets"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.google.android.material.chip.Chip android:id="@+id/intArt"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="art" android:text="@string/quiz_int_art"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.google.android.material.chip.Chip android:id="@+id/intCooking"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="cooking" android:text="@string/quiz_int_cooking"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.google.android.material.chip.Chip android:id="@+id/intMusic"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="music" android:text="@string/quiz_int_music"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </com.google.android.material.chip.ChipGroup>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/secAges"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:text="@string/age_range" style="@style/SectionTitle" />
     <TextView android:id="@+id/labelAmin"
@@ -61,7 +130,11 @@
         android:id="@+id/sliderAmax"
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:valueFrom="18" android:valueTo="99" android:stepSize="1" android:value="99" />
+    </LinearLayout>
 
+    <LinearLayout android:id="@+id/secRadius"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:text="@string/within" style="@style/SectionTitle" />
     <TextView android:id="@+id/labelRad"
@@ -71,4 +144,8 @@
         android:id="@+id/sliderRad"
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:valueFrom="1" android:valueTo="100" android:stepSize="1" android:value="50" />
+    <TextView android:id="@+id/locationNote"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        style="@style/MutedText" />
+    </LinearLayout>
 </LinearLayout>

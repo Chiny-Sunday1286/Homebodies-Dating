@@ -43,8 +43,8 @@ object Session {
         return me
     }
 
-    /** Fresh signups have no saved settings blob until onboarding runs. */
-    /** First-run quiz flag: set once the quiz is saved or skipped. */
+    /** First-run quiz flag: set once the quiz is saved or skipped.
+     *  (Fresh signups also have no settings blob until the quiz runs.) */
     fun quizDone(): Boolean = prefs.getBoolean("quiz_done", false)
 
     fun setQuizDone() {
@@ -58,10 +58,30 @@ object Session {
 
     fun setDemo(on: Boolean) = prefs.edit().putBoolean("demo", on).apply()
 
+    /**
+     * Profile edits in the offline build: kept locally so the GUI behaves the
+     * same with or without a server, and merged back over the demo profile.
+     */
+    fun profilePatch(): JSONObject =
+        runCatching { JSONObject(prefs.getString("profile_patch", "{}") ?: "{}") }
+            .getOrElse { JSONObject() }
+
+    fun setProfilePatch(patch: JSONObject) {
+        val merged = profilePatch()
+        for (key in patch.keys()) merged.put(key, patch.get(key))
+        prefs.edit().putString("profile_patch", merged.toString()).apply()
+        me?.let {
+            val updated = JSONObject(it.toString())
+            for (key in patch.keys()) updated.put(key, patch.get(key))
+            setMe(updated)
+        }
+    }
+
     fun logout() {
         token = null
         me = null
-        prefs.edit().remove("token").remove("me_json").remove("demo").apply()
+        prefs.edit()
+            .remove("token").remove("me_json").remove("demo").remove("profile_patch").apply()
     }
 
     fun themeTag(): String = prefs.getString("theme", "system") ?: "system"

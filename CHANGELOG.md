@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.9.0 — 2022-11-24
+- Profiles got depth. Pronouns (pick one or write your own) sit under your name
+  on every card. Up to three prompts: choose from ten, answer in your own
+  words, and the first one is what people read first.
+- Optional lifestyle labels — drinking, smoking, fitness, kids — shown the same
+  way on other profiles: "Drinks: Socially", nothing you did not volunteer.
+- New profile-strength meter: a percentage plus one suggestion, always the
+  biggest gap left. It never gates anything; a thin profile still swipes.
+- In this offline build your profile edits are kept on the device, so the
+  account behaves as if it were saved between sessions.
+
 ## v0.8.0 — 2022-11-21
 - First time you make an account you now answer a short quiz: what you are
   here for, who to show you, the ages you like, how far to look, and the

@@ -15,6 +15,12 @@ data class Card(
     val interests: List<String>,
     val promptQ: String,
     val promptA: String,
+    /** Pronouns as the person wrote them; empty means they left it unset. */
+    val pronouns: String,
+    /** Up to three prompt-and-answer pairs, first one mirrors promptQ/promptA. */
+    val prompts: List<PromptQA>,
+    /** Lifestyle answers as display pairs: ("Drinks", "Socially"). */
+    val lifestyle: List<Pair<String, String>>,
     val likedYou: Boolean,
     val photos: List<String>,
     val languages: List<String>,
@@ -36,6 +42,9 @@ data class Card(
             },
             promptQ = o.optString("prompt_q"),
             promptA = o.optString("prompt_a"),
+            pronouns = o.optString("pronouns"),
+            prompts = promptsOf(o),
+            lifestyle = lifestyleOf(o),
             likedYou = o.optBoolean("liked_you"),
             photos = Photos.refsOf(o),
             languages = Photos.speakOf(o),
@@ -97,6 +106,65 @@ data class Msg(val id: Int, val mine: Boolean, val body: String, val at: Long) {
             at = o.optLong("created_at"),
         )
     }
+}
+
+data class PromptQA(val q: String, val a: String)
+
+/** The `prompts` array if present, otherwise the legacy single prompt. */
+fun promptsOf(o: JSONObject): List<PromptQA> {
+    val arr = o.optJSONArray("prompts")
+    if (arr != null) {
+        val out = (0 until arr.length()).mapNotNull { i ->
+            val p = arr.optJSONObject(i) ?: return@mapNotNull null
+            val q = p.optString("q").trim()
+            val a = p.optString("a").trim()
+            if (q.isEmpty() || a.isEmpty()) null else PromptQA(q, a)
+        }
+        if (out.isNotEmpty()) return out
+    }
+    val q = o.optString("prompt_q").trim()
+    val a = o.optString("prompt_a").trim()
+    return if (q.isEmpty() || a.isEmpty()) emptyList() else listOf(PromptQA(q, a))
+}
+
+private val LIFESTYLE_KEYS = listOf(
+    "drinks" to "Drinks", "smoking" to "Smoking", "fitness" to "Fitness", "kids" to "Kids",
+)
+
+/** Lifestyle answers in the order the form asks them; empty if all left unset. */
+fun lifestyleOf(o: JSONObject): List<Pair<String, String>> {
+    val obj = o.optJSONObject("lifestyle") ?: return emptyList()
+    return LIFESTYLE_KEYS.mapNotNull { (key, label) ->
+        obj.optString(key).takeIf { it.isNotEmpty() }?.let { label to it }
+    }
+}
+
+fun stringList(o: JSONObject, key: String): List<String> {
+    val arr = o.optJSONArray(key)
+    return if (arr == null) emptyList()
+    else (0 until arr.length()).map { arr.optString(it) }.filter { it.isNotEmpty() }
+}
+
+/**
+ * How much of a profile is filled in, as a percentage plus the one thing
+ * worth adding next. Bumble's meter, minus the pressure: it never blocks
+ * anyone from swiping.
+ */
+fun profileStrength(o: JSONObject): Pair<Int, Int?> {
+    var score = 0
+    // (what it is worth, how to ask for it) — the suggestion is the biggest gap.
+    val missing = mutableListOf<Pair<Int, Int>>()
+    if (Photos.refsOf(o).size >= 2) score += 25 else missing += 25 to R.string.strength_hint_photos
+    if (o.optString("bio").trim().length >= 40) score += 20 else missing += 20 to R.string.strength_hint_bio
+    // Interests live in the settings blob; a server profile may also carry them.
+    val interests = stringList(o, "interests").ifEmpty {
+        stringList(o.optJSONObject("settings") ?: JSONObject(), "interests")
+    }
+    if (interests.size >= 5) score += 20 else missing += 20 to R.string.strength_hint_interests
+    if (promptsOf(o).size >= 2) score += 20 else missing += 20 to R.string.strength_hint_prompts
+    if (o.optString("pronouns").isNotEmpty()) score += 5 else missing += 5 to R.string.strength_hint_pronouns
+    if (lifestyleOf(o).size >= 2) score += 10 else missing += 10 to R.string.strength_hint_lifestyle
+    return score to missing.maxByOrNull { it.first }?.second
 }
 
 fun settingsJson(

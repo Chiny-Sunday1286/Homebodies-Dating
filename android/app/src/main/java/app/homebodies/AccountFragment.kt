@@ -18,6 +18,7 @@ class AccountFragment : Fragment() {
     private val b get() = _b!!
 
     private lateinit var form: SettingsForm
+    private lateinit var profile: ProfileForm
     private var bound = false
 
     override fun onCreateView(
@@ -29,6 +30,7 @@ class AccountFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         form = SettingsForm(b.form)
+        profile = ProfileForm(b.profileForm)
         bind(Session.ensureMe() ?: Demo.me())
         b.groupTheme.checkTag(Session.themeTag())
 
@@ -94,7 +96,9 @@ class AccountFragment : Fragment() {
         bound = true
         b.inputDisplayName.setText(me.optString("display_name"))
         b.inputBio.setText(me.optString("bio"))
+        profile.fill(me)
         bindMyPhotos(me)
+        renderStrength(me)
         form.fill(me.optJSONObject("settings"))
         b.currentServer.text = Api.base()
         val override = Session.prefsStore().getString("server_override", null)
@@ -132,14 +136,34 @@ class AccountFragment : Fragment() {
         }
     }
 
+    /**
+     * How filled-in the profile looks, with one suggestion next to it. Never
+     * gates anything: a thin profile still swipes like a full one.
+     */
+    private fun renderStrength(me: JSONObject) {
+        val (score, hint) = profileStrength(me)
+        b.strengthLabel.text = getString(R.string.strength_pct, score)
+        b.strengthMeter.setProgressCompat(score, true)
+        if (hint == null) {
+            b.strengthHint.text = getString(R.string.strength_full)
+            b.strengthHint.visibility = View.GONE
+        } else {
+            b.strengthHint.text = getString(hint)
+            b.strengthHint.visibility = View.VISIBLE
+        }
+    }
+
     private fun saveProfile() {
+        val body = profile.collect()
+            .put("display_name", b.inputDisplayName.text?.toString()?.trim().orEmpty())
+            .put("bio", b.inputBio.text?.toString()?.trim().orEmpty())
         if (Session.isDemo()) {
+            // Offline build: keep the edits locally so the profile acts saved.
+            Session.setProfilePatch(body)
+            renderStrength(Session.ensureMe() ?: Demo.me())
             Toast.makeText(requireContext(), R.string.saved_toast, Toast.LENGTH_SHORT).show()
             return
         }
-        val body = JSONObject()
-            .put("display_name", b.inputDisplayName.text?.toString()?.trim().orEmpty())
-            .put("bio", b.inputBio.text?.toString()?.trim().orEmpty())
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 Api.put("/profile", body)
@@ -151,13 +175,17 @@ class AccountFragment : Fragment() {
     }
 
     private fun savePrefs() {
-        if (Session.isDemo()) {
-            Toast.makeText(requireContext(), R.string.saved_toast, Toast.LENGTH_SHORT).show()
-            return
-        }
         val settings = form.collect()
         if (settings == null) {
             Toast.makeText(requireContext(), R.string.age_range_bad, Toast.LENGTH_SHORT).show()
+            return
+        }
+        if (Session.isDemo()) {
+            // Offline build: answers live in the local profile, which is also
+            // where the strength meter reads interests from.
+            Session.setProfilePatch(JSONObject().put("settings", settings))
+            renderStrength(Session.ensureMe() ?: Demo.me())
+            Toast.makeText(requireContext(), R.string.saved_toast, Toast.LENGTH_SHORT).show()
             return
         }
         viewLifecycleOwner.lifecycleScope.launch {

@@ -112,7 +112,10 @@ class DeckFragment : Fragment() {
     private fun addCardView(card: Card, offset: Int) {
         val item = ItemCardBinding.inflate(layoutInflater, b.deckFrame, false)
         bindCardPhoto(item, card)
-        item.cardNameAge.text = "${card.name}, ${card.age}"
+        item.cardNameAge.text = buildString {
+            append("${card.name}, ${card.age}")
+            if (card.pronouns.isNotEmpty()) append(" · ").append(card.pronouns)
+        }
         val meta = buildString {
             append(genderLabel(JSONObject().put("gender", card.gender)))
             if (isNotEmpty()) append(" · ")

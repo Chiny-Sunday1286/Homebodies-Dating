@@ -253,4 +253,81 @@
     <string name="quiz_done_btn">Done</string>
     <string name="location_on">Location on — we only ever show an approximate area.</string>
     <string name="location_off_approx">Location off — using a default area. You can turn it on any time.</string>
+
+    <!-- Profile depth: pronouns, prompts, lifestyle, strength meter -->
+    <string name="profile_pronouns">Pronouns</string>
+    <string name="profile_pronouns_hint">Shown under your name. Leave it unset if you would rather not say.</string>
+    <string name="pronoun_custom">Write your own</string>
+    <string name="pronoun_custom_hint">Your pronouns</string>
+    <string name="profile_prompts">Prompts</string>
+    <string name="profile_prompts_hint">Pick up to three and answer in your own words. The first one is what people read first.</string>
+    <string name="profile_prompt_pick">Choose a prompt</string>
+    <string name="profile_prompt_answer">Your answer</string>
+    <string name="profile_prompt_clear">Clear</string>
+    <string name="profile_prompt_empty">Answer the prompt you picked first.</string>
+    <string name="profile_lifestyle">Lifestyle</string>
+    <string name="profile_lifestyle_hint">Optional, and you can leave any of these alone.</string>
+    <string name="life_drinks">Drinks</string>
+    <string name="life_smoking">Smoking</string>
+    <string name="life_fitness">Fitness</string>
+    <string name="life_kids">Kids</string>
+    <string name="life_not_said">Not said</string>
+    <string name="strength_title">Profile strength</string>
+    <string name="strength_pct">Profile strength: %1$d%%</string>
+    <string name="strength_full">That is a full profile. Nothing else needed.</string>
+    <string name="strength_hint_photos">Add a second photo</string>
+    <string name="strength_hint_bio">Write a few more lines about you</string>
+    <string name="strength_hint_interests">Pick five interests</string>
+    <string name="strength_hint_prompts">Answer a second prompt</string>
+    <string name="strength_hint_pronouns">Set your pronouns if you want</string>
+    <string name="strength_hint_lifestyle">Answer a lifestyle question</string>
+    <string name="sheet_prompts">Prompts</string>
+    <string name="sheet_lifestyle">Lifestyle</string>
+
+    <string-array name="pronoun_options">
+        <item>she/her</item>
+        <item>he/him</item>
+        <item>they/them</item>
+        <item>she/they</item>
+        <item>he/they</item>
+        <item>ze/hir</item>
+    </string-array>
+
+    <string-array name="prompt_bank">
+        <item>The way to win me over is</item>
+        <item>My simple pleasure is</item>
+        <item>A recent green flag is</item>
+        <item>I get way too excited about</item>
+        <item>The story I tell on a first date is</item>
+        <item>My ideal Sunday goes</item>
+        <item>I\'m weirdly competitive about</item>
+        <item>What I\'m looking for is</item>
+        <item>Don\'t ask me</item>
+        <item>Together we could</item>
+    </string-array>
+
+    <string-array name="life_drinks_options">
+        <item>Never</item>
+        <item>Socially</item>
+        <item>Most weekends</item>
+        <item>Daily</item>
+    </string-array>
+    <string-array name="life_smoking_options">
+        <item>Never</item>
+        <item>Sometimes</item>
+        <item>Often</item>
+        <item>Quitting</item>
+    </string-array>
+    <string-array name="life_fitness_options">
+        <item>Almost never</item>
+        <item>Once a week</item>
+        <item>Most days</item>
+        <item>Gym is my church</item>
+    </string-array>
+    <string-array name="life_kids_options">
+        <item>No kids, maybe someday</item>
+        <item>No kids, not for me</item>
+        <item>Have some</item>
+        <item>Have some, want more</item>
+    </string-array>
 </resources>

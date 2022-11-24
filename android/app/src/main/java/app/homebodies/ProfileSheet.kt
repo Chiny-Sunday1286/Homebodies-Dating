@@ -1,6 +1,10 @@
 package app.homebodies
 
+import android.content.Context
+import android.graphics.Typeface
 import android.view.View
+import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import app.homebodies.databinding.SheetProfileBinding
@@ -30,6 +34,10 @@ object ProfileSheet {
         s.sheetName.text = "${card.name}, ${card.age}"
         s.sheetMeta.text = buildString {
             append(genderLabel(JSONObject().put("gender", card.gender)))
+            if (card.pronouns.isNotEmpty()) {
+                if (isNotEmpty()) append(" · ")
+                append(card.pronouns)
+            }
             if (isNotEmpty()) append(" · ")
             append(card.areaLabel())
         }
@@ -41,14 +49,56 @@ object ProfileSheet {
                 fragment.getString(R.string.languages_label, card.languages.joinToString(", "))
         }
         s.sheetBio.text = card.bio
-        if (card.promptQ.isEmpty()) {
+        // First prompt gets the big treatment, the rest stack underneath.
+        val first = card.prompts.firstOrNull()
+        if (first == null) {
             s.sheetPromptQ.visibility = View.GONE
             s.sheetPromptA.visibility = View.GONE
         } else {
             s.sheetPromptQ.visibility = View.VISIBLE
             s.sheetPromptA.visibility = View.VISIBLE
-            s.sheetPromptQ.text = card.promptQ
-            s.sheetPromptA.text = card.promptA
+            s.sheetPromptQ.text = first.q
+            s.sheetPromptA.text = first.a
+        }
+        s.sheetPromptsExtra.removeAllViews()
+        card.prompts.drop(1).forEach { prompt ->
+            s.sheetPromptsExtra.addView(
+                TextView(ctx).apply {
+                    text = prompt.q
+                    setTextAppearance(R.style.MutedText)
+                    setTextColor(ctx.getColor(R.color.muted))
+                    setTypeface(typeface, Typeface.ITALIC)
+                    layoutParams = LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                    ).apply { topMargin = dp(ctx, 10) }
+                })
+            s.sheetPromptsExtra.addView(
+                TextView(ctx).apply {
+                    text = prompt.a
+                    textSize = 15f
+                    setTypeface(typeface, Typeface.BOLD)
+                    setTextColor(ctx.getColor(R.color.ink))
+                    layoutParams = LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                    ).apply { topMargin = dp(ctx, 3) }
+                })
+        }
+        s.sheetLifestyle.removeAllViews()
+        if (card.lifestyle.isEmpty()) {
+            s.sheetLifestyleHeading.visibility = View.GONE
+            s.sheetLifestyle.visibility = View.GONE
+        } else {
+            s.sheetLifestyleHeading.visibility = View.VISIBLE
+            s.sheetLifestyle.visibility = View.VISIBLE
+            card.lifestyle.forEach { (label, value) ->
+                s.sheetLifestyle.addView(Chip(ctx).apply {
+                    text = "$label: $value"
+                    isClickable = false
+                    isCheckable = false
+                })
+            }
         }
         s.sheetInterests.removeAllViews()
         card.interests.forEach { tag ->
@@ -85,6 +135,9 @@ object ProfileSheet {
         }
         dlg.show()
     }
+
+    private fun dp(ctx: Context, value: Int): Int =
+        (value * ctx.resources.displayMetrics.density).toInt()
 
     /** Lead frame plus a tappable strip of the rest; emoji tile when empty. */
     private fun bindPhotos(fragment: Fragment, s: SheetProfileBinding, card: Card) {

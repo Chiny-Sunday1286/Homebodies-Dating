@@ -58,6 +58,14 @@
         android:id="@+id/sheetInterests" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:layout_marginTop="4dp" />
 
+    <TextView android:id="@+id/sheetLifestyleHeading"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" style="@style/MutedText"
+        android:text="@string/sheet_lifestyle" android:visibility="gone" />
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/sheetLifestyle" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="4dp" />
+
     <TextView android:id="@+id/sheetPromptQ"
         android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:layout_marginTop="10dp" style="@style/MutedText" android:textStyle="italic" />
@@ -65,6 +73,11 @@
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="4dp" android:textSize="15sp" android:textStyle="bold"
         android:textColor="@color/ink" />
+
+    <!-- Prompts two and three, same look as the first. -->
+    <LinearLayout android:id="@+id/sheetPromptsExtra"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" android:orientation="vertical" />
 
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="18dp" android:orientation="horizontal">

@@ -74,7 +74,6 @@ class OnboardingActivity : AppCompatActivity() {
     }
 
     private fun showStep(i: Int) {
-        android.util.Log.d("HB", "quiz step -> $i")
         val s = steps[i]
         step = i
         form.showSections(*s.sections)
@@ -98,13 +97,11 @@ class OnboardingActivity : AppCompatActivity() {
     }
 
     private fun skip() {
-        android.util.Log.d("HB", "quiz skip")
         Session.setQuizDone()
         openDeck()
     }
 
     private fun finishQuiz() {
-        android.util.Log.d("HB", "quiz finish at step $step")
         val settings = form.collect()
         if (settings == null) {
             Toast.makeText(this, R.string.age_range_bad, Toast.LENGTH_SHORT).show()

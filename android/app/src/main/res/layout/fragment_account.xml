@@ -37,6 +37,26 @@
                     android:minLines="2" android:maxLength="400"
                     android:layout_width="match_parent" android:layout_height="wrap_content" />
             </com.google.android.material.textfield.TextInputLayout>
+            <!-- How much of the profile is filled in; never a gate. -->
+            <LinearLayout android:id="@+id/strengthSection"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:orientation="vertical">
+              <TextView android:id="@+id/strengthLabel"
+                  android:layout_width="wrap_content" android:layout_height="wrap_content"
+                  style="@style/SectionTitle" android:text="@string/strength_title" />
+              <com.google.android.material.progressindicator.LinearProgressIndicator
+                  android:id="@+id/strengthMeter"
+                  android:layout_width="match_parent" android:layout_height="wrap_content"
+                  android:layout_marginTop="6dp" android:max="100" />
+              <TextView android:id="@+id/strengthHint"
+                  android:layout_width="match_parent" android:layout_height="wrap_content"
+                  android:layout_marginTop="4dp" style="@style/MutedText" />
+            </LinearLayout>
+
+            <include android:id="@+id/profileForm" layout="@layout/view_profile_form"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" />
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSaveProfile"
                 android:layout_width="match_parent" android:layout_height="wrap_content"

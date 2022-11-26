@@ -148,4 +148,66 @@
         android:layout_width="match_parent" android:layout_height="wrap_content"
         style="@style/MutedText" />
     </LinearLayout>
+
+    <!-- v0.10.0: optional filters, applied to every list the app builds, with
+         one button that clears them all. Hidden during the onboarding quiz. -->
+    <LinearLayout android:id="@+id/secAdvanced"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/filters_title" style="@style/SectionTitle" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/filters_sub" style="@style/MutedText"
+        android:layout_marginBottom="4dp" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/filters_height" style="@style/MutedText" />
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/groupHeight"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        app:singleSelection="true" app:selectionRequired="true">
+        <com.google.android.material.chip.Chip android:id="@+id/heightAny"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="any" android:text="@string/filters_height_any"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.google.android.material.chip.Chip android:id="@+id/heightShort"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="short" android:text="@string/filters_height_short"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.google.android.material.chip.Chip android:id="@+id/heightMid"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="mid" android:text="@string/filters_height_mid"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.google.android.material.chip.Chip android:id="@+id/heightTall"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="tall" android:text="@string/filters_height_tall"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </com.google.android.material.chip.ChipGroup>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/filters_education" style="@style/MutedText" />
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/groupEducation"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        app:singleSelection="false">
+        <com.google.android.material.chip.Chip android:id="@+id/eduHighSchool"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="high_school" android:text="@string/filters_edu_high_school"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.google.android.material.chip.Chip android:id="@+id/eduTrade"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="trade" android:text="@string/filters_edu_trade"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.google.android.material.chip.Chip android:id="@+id/eduCollege"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="college" android:text="@string/filters_edu_college"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.google.android.material.chip.Chip android:id="@+id/eduGrad"
+            style="@style/Widget.Material3.Chip.Filter" android:checkable="true"
+            android:tag="grad" android:text="@string/filters_edu_grad"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </com.google.android.material.chip.ChipGroup>
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnClearFilters"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/filters_clear" />
+    </LinearLayout>
 </LinearLayout>

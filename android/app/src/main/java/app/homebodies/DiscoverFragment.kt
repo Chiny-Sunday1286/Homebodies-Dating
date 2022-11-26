@@ -64,12 +64,17 @@ class DiscoverFragment : Fragment() {
 
         val sections = Discover.sections(me, people, blocked)
         if (sections.isEmpty()) {
-            showEmpty(R.string.discover_empty_none)
+            // An empty list with filters on is the filters' doing, not an empty town.
+            showEmpty(if (Discover.Filters.of(me).active > 0) R.string.filters_empty
+                      else R.string.discover_empty_none)
             return
         }
 
-        b.discoverStatus.text =
-            getString(R.string.discover_count, sections.sumOf { it.items.size })
+        val shown = sections.sumOf { it.items.size }
+        val filters = Discover.Filters.of(me).active
+        b.discoverStatus.text = if (filters > 0) resources.getQuantityString(
+                R.plurals.discover_count_filters, shown, shown, filters,
+            ) else resources.getQuantityString(R.plurals.discover_count, shown, shown)
         sections.forEach { section ->
             b.discoverSections.addView(sectionHeader(section.titleRes))
             section.items.forEach { addRow(it) }

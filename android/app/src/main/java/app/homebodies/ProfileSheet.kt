@@ -38,6 +38,10 @@ object ProfileSheet {
                 if (isNotEmpty()) append(" · ")
                 append(card.pronouns)
             }
+            for (part in listOfNotNull(card.heightLabel(), educationLabel(ctx, card.education))) {
+                if (isNotEmpty()) append(" · ")
+                append(part)
+            }
             if (isNotEmpty()) append(" · ")
             append(card.areaLabel())
         }

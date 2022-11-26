@@ -51,6 +51,13 @@ class AccountFragment : Fragment() {
 
         b.btnSaveProfile.setOnClickListener { saveProfile() }
         b.btnSavePrefs.setOnClickListener { savePrefs() }
+        // Spec: optional filters must be easy to clear — so clearing saves too.
+        b.form.btnClearFilters.setOnClickListener {
+            b.form.groupHeight.checkTag("any")
+            b.form.groupEducation.checkTags(emptyList())
+            savePrefs()
+            Toast.makeText(requireContext(), R.string.filters_cleared, Toast.LENGTH_SHORT).show()
+        }
         b.btnSaveServer.setOnClickListener {
             Api.setServer(b.inputServer.text?.toString())
             Toast.makeText(requireContext(), R.string.saved_toast, Toast.LENGTH_SHORT).show()

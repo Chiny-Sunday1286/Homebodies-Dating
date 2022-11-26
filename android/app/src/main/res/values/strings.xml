@@ -221,7 +221,6 @@
     <string name="discover_open_cd">Open %1$s\'s profile</string>
     <string name="discover_empty_quiz">Answer a couple of questions to see people who want what you want.</string>
     <string name="discover_empty_none">No new people today. Fresh faces tomorrow.</string>
-    <string name="discover_count">%1$d people, sorted for today</string>
 
     <!-- quiz: interests multi-select -->
     <string name="quiz_interests_title">Things you love</string>
@@ -283,6 +282,31 @@
     <string name="strength_hint_lifestyle">Answer a lifestyle question</string>
     <string name="sheet_prompts">Prompts</string>
     <string name="sheet_lifestyle">Lifestyle</string>
+
+    <!-- v0.10.0 advanced filters: optional, applied everywhere, one-tap clear. -->
+    <string name="filters_title">Advanced filters</string>
+    <string name="filters_sub">Optional. They only narrow who turns up — clear them any time.</string>
+    <string name="filters_height">Height</string>
+    <string name="filters_height_any">Any height</string>
+    <string name="filters_height_short">Under 165 cm</string>
+    <string name="filters_height_mid">165–180 cm</string>
+    <string name="filters_height_tall">Over 180 cm</string>
+    <string name="filters_education">Education</string>
+    <string name="filters_edu_high_school">High school</string>
+    <string name="filters_edu_trade">Trade school</string>
+    <string name="filters_edu_college">College</string>
+    <string name="filters_edu_grad">Grad degree</string>
+    <string name="filters_clear">Clear filters</string>
+    <string name="filters_cleared">Filters cleared</string>
+    <string name="filters_empty">No one matches your filters right now. Clear them to see everyone again.</string>
+    <plurals name="discover_count">
+        <item quantity="one">%d person, sorted for today</item>
+        <item quantity="other">%d people, sorted for today</item>
+    </plurals>
+    <plurals name="discover_count_filters">
+        <item quantity="one">%1$d person, sorted for today · %2$d filter on</item>
+        <item quantity="other">%1$d people, sorted for today · %2$d filters on</item>
+    </plurals>
 
     <string-array name="pronoun_options">
         <item>she/her</item>

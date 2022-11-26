@@ -69,8 +69,13 @@ class DeckFragment : Fragment() {
                     showingDemo = true
                     // Keep the deck the user has been swiping; only seed it once.
                     if (DemoState.deck == null) DemoState.deck = Demo.cards().toMutableList()
+                    val f = Discover.Filters.of(Session.ensureMe() ?: Demo.me())
                     cards.clear()
-                    cards.addAll(DemoState.deck!!.filterNot { DemoState.isBlocked(it.id) })
+                    cards.addAll(
+                        DemoState.deck!!.filter {
+                            !DemoState.isBlocked(it.id) && Discover.keeps(f, it)
+                        },
+                    )
                     render()
                 } else {
                     b.deckEmpty.setText(R.string.offline_error)
@@ -93,7 +98,8 @@ class DeckFragment : Fragment() {
         }
         if (cards.isEmpty()) {
             b.deckEmpty.visibility = View.VISIBLE
-            b.deckEmpty.setText(R.string.deck_empty)
+            val filteredOut = Discover.Filters.of(Session.ensureMe() ?: Demo.me()).active > 0
+            b.deckEmpty.setText(if (filteredOut) R.string.filters_empty else R.string.deck_empty)
             b.deckStatus.text = ""
         } else {
             b.deckEmpty.visibility = View.GONE

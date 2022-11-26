@@ -1,5 +1,6 @@
 package app.homebodies
 
+import android.content.Context
 import org.json.JSONObject
 
 data class Card(
@@ -25,6 +26,10 @@ data class Card(
     val photos: List<String>,
     val languages: List<String>,
     val city: String,
+    /** Height in cm as they set it; 0 means they did not share it. */
+    val heightCm: Int,
+    /** Education tag ('high_school'…); empty means they did not share it. */
+    val education: String,
 ) {
     companion object {
         fun from(o: JSONObject) = Card(
@@ -49,6 +54,8 @@ data class Card(
             photos = Photos.refsOf(o),
             languages = Photos.speakOf(o),
             city = o.optString("city"),
+            heightCm = o.optInt("height_cm"),
+            education = o.optString("education"),
         )
     }
 
@@ -58,6 +65,18 @@ data class Card(
         city.isNotEmpty() -> "near $city"
         else -> "$distanceKm km away"
     }
+
+    /** "178 cm", or empty when they did not share a height. */
+    fun heightLabel(): String = if (heightCm > 0) "$heightCm cm" else ""
+}
+
+/** Education tag to display copy; unknown tags show nothing. */
+fun educationLabel(ctx: Context, tag: String): String = when (tag) {
+    "high_school" -> ctx.getString(R.string.filters_edu_high_school)
+    "trade" -> ctx.getString(R.string.filters_edu_trade)
+    "college" -> ctx.getString(R.string.filters_edu_college)
+    "grad" -> ctx.getString(R.string.filters_edu_grad)
+    else -> ""
 }
 
 private val COZY_EMOJI = listOf("🕯️", "☕️", "🫖", "🌿", "📚", "🧣", "🕰️", "🪴", "🧶", "🍂", "🌙", "🐈")
@@ -170,6 +189,8 @@ fun profileStrength(o: JSONObject): Pair<Int, Int?> {
 fun settingsJson(
     intent: String, who: String, ageMin: Int, ageMax: Int, radiusKm: Int,
     interests: List<String> = emptyList(),
+    heightPref: String = "any",
+    education: List<String> = emptyList(),
 ) =
     JSONObject()
         .put("intent", intent)
@@ -178,3 +199,5 @@ fun settingsJson(
         .put("age_max", ageMax)
         .put("radius_km", radiusKm)
         .put("interests", org.json.JSONArray(interests))
+        .put("height_pref", heightPref)
+        .put("education", org.json.JSONArray(education))

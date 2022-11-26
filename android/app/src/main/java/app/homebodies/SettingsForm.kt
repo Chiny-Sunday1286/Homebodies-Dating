@@ -61,7 +61,7 @@ class SettingsForm(private val b: ViewSettingsFormBinding) {
     fun showSections(vararg ids: Int) {
         val open = ids.toSet()
         for (id in intArrayOf(R.id.secIntent, R.id.secWho, R.id.secInterests,
-                              R.id.secAges, R.id.secRadius))
+                              R.id.secAges, R.id.secRadius, R.id.secAdvanced))
             b.root.findViewById<View>(id).visibility =
                 if (id in open) View.VISIBLE else View.GONE
     }
@@ -80,6 +80,8 @@ class SettingsForm(private val b: ViewSettingsFormBinding) {
         b.labelAmin.text = ctx.getString(R.string.age_min_label, b.sliderAmin.value.toInt())
         b.labelAmax.text = ctx.getString(R.string.age_max_label, b.sliderAmax.value.toInt())
         b.labelRad.text = ctx.getString(R.string.radius_label, b.sliderRad.value.toInt())
+        b.groupHeight.checkTag(s.optString("height_pref", "any"))
+        b.groupEducation.checkTags(stringList(s, "education"))
     }
 
     /** null when minimum age is above the maximum; intent defaults to casual. */
@@ -94,6 +96,8 @@ class SettingsForm(private val b: ViewSettingsFormBinding) {
             ageMax = ageMax,
             radiusKm = b.sliderRad.value.toInt(),
             interests = b.groupInterests.checkedTags(),
+            heightPref = b.groupHeight.tagOfChecked() ?: "any",
+            education = b.groupEducation.checkedTags(),
         )
     }
 }

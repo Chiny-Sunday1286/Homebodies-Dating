@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.10.0 — 2022-11-26
+- Advanced filters in the same place as your other preferences: height band and
+  education. Both optional — "Any height" and no education selected means no
+  filter, exactly like before.
+- Filters narrow the whole pool at once, so someone you filtered out cannot
+  reappear in another Discover section or slip into the deck.
+- The Discover count now says how many filters are on, and an empty list tells
+  you it was the filters, not an empty town.
+- One "Clear filters" button that also saves. Nothing to unpick twice.
+- Height and education are other people's to volunteer too: they show on a
+  profile line only when they filled them in.
+- Demo profiles carry heights and education so the offline build can be
+  exercised end to end.
+
 ## v0.9.0 — 2022-11-24
 - Profiles got depth. Pronouns (pick one or write your own) sit under your name
   on every card. Up to three prompts: choose from ten, answer in your own

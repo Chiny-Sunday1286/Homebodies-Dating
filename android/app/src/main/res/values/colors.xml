@@ -1,28 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Palette mirrored from the web front end's light theme (styles.css). -->
+<!-- The light variant: the same night-garden language turned into daylight
+     (ivory wash, hot-pink accent, deep cyan) for Account -> Appearance -> Light.
+     The default look is dark; see values-night/colors.xml. -->
 <resources>
-    <color name="bg">#edf1f7</color>
-    <color name="card">#f8fafc</color>
-    <color name="ink">#242833</color>
-    <color name="muted">#6a7180</color>
-    <color name="line">#d9cff3</color>
-    <color name="line_strong">#b9a8ea</color>
-    <color name="accent">#6d4aff</color>
-    <color name="accent_ink">#ffffff</color>
-    <color name="accent_soft">#efeaff</color>
-    <color name="danger">#ef4f66</color>
-    <color name="bubble_in">#f8fafc</color>
+    <color name="bg">#FBF3F1</color>
+    <color name="card">#FFFBFA</color>
+    <color name="ink">#2A1622</color>
+    <color name="muted">#7C6470</color>
+    <color name="line">#F0C9D6</color>
+    <color name="line_strong">#DEA8BE</color>
 
-    <!-- Dribbble-style pastel/glass language -->
-    <color name="grad_a">#F6EFF9</color>
-    <color name="grad_b">#F0F0F7</color>
-    <color name="grad_c">#E9F1F8</color>
-    <color name="glow_a">#33F0CFF0</color>
-    <color name="glow_b">#00F0CFF0</color>
-    <color name="glass">#D9FFFFFF</color>
-    <!-- Hairline edges tinted lavender, so cards read against the pale wash. -->
-    <color name="glass_edge">#80D9CFF3</color>
-    <color name="violet_a">#7C3AED</color>
-    <color name="violet_b">#A855F7</color>
+    <color name="accent">#E01E5A</color>
+    <color name="accent_ink">#FFFFFF</color>
+    <color name="accent_soft">#FFDEE7</color>
+    <color name="cyan">#0E9FB4</color>
+    <color name="danger_soft">#26EF4F66</color>
+    <color name="neutral_soft">#1F242833</color>
+    <color name="danger">#D6303A</color>
+    <color name="bubble_in">#FFFBFA</color>
+
+    <!-- Window canvas: blush to lilac to cool mint, diagonal. -->
+    <color name="grad_a">#FCECEF</color>
+    <color name="grad_b">#F4ECF7</color>
+    <color name="grad_c">#E9F3F5</color>
+    <color name="glow_a">#33FF6E93</color>
+    <color name="glow_b">#00FF6E93</color>
+
+    <color name="glass">#E6FFFFFF</color>
+    <!-- Hairline edges tinted rose, so cards read against the pale wash. -->
+    <color name="glass_edge">#80F0C9D6</color>
+    <color name="violet_a">#FF2E63</color>
+    <color name="violet_b">#FF7A45</color>
     <color name="bubble_mine_ink">#FFFFFF</color>
 </resources>

@@ -84,7 +84,9 @@ object Session {
             .remove("token").remove("me_json").remove("demo").remove("profile_patch").apply()
     }
 
-    fun themeTag(): String = prefs.getString("theme", "system") ?: "system"
+    /** Dark is the flagship look (the photos carry the screen); the account
+     screen offers light/system, and "system" is still one tap away. */
+    fun themeTag(): String = prefs.getString("theme", "dark") ?: "dark"
 
     fun setThemeTag(tag: String) = prefs.edit().putString("theme", tag).apply()
 

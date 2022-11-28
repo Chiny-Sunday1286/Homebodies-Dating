@@ -8,9 +8,18 @@
         android:orientation="vertical" android:padding="24dp"
         android:maxWidth="480dp">
 
+        <!-- The mock opens with people, not a logo: a sample couple above the
+             wordmark, same copy underneath. -->
+        <com.google.android.material.imageview.ShapeableImageView
+            android:layout_width="match_parent" android:layout_height="230dp"
+            android:layout_marginTop="18dp"
+            android:scaleType="centerCrop" android:src="@drawable/photo_couple"
+            android:contentDescription="@string/sample_people_note"
+            app:shapeAppearanceOverlay="@style/Shape.Photo" />
+
         <FrameLayout
             android:layout_width="64dp" android:layout_height="64dp"
-            android:layout_gravity="center_horizontal" android:layout_marginTop="18dp"
+            android:layout_gravity="center_horizontal" android:layout_marginTop="22dp"
             android:background="@drawable/bg_hero_tile">
             <ImageView
                 android:layout_width="40dp" android:layout_height="40dp"

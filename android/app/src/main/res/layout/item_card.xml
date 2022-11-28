@@ -1,63 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Draggable profile card in the deck. -->
+<!-- Draggable profile card: the photo owns the frame and the facts ride the
+     bottom scrim (name · age · pronouns, then distance/height/area). Depth
+     comes from opening the sheet, not from a wall of text here. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="match_parent">
 
-    <LinearLayout
-        android:layout_width="match_parent" android:layout_height="match_parent"
-        android:orientation="vertical" android:padding="18dp" style="@style/Card">
+    <FrameLayout
+        android:layout_width="match_parent" android:layout_height="match_parent">
 
-        <FrameLayout
-            android:layout_width="match_parent" android:layout_height="200dp">
-            <com.google.android.material.imageview.ShapeableImageView
-                android:id="@+id/cardPhoto"
-                android:layout_width="match_parent" android:layout_height="match_parent"
-                android:scaleType="centerCrop"
-                app:shapeAppearanceOverlay="@style/Shape.Photo" />
-            <TextView android:id="@+id/cardPhotoCount"
-                android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_gravity="bottom|end" android:layout_margin="10dp"
-                style="@style/PhotoCount" />
-        </FrameLayout>
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/cardPhoto"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/Shape.Photo" />
 
         <!-- No photo yet: a soft emoji tile stands in. -->
         <TextView android:id="@+id/cardEmoji"
             android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"            android:gravity="center" android:textSize="56sp"
+            android:layout_gravity="center" android:gravity="center" android:textSize="56sp"
             android:visibility="gone" />
 
-        <TextView android:id="@+id/cardNameAge"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginTop="14dp" android:textSize="24sp" android:textStyle="bold"
-            android:textColor="@color/ink" android:maxLines="2" android:ellipsize="end" />
-        <TextView android:id="@+id/cardMeta"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginTop="4dp" style="@style/MutedText" />
-        <TextView android:id="@+id/cardLangs"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginTop="2dp" style="@style/MutedText" android:visibility="gone" />
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/cardScrim"
+            android:layout_width="match_parent" android:layout_height="360dp"
+            android:layout_gravity="bottom" android:scaleType="fitXY"
+            android:src="@drawable/bg_scrim_bottom"
+            app:shapeAppearanceOverlay="@style/Shape.Photo" />
 
-        <TextView android:id="@+id/cardBio"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="12dp" android:textSize="15sp" android:textColor="@color/ink"
-            android:maxLines="3" android:ellipsize="end" />
-
-        <TextView android:id="@+id/cardPromptQ"
+        <TextView android:id="@+id/cardPhotoCount"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginTop="12dp" style="@style/MutedText"
-            android:textStyle="italic" android:visibility="gone" />
-        <TextView android:id="@+id/cardPromptA"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="4dp" android:textSize="15sp" android:textStyle="bold"
-            android:textColor="@color/ink" android:maxLines="3" android:ellipsize="end"
-            android:visibility="gone" />
+            android:layout_gravity="top|end" android:layout_margin="12dp"
+            style="@style/PhotoCount" />
 
-        <TextView android:id="@+id/cardHint"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal" android:layout_marginTop="14dp"
-            style="@style/MutedText" android:text="@string/card_drag_hint" />
-    </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:orientation="vertical" android:gravity="bottom" android:padding="20dp">
+
+            <TextView android:id="@+id/cardNameAge"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="26sp" android:textStyle="bold"
+                android:textColor="@color/photo_ink" android:maxLines="2"
+                android:ellipsize="end" android:shadowRadius="12"
+                android:shadowColor="#B3000000" />
+            <TextView android:id="@+id/cardMeta"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:textSize="13sp"
+                android:textColor="@color/photo_muted" />
+            <TextView android:id="@+id/cardStats"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" android:textSize="13sp"
+                android:textColor="@color/photo_muted" />
+            <!-- Bio, prompt answer and languages are the sheet's job; a card
+                 carrying them reads like a form, not a photo. -->
+            <TextView android:id="@+id/cardHint"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" android:gravity="center"
+                android:textSize="12sp" android:textColor="@color/photo_muted"
+                android:text="@string/card_drag_hint" />
+        </LinearLayout>
+    </FrameLayout>
 
     <!-- Swipe stamps that fade in as you drag. -->
     <TextView android:id="@+id/cardStamp"

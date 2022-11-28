@@ -5,10 +5,11 @@
     android:layout_width="match_parent" android:layout_height="wrap_content">
   <LinearLayout
     android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:orientation="vertical" android:padding="18dp">
+    android:orientation="vertical" android:padding="18dp"
+    android:paddingBottom="34dp">
 
     <FrameLayout
-        android:layout_width="match_parent" android:layout_height="280dp">
+        android:layout_width="match_parent" android:layout_height="380dp">
       <com.google.android.material.imageview.ShapeableImageView
           android:id="@+id/sheetPhoto"
           android:layout_width="match_parent" android:layout_height="match_parent"
@@ -47,21 +48,23 @@
         android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:layout_marginTop="4dp" style="@style/MutedText" android:visibility="gone" />
 
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="14dp" style="@style/SectionTitle"
+        android:text="@string/about_heading" />
     <TextView android:id="@+id/sheetBio"
         android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="12dp" android:textSize="15sp" android:textColor="@color/ink" />
+        android:layout_marginTop="6dp" android:textSize="15sp" android:textColor="@color/ink" />
 
+    <!-- One tag cloud (interests + lifestyle answers) under one label, the way
+         the mock groups "More info" — not a heading per field. -->
     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_marginTop="12dp" style="@style/MutedText"
-        android:text="@string/sheet_interests" />
+        android:layout_marginTop="14dp" style="@style/SectionTitle"
+        android:text="@string/more_info_heading" />
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/sheetInterests" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:layout_marginTop="4dp" />
 
-    <TextView android:id="@+id/sheetLifestyleHeading"
-        android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_marginTop="12dp" style="@style/MutedText"
-        android:text="@string/sheet_lifestyle" android:visibility="gone" />
+
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/sheetLifestyle" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:layout_marginTop="4dp" />

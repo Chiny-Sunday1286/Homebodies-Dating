@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- First-run intro in the mock's language: soft blob, two-tone copy, Get Started. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:fitsSystemWindows="true"
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:padding="28dp">
@@ -22,11 +23,12 @@
 
         <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
             android:orientation="vertical" android:gravity="center">
-            <FrameLayout android:layout_width="150dp" android:layout_height="150dp"
-                android:background="@drawable/bg_intro_hero">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:layout_gravity="center" android:textSize="68sp" android:text="🏡" />
-            </FrameLayout>
+            <com.google.android.material.imageview.ShapeableImageView
+                android:layout_width="240dp" android:layout_height="260dp"
+                android:scaleType="centerCrop" android:src="@drawable/photo_couple"
+                android:contentDescription="@string/sample_people_note"
+                app:shapeAppearanceOverlay="@style/Shape.Photo" />
+            <!-- welcome slide hero stands in for a real couple/person -->
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginTop="30dp" android:text="@string/welcome_1_title"
                 android:textSize="26sp" android:textStyle="bold" android:textColor="@color/ink" />
@@ -37,11 +39,12 @@
 
         <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
             android:orientation="vertical" android:gravity="center">
-            <FrameLayout android:layout_width="150dp" android:layout_height="150dp"
-                android:background="@drawable/bg_intro_hero">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:layout_gravity="center" android:textSize="68sp" android:text="🫖" />
-            </FrameLayout>
+            <com.google.android.material.imageview.ShapeableImageView
+                android:layout_width="240dp" android:layout_height="260dp"
+                android:scaleType="centerCrop" android:src="@drawable/photo_05"
+                android:contentDescription="@string/sample_people_note"
+                app:shapeAppearanceOverlay="@style/Shape.Photo" />
+            <!-- welcome slide hero stands in for a real couple/person -->
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginTop="30dp" android:text="@string/welcome_2_title"
                 android:textSize="26sp" android:textStyle="bold" android:textColor="@color/ink" />
@@ -52,11 +55,12 @@
 
         <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
             android:orientation="vertical" android:gravity="center">
-            <FrameLayout android:layout_width="150dp" android:layout_height="150dp"
-                android:background="@drawable/bg_intro_hero">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:layout_gravity="center" android:textSize="68sp" android:text="🕯️" />
-            </FrameLayout>
+            <com.google.android.material.imageview.ShapeableImageView
+                android:layout_width="240dp" android:layout_height="260dp"
+                android:scaleType="centerCrop" android:src="@drawable/photo_09"
+                android:contentDescription="@string/sample_people_note"
+                app:shapeAppearanceOverlay="@style/Shape.Photo" />
+            <!-- welcome slide hero stands in for a real couple/person -->
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginTop="30dp" android:text="@string/welcome_3_title"
                 android:textSize="26sp" android:textStyle="bold" android:textColor="@color/ink" />

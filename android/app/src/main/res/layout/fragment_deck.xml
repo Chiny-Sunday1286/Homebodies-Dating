@@ -21,20 +21,52 @@
             style="@style/MutedText" />
     </FrameLayout>
 
+    <!-- The mock's action row: two round buttons under the photo, with the
+         undo still in reach. Words sit under the icons so nothing is a riddle. -->
     <LinearLayout
         android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:layout_marginTop="14dp">
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnPass" style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:text="@string/pass" />
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnUndo" style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="@string/undo_pass" />
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnLike"
-            android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:text="@string/like" />
+        android:orientation="horizontal" android:layout_marginTop="16dp"
+        android:gravity="center">
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPass" style="@style/Widget.Material3.Button.IconButton.Outlined"
+                android:layout_width="64dp" android:layout_height="64dp"
+                app:cornerRadius="32dp" app:iconSize="26dp"
+                app:icon="@drawable/ic_close" app:iconTint="@color/danger"
+                app:backgroundTint="@color/danger_soft"
+                android:contentDescription="@string/pass" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" android:text="@string/pass"
+                android:textSize="11sp" style="@style/MutedText" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnUndo" style="@style/Widget.Material3.Button.IconButton.Filled"
+                android:layout_width="60dp" android:layout_height="60dp"
+                app:cornerRadius="30dp" app:iconSize="28dp"
+                app:icon="@drawable/ic_undo" app:iconTint="@color/ink"
+                app:backgroundTint="@color/neutral_soft"
+                android:contentDescription="@string/undo_pass" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" android:text="@string/undo_short"
+                android:textSize="11sp" style="@style/MutedText" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLike" style="@style/Widget.Material3.Button.IconButton.Filled"
+                android:layout_width="64dp" android:layout_height="64dp"
+                app:cornerRadius="32dp" app:iconSize="26dp"
+                app:icon="@drawable/ic_heart" app:iconTint="@color/accent_ink"
+                android:contentDescription="@string/like" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" android:text="@string/like"
+                android:textSize="11sp" style="@style/MutedText" />
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>

@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.11.0 — 2022-11-28
+- The app now has a night face that is actually night: near-black plum canvas,
+  rose accent, soft ink text. Light mode stays put under Account → Appearance.
+- Cards lead with the person and nothing else. Name, pronouns, distance and the
+  facts you can filter on sit on a scrim over the photo; everything else -
+  bio, prompts, lifestyle - moved to the full profile, where it is readable.
+- The full profile gained the sections people expect: About, More info, and the
+  lifestyle labels, each with a heading instead of a wall of text.
+- Every sample person is now drawn artwork bundled with the app: thirteen flat
+  portraits, deterministic from the profile name, licence-free and with no
+  EXIF or real faces. Content descriptions say "sample person".
+- Deck buttons are a set now: three equal circles, evenly spaced, a plain X for
+  pass and a real undo arrow, so nothing is a mystery glyph.
+- Inbox: search your matches by name, and unread counts show on the row.
+- Match dialog shows their photo next to yours.
+- Fixed the profile photo being cut in half, tags clipped at the edge of the
+  dialog, and the card text printing over the face.
+
 ## v0.10.0 — 2022-11-26
 - Advanced filters in the same place as your other preferences: height band and
   education. Both optional — "Any height" and no education selected means no

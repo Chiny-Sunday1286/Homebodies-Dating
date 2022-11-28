@@ -25,8 +25,11 @@ object Photos {
         R.drawable.photo_01, R.drawable.photo_02, R.drawable.photo_03,
         R.drawable.photo_04, R.drawable.photo_05, R.drawable.photo_06,
         R.drawable.photo_07, R.drawable.photo_08, R.drawable.photo_09,
-        R.drawable.photo_10,
+        R.drawable.photo_10, R.drawable.photo_11, R.drawable.photo_12,
     )
+
+    /** The welcome/auth artwork: two people, not one. */
+    val COUPLE = R.drawable.photo_couple
 
     /**
      * A photo reference becomes a drawable. Integers index the pool, numeric

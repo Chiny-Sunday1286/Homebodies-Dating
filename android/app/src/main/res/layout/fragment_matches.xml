@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- The inbox has one job beyond the list: find the thread you want. -->
+    <EditText android:id="@+id/inboxSearch"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp" android:layout_marginTop="12dp"
+        android:background="@drawable/bg_search"
+        android:paddingHorizontal="16dp" android:paddingVertical="12dp"
+        android:hint="@string/inbox_search_hint" android:textSize="14sp"
+        android:textColor="@color/ink" android:textColorHint="@color/muted"
+        android:maxLines="1" android:inputType="text"
+        android:importantForAutofill="no" />
+
+    <FrameLayout
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1">
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/refresh"
@@ -16,4 +32,5 @@
         android:layout_gravity="center" android:gravity="center" android:padding="24dp"
         android:text="@string/matches_empty" style="@style/MutedText"
         android:visibility="gone" />
-</FrameLayout>
+    </FrameLayout>
+</LinearLayout>

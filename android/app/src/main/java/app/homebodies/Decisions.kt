@@ -47,6 +47,12 @@ object Decisions {
         Notifier.match(ctx, card.name)
         val d = DialogMatchBinding.inflate(fragment.layoutInflater)
         d.matchName.text = fragment.getString(R.string.match_sub, card.name)
+        // Their photo, my initial: the offline build has no photo of me.
+        d.matchMeTile.text = card.name.take(1).uppercase()
+        val refs = card.photos
+        d.matchPhotoThem.setImageResource(Photos.resOf(refs.firstOrNull()))
+        d.matchPhotoThem.contentDescription =
+            Photos.label(ctx, card.name, 0, maxOf(1, refs.size))
         MaterialAlertDialogBuilder(ctx)
             .setView(d.root)
             .setPositiveButton(R.string.match_view) { _, _ ->

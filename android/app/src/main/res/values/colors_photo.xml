@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text that sits directly on a photo. The photo can be any colour, so these
+     do not follow the theme: white with two alpha levels, always. -->
+<resources>
+    <color name="photo_ink">#FFFFFF</color>
+    <color name="photo_muted">#D9FFFFFF</color>
+</resources>

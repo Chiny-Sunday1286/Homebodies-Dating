@@ -99,7 +99,20 @@ data class MatchItem(
     val hoursLeft: Int?,
     val lastBody: String?,
     val lastMine: Boolean,
+    val unread: Int = 0,
+    val createdAt: Long = 0L,
 ) {
+    /** Inbox timestamp, coarse on purpose: "3h", never a clock reading. */
+    fun timeLabel(): String {
+        if (createdAt <= 0L) return ""
+        val mins = ((System.currentTimeMillis() - createdAt) / 60_000L).coerceAtLeast(0L)
+        return when {
+            mins < 60 -> "${mins}m"
+            mins < 1440 -> "${mins / 60}h"
+            else -> "${mins / 1440}d"
+        }
+    }
+
     companion object {
         fun from(o: JSONObject): MatchItem {
             val last = o.optJSONObject("last_message")
@@ -111,6 +124,8 @@ data class MatchItem(
                 hoursLeft = if (o.isNull("hours_left")) null else o.optInt("hours_left"),
                 lastBody = last?.optString("body")?.takeIf { it.isNotEmpty() },
                 lastMine = last?.optBoolean("mine") ?: false,
+                unread = o.optInt("unread"),
+                createdAt = last?.optLong("created_at") ?: 0L,
             )
         }
     }

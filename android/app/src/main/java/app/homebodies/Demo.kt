@@ -105,13 +105,13 @@ object Demo {
         [{"conversation_id":9101,"can_message":true,"expired":false,"hours_left":null,
           "user":{"id":9001,"username":"nora_guest","display_name":"Nora","age":27,
                   "gender":"woman","bio":"Bookshops, long walks, terrible puns.",
-                  "distance_km":3,"height_cm":168,"education":"college","photos":["2","5","9","1"],
+                  "distance_km":3,"height_cm":168,"education":"college","photos":["2","11","9","1"],"unread":2,
                   "languages":["English","French"],"city":"Mill District"},
           "last_message":{"id":1,"body":"Okay the pun thing is a challenge. Bring your worst.","mine":false,"created_at":0}},
          {"conversation_id":9102,"can_message":false,"expired":false,"hours_left":19,
           "user":{"id":9003,"username":"wren_guest","display_name":"Wren","age":26,
                   "gender":"nonbinary","bio":"Vinyl digging and thrift flips.",
-                  "distance_km":12,"height_cm":181,"education":"trade","photos":["5","8","10"],
+                  "distance_km":12,"height_cm":181,"education":"trade","photos":["5","12","10"],"unread":0,
                   "languages":["English","ASL"],"city":"Old Market"},
           "last_message":null}]"""
 
@@ -225,7 +225,13 @@ object Demo {
 
     fun matches(): List<MatchItem> {
         val arr = JSONArray(MATCHES_JSON)
-        return (0 until arr.length()).map { MatchItem.from(arr.getJSONObject(it)) }
+        val parsed = (0 until arr.length()).map { MatchItem.from(arr.getJSONObject(it)) }
+        // Seeded timestamps of 0 mean "recently": make them believable relative to
+        // now, so the inbox looks alive on any day the demo is opened.
+        val now = System.currentTimeMillis()
+        return parsed.mapIndexed { i, m ->
+            if (m.createdAt > 0L) m else m.copy(createdAt = now - (3L + i * 26L) * 3_600_000L)
+        }
     }
 
     /** A tiny sample thread so chat is alive in the offline build. */
@@ -260,7 +266,8 @@ object DemoState {
         val conv = convFor(card.id)
         if (extra.none { it.convId == conv }) {
             extra.add(MatchItem(conv, card, canMessage = true, expired = false,
-                                hoursLeft = null, lastBody = null, lastMine = false))
+                                hoursLeft = null, lastBody = null, lastMine = false,
+                                unread = 1, createdAt = System.currentTimeMillis()))
             newMatches++
         }
         return conv
@@ -268,6 +275,9 @@ object DemoState {
 
     /** New matches the user hasn't opened yet — drives the nav badge. */
     var newMatches = 0
+
+    /** Chats opened this session: the unread pill spends itself when you read. */
+    val readConvs = mutableSetOf<Int>()
 
     /** The offline deck survives tab switches: you don't re-swipe the world. */
     var deck: MutableList<Card>? = null

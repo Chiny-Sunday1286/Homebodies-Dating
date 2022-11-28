@@ -104,6 +104,8 @@ class ChatActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        // Opening a thread spends its unread pill on the inbox row.
+        DemoState.readConvs.add(convId)
         load(quiet = false)
         if (!Session.isDemo()) ticker.postDelayed(tick, 8_000)
     }

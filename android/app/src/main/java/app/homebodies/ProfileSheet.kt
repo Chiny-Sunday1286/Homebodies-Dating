@@ -90,11 +90,11 @@ object ProfileSheet {
                 })
         }
         s.sheetLifestyle.removeAllViews()
+        // Lifestyle answers join the "More info" tag cloud above them, so the
+        // section needs no heading of its own.
         if (card.lifestyle.isEmpty()) {
-            s.sheetLifestyleHeading.visibility = View.GONE
             s.sheetLifestyle.visibility = View.GONE
         } else {
-            s.sheetLifestyleHeading.visibility = View.VISIBLE
             s.sheetLifestyle.visibility = View.VISIBLE
             card.lifestyle.forEach { (label, value) ->
                 s.sheetLifestyle.addView(Chip(ctx).apply {

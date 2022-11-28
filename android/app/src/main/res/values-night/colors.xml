@@ -1,27 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Palette mirrored from the web front end's dark theme (styles.css). -->
+<!-- The flagship look: "night garden". A near-black plum canvas that lets the
+     people photos carry the screen, one hot accent (like) and one cool accent
+     (talk). Reachable by default — Account -> Appearance -> Light switches to
+     values/colors.xml, the same language as a soft daylight wash. -->
 <resources>
-    <color name="bg">#14161d</color>
-    <color name="card">#1b1e28</color>
-    <color name="ink">#e9ebf2</color>
-    <color name="muted">#99a1b3</color>
-    <color name="line">#37305a</color>
-    <color name="line_strong">#4d4285</color>
-    <color name="accent">#8d7bff</color>
-    <color name="accent_ink">#14161d</color>
-    <color name="accent_soft">#262042</color>
-    <color name="danger">#ff6b81</color>
-    <color name="bubble_in">#1b1e28</color>
+    <color name="bg">#0C0710</color>
+    <color name="card">#181020</color>
+    <color name="ink">#F4EEF3</color>
+    <color name="muted">#BCA9BB</color>
+    <color name="line">#28FFFFFF</color>
+    <color name="line_strong">#4AFFFFFF</color>
 
-    <!-- Night keeps the same language, just deep: indigo wash to blue wash -->
-    <color name="grad_a">#1C1531</color>
-    <color name="grad_b">#14161D</color>
-    <color name="grad_c">#0F1A2A</color>
-    <color name="glow_a">#268D7BFF</color>
-    <color name="glow_b">#008D7BFF</color>
-    <color name="glass">#C7272C3E</color>
+    <color name="accent">#FF2E63</color>
+    <color name="accent_ink">#FFFFFF</color>
+    <color name="accent_soft">#39111F</color>
+    <color name="cyan">#24D3E0</color>
+    <color name="danger_soft">#40FF6B76</color>
+    <color name="neutral_soft">#26FFFFFF</color>
+    <color name="danger">#FF6B76</color>
+    <color name="bubble_in">#1E1428</color>
+
+    <!-- Window canvas: deep plum fading to ink, diagonal. -->
+    <color name="grad_a">#2B1631</color>
+    <color name="grad_b">#190F21</color>
+    <color name="grad_c">#0B070F</color>
+    <!-- One pink bloom from the top edge, so the screen has a light source. -->
+    <color name="glow_a">#26FF2E63</color>
+    <color name="glow_b">#00FF2E63</color>
+
+    <!-- Glass over the canvas. -->
+    <color name="glass">#1CFFFFFF</color>
     <color name="glass_edge">#33FFFFFF</color>
-    <color name="violet_a">#8D7BFF</color>
-    <color name="violet_b">#B18CFF</color>
+    <color name="violet_a">#FF2E63</color>
+    <color name="violet_b">#FF7A45</color>
     <color name="bubble_mine_ink">#FFFFFF</color>
 </resources>

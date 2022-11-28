@@ -122,26 +122,19 @@ class DeckFragment : Fragment() {
             append("${card.name}, ${card.age}")
             if (card.pronouns.isNotEmpty()) append(" · ").append(card.pronouns)
         }
+        // Two lines, no fact twice: who they are, then where/how far.
         val meta = buildString {
             append(genderLabel(JSONObject().put("gender", card.gender)))
-            if (isNotEmpty()) append(" · ")
-            append(card.areaLabel())
             if (card.likedYou) {
                 if (isNotEmpty()) append(" · ")
                 append(getString(R.string.liked_you))
             }
         }
         item.cardMeta.text = meta
-        item.cardLangs.text = if (card.languages.isEmpty()) ""
-            else getString(R.string.languages_label, card.languages.joinToString(", "))
-        item.cardLangs.visibility =
-            if (card.languages.isEmpty()) View.GONE else View.VISIBLE
-        item.cardBio.text = card.bio
-        if (offset == 0 && card.promptQ.isNotEmpty()) {
-            item.cardPromptQ.visibility = View.VISIBLE
-            item.cardPromptA.visibility = View.VISIBLE
-            item.cardPromptQ.text = card.promptQ
-            item.cardPromptA.text = card.promptA
+        item.cardMeta.visibility = if (meta.isEmpty()) View.GONE else View.VISIBLE
+        item.cardStats.text = buildString {
+            append(card.areaLabel())
+            if (card.heightLabel().isNotEmpty()) append(" · ").append(card.heightLabel())
         }
         item.cardHint.visibility = if (offset == 0) View.VISIBLE else View.GONE
         val lp = android.widget.FrameLayout.LayoutParams(

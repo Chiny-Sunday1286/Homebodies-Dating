@@ -80,6 +80,7 @@ object Session {
     fun logout() {
         token = null
         me = null
+        Photos.clearLocal()
         prefs.edit()
             .remove("token").remove("me_json").remove("demo").remove("profile_patch").apply()
     }

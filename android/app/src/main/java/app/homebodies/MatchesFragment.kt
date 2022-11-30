@@ -121,7 +121,7 @@ class MatchesFragment : Fragment() {
             } else {
                 holder.item.matchEmoji.visibility = View.GONE
                 holder.item.matchPhoto.visibility = View.VISIBLE
-                holder.item.matchPhoto.setImageResource(Photos.resOf(refs[0]))
+                Photos.into(holder.item.matchPhoto, refs[0])
                 holder.item.matchPhoto.contentDescription =
                     Photos.label(requireContext(), m.card.name, 0, refs.size)
             }

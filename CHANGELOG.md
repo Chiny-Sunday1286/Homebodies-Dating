@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.12.0 — 2022-11-30
+- You can add your own photos now. Up to six, picked from your gallery, saved
+  in the app's own storage - no server needed. The first one leads your
+  profile; long-press any tile to lead with it or remove it.
+- Picked photos are resized down to 1080 and re-encoded as JPEG, which drops
+  the EXIF junk (GPS, phone model, exact timestamps) your camera left in.
+- Your real photos show where sample art used to: the deck lead stays theirs,
+  but your side of the match dialog, the full-size viewer and the accessibility
+  labels all use your actual pictures. Viewer captions say "kept on this
+  device" instead of the sample-frame note.
+- The photo picker is the system one, so the app never gets blanket gallery
+  access - it only sees what you tap.
+- Signing out or deleting the account deletes the stored photos with it.
+
 ## v0.11.0 — 2022-11-28
 - The app now has a night face that is actually night: near-black plum canvas,
   rose accent, soft ink text. Light mode stays put under Account → Appearance.

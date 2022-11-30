@@ -9,7 +9,7 @@
     <string name="inbox_no_results">Nothing here matches that. Clear the box to see everyone.</string>
     <string name="unread_cd">%1$d unread messages</string>
     <string name="match_note">No countdown here: the chat stays open until one of you answers.</string>
-    <string name="match_me_note">Your side of the match (no photo yet)</string>
+    <string name="match_me_note">Your side of the match</string>
     <string name="match_heart_note">A match</string>
 
     <!-- Bundled artwork is drawn, not photographed: say so, and label it. -->
@@ -206,15 +206,23 @@
     <string name="photos_label">Photos</string>
     <string name="photo_index">Photo %1$d of %2$d</string>
     <string name="photo_cd">%1$s, photo %2$d of %3$d. Sample photo.</string>
+    <string name="photo_cd_mine">%1$s, your photo %2$d of %3$d</string>
     <string name="photo_more">%1$d more</string>
     <string name="photo_note">Sample photo in this preview build — members add their own.</string>
+    <string name="photo_note_mine">Your photo, kept on this device only.</string>
     <string name="photo_prev">Previous</string>
     <string name="photo_next">Next</string>
     <string name="photo_report">Report this photo</string>
     <string name="photo_close">Close</string>
     <string name="languages_label">Speaks %1$s</string>
     <string name="my_photos_title">My photos</string>
-    <string name="my_photos_note">Standing in until you add your own (offline preview).</string>
+    <string name="my_photos_note">Up to 6, kept on this device. The first one leads your profile — long-press a photo to lead or remove it.</string>
+    <string name="photos_add">Add photos</string>
+    <string name="photos_full">You can add up to 6 photos</string>
+    <string name="photos_failed">That picture could not be added</string>
+    <string name="photo_menu_title">Photo %1$d of %2$d</string>
+    <string name="photo_make_first">Make this the lead photo</string>
+    <string name="photo_remove">Remove photo</string>
 
     <!-- discover (v0.7.0): a daily list built from the onboarding quiz -->
     <string name="tab_discover">Discover</string>

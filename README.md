@@ -21,6 +21,8 @@ No backend, no network permission, guest mode from first launch.
 - No network libraries, no image-loading libraries, no WebView
 - Sample people are drawn offline by `android/tools/portraits.py`
   (deterministic PIL generator — bundled JPEGs, no stock photos)
+- Your own photos: picked via the system photo picker, re-encoded to 1080 JPEG
+  (EXIF stripped) into app-private storage; first photo leads, sign-out deletes
 - Local-only state: sessions, swipe decisions, settings
 - Night theme by default, light theme behind a toggle
 

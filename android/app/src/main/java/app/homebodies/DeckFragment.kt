@@ -162,7 +162,7 @@ class DeckFragment : Fragment() {
         }
         item.cardEmoji.visibility = View.GONE
         item.cardPhoto.visibility = View.VISIBLE
-        item.cardPhoto.setImageResource(Photos.resOf(refs[0]))
+        Photos.into(item.cardPhoto, refs[0])
         item.cardPhoto.contentDescription = Photos.label(requireContext(), card.name, 0, refs.size)
         item.cardPhotoCount.visibility = if (refs.size > 1) View.VISIBLE else View.GONE
         item.cardPhotoCount.text = getString(R.string.photo_more, refs.size - 1)

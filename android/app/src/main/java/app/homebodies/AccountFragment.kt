@@ -1,16 +1,23 @@
 package app.homebodies
 
 import android.os.Bundle
+import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
 import android.widget.Toast
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import app.homebodies.databinding.FragmentAccountBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
 import org.json.JSONObject
 
 class AccountFragment : Fragment() {
@@ -20,6 +27,11 @@ class AccountFragment : Fragment() {
     private lateinit var form: SettingsForm
     private lateinit var profile: ProfileForm
     private var bound = false
+
+    // The photo picker needs no permissions; it hands back URIs we copy in.
+    private val pickPhotos = registerForActivityResult(
+        ActivityResultContracts.PickMultipleVisualMedia(Photos.MAX)
+    ) { uris -> addPhotos(uris) }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?,
@@ -66,6 +78,13 @@ class AccountFragment : Fragment() {
         b.btnSignOut.setOnClickListener { signOut() }
         b.btnDeleteAccount.setOnClickListener { confirmDelete() }
         b.btnSafetyCenter.setOnClickListener { startActivity(SafetyActivity.intent(requireContext())) }
+        b.btnAddPhotos.setOnClickListener {
+            pickPhotos.launch(
+                PickVisualMediaRequest.Builder()
+                    .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                    .build()
+            )
+        }
 
         // Discovery pause + notification categories persist locally.
         b.switchPause.isChecked = Session.paused()
@@ -112,23 +131,91 @@ class AccountFragment : Fragment() {
         if (!override.isNullOrBlank()) b.inputServer.setText(override)
     }
 
-    /** Sample photos standing in for the ones you would add yourself. */
+    /**
+     * The photos strip: up to [Photos.MAX] own photos in rows of four. Tap a
+     * photo to view it full-size, long-press to make it the lead photo or
+     * remove it. The placeholder samples make way for the first real one.
+     */
     private fun bindMyPhotos(me: JSONObject) {
+        val ctx = requireContext()
         val refs = Photos.refsOf(me)
         b.myPhotos.removeAllViews()
-        if (refs.isEmpty()) {
-            b.myPhotos.visibility = View.GONE
-            b.myPhotosNote.visibility = View.GONE
-            return
-        }
-        b.myPhotos.visibility = View.VISIBLE
-        b.myPhotosNote.visibility = View.VISIBLE
+        b.myPhotos.visibility = if (refs.isEmpty()) View.GONE else View.VISIBLE
+        b.myPhotosNote.visibility = if (refs.isEmpty()) View.GONE else View.VISIBLE
+        val room = refs.size < Photos.MAX
+        b.btnAddPhotos.isEnabled = room
+        b.btnAddPhotos.alpha = if (room) 1f else 0.5f
         val who = me.optString("display_name")
-        refs.take(4).forEachIndexed { i, ref ->
-            b.myPhotos.addView(Photos.thumb(
-                requireContext(), ref, Photos.label(requireContext(), who, i, refs.size), 72))
+        refs.chunked(4).forEachIndexed { r, rowRefs ->
+            val row = LinearLayout(ctx).apply {
+                orientation = LinearLayout.HORIZONTAL
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                ).apply { if (r > 0) topMargin = dp(8) }
+            }
+            rowRefs.forEachIndexed { c, ref ->
+                val i = r * 4 + c
+                val tile = Photos.thumb(ctx, ref, Photos.mineLabel(ctx, who, i, refs.size), 72)
+                tile.setOnClickListener { Photos.browse(requireActivity(), who, refs, i, mine = true) }
+                tile.setOnLongClickListener { photoMenu(refs, i); true }
+                row.addView(tile)
+            }
+            b.myPhotos.addView(row)
         }
     }
+
+    private fun photoMenu(refs: List<String>, i: Int) {
+        val ref = refs[i]
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(getString(R.string.photo_menu_title, i + 1, refs.size))
+            .setItems(arrayOf(getString(R.string.photo_make_first), getString(R.string.photo_remove))) { d, which ->
+                d.dismiss()
+                val next = refs.toMutableList()
+                next.removeAt(i)
+                if (which == 0) next.add(0, ref) else Photos.deleteLocal(ref)
+                updatePhotos(next)
+            }
+            .show()
+    }
+
+    /** Photos are profile data: same local-patch path as every other edit. */
+    private fun updatePhotos(refs: List<String>) {
+        Session.setProfilePatch(JSONObject().put("photos", JSONArray(refs)))
+        val me = Session.ensureMe() ?: Demo.me()
+        bindMyPhotos(me)
+        renderStrength(me)
+    }
+
+    private fun addPhotos(uris: List<Uri>) {
+        if (uris.isEmpty() || !isAdded) return
+        val ctx = requireContext()
+        val mine = Photos.refsOf(Session.ensureMe() ?: Demo.me()).filter { Photos.isLocal(it) }
+        if (mine.size >= Photos.MAX) {
+            Toast.makeText(ctx, R.string.photos_full, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val picked = uris.take(Photos.MAX - mine.size)
+        if (picked.size < uris.size) {
+            Toast.makeText(ctx, R.string.photos_full, Toast.LENGTH_SHORT).show()
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            val added = withContext(Dispatchers.IO) {
+                picked.mapNotNull { uri -> Photos.import(ctx, uri) }
+            }
+            if (!isAdded) {
+                added.forEach(Photos::deleteLocal)
+                return@launch
+            }
+            if (added.isEmpty()) {
+                Toast.makeText(ctx, R.string.photos_failed, Toast.LENGTH_SHORT).show()
+                return@launch
+            }
+            updatePhotos(mine + added)
+            Toast.makeText(ctx, R.string.saved_toast, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
 
     private fun refreshMe() {
         viewLifecycleOwner.lifecycleScope.launch {

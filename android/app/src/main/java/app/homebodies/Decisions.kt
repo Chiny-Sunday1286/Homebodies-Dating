@@ -1,6 +1,7 @@
 package app.homebodies
 
 import androidx.fragment.app.Fragment
+import android.view.View
 import androidx.lifecycle.lifecycleScope
 import app.homebodies.databinding.DialogMatchBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -47,10 +48,18 @@ object Decisions {
         Notifier.match(ctx, card.name)
         val d = DialogMatchBinding.inflate(fragment.layoutInflater)
         d.matchName.text = fragment.getString(R.string.match_sub, card.name)
-        // Their photo, my initial: the offline build has no photo of me.
-        d.matchMeTile.text = card.name.take(1).uppercase()
+        // Their photo, and mine if I added one — my initial until then.
+        val mineRefs = Photos.refsOf(Session.ensureMe() ?: Demo.me())
+        val mine = mineRefs.firstOrNull { Photos.localFile(it) != null }
+        if (mine != null) {
+            d.matchMeTile.visibility = View.GONE
+            d.matchPhotoMe.visibility = View.VISIBLE
+            Photos.into(d.matchPhotoMe, mine)
+        } else {
+            d.matchMeTile.text = card.name.take(1).uppercase()
+        }
         val refs = card.photos
-        d.matchPhotoThem.setImageResource(Photos.resOf(refs.firstOrNull()))
+        Photos.into(d.matchPhotoThem, refs.firstOrNull())
         d.matchPhotoThem.contentDescription =
             Photos.label(ctx, card.name, 0, maxOf(1, refs.size))
         MaterialAlertDialogBuilder(ctx)

@@ -160,7 +160,7 @@ object ProfileSheet {
         var shown = 0
         fun paint(i: Int) {
             shown = i
-            s.sheetPhoto.setImageResource(Photos.resOf(refs[i]))
+            Photos.into(s.sheetPhoto, refs[i])
             s.sheetPhoto.contentDescription = Photos.label(ctx, card.name, i, refs.size)
             s.sheetPhotoCount.text = fragment.getString(R.string.photo_index, i + 1, refs.size)
         }

@@ -106,7 +106,7 @@ class DiscoverFragment : Fragment() {
             row.discoverEmoji.text = cozyEmoji(card.username + card.name)
         } else {
             row.discoverPhoto.visibility = View.VISIBLE
-            row.discoverPhoto.setImageResource(Photos.resOf(card.photos[0]))
+            Photos.into(row.discoverPhoto, card.photos[0])
             row.discoverPhoto.contentDescription =
                 Photos.label(ctx, card.name, 0, card.photos.size)
         }

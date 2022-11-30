@@ -198,7 +198,7 @@ class ChatActivity : AppCompatActivity() {
             return
         }
         b.peerPhoto.visibility = View.VISIBLE
-        b.peerPhoto.setImageResource(Photos.resOf(refs[0]))
+        Photos.into(b.peerPhoto, refs[0])
         val who = peerLabel.substringBefore(',').ifBlank { "Her" }
         b.peerPhoto.contentDescription = Photos.label(this, who, 0, refs.size)
         b.peerPhoto.setOnClickListener {

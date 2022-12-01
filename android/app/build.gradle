@@ -52,6 +52,15 @@ android {
         }
     }
 
+    // The one artifact members ever touch is just Homebodies.apk — no
+    // app-release noise. The version lives on the git tag and the GitHub
+    // release, not in the filename.
+    applicationVariants.all { variant ->
+        if (variant.buildType.name == "release") {
+            variant.outputs.each { output -> output.outputFileName = "Homebodies.apk" }
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17

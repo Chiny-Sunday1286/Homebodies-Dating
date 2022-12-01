@@ -19,3 +19,6 @@ android/app/build/
 android/local.properties
 android/keystore/
 android/keystore.properties
+
+# pinned TLS cert is device-local: its SANs encode the real server
+android/app/src/main/res/raw/hb_tls.*
